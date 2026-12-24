@@ -68,6 +68,18 @@ class Shortlist(unittest.TestCase):
         # Posts found by hand have no id; they are listed with their links so the writer can tell a repeat.
         self.assertIn('已報(12-23)｜社工 II｜https://jobs.example.com/1', text)
 
+    def test_a_post_listed_over_a_month_ago_but_closing_soon_is_still_on_the_shortlist(self):
+        # Found on 24 Dec 2026: once posting dates were read, a post listed on 20 Nov and closing on
+        # 26 Dec dropped out of the page's 30-day feed, and the report tool could no longer see it.
+        old = post(7, title='項目發展主任 (社工)', posted_date='2026-11-20', deadline='2026-12-31', deadline_type='closing')
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / 'dist/data'
+            target.mkdir(parents=True)
+            (target / 'jobs.json').write_text(json.dumps(feed(), ensure_ascii=False), encoding='utf-8')
+            (target / 'jobs-archive.json').write_text(json.dumps(feed(old), ensure_ascii=False), encoding='utf-8')
+            text = report.candidates(Path(folder), 7, 200, NOW)
+        self.assertIn('項目發展主任 (社工)', text.split('== D')[1].split('== C')[0])
+
     def test_posts_from_the_day_records_began_are_not_called_new(self):
         text = self.listing(post(1, first_seen='2026-12-29T23:00:00+00:00'))
         self.assertNotIn('今日新增', text)  # the only post is the baseline itself

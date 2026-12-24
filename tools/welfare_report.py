@@ -43,8 +43,15 @@ def parse(stamp: str | None):
 
 
 def load(root: Path) -> dict:
-    with (root / 'dist/data/jobs.json').open(encoding='utf-8') as handle:
-        return json.load(handle)
+    """Every post the radar holds. The page's own feed leaves out posts listed
+    more than a month ago, but such a post can still be open and closing soon."""
+    for name in ('jobs-archive.json', 'jobs.json'):
+        try:
+            with (root / 'dist/data' / name).open(encoding='utf-8') as handle:
+                return json.load(handle)
+        except FileNotFoundError:
+            continue
+    raise SystemExit('搵唔到職位資料（dist/data/jobs.json）')
 
 
 def tags_of(job: dict) -> list[dict]:
