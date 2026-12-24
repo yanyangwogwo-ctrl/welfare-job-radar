@@ -198,9 +198,39 @@ def build(feed: dict, decisions: dict, manual: list[dict], now=None) -> dict:
     for job in feed['jobs']:
         by_prefix.setdefault(short(job), []).append(job)
     used, sections = set(), []
+    extras, placed = decisions.get('extra', []), set()
+
+    def by_hand(entry: dict) -> dict:
+        if entry.get('source') not in BOARDS:
+            raise ValueError(f"人手補查嘅職位要寫明來源（{'、'.join(BOARDS)}）：{entry.get('title')}")
+        deadline = entry.get('deadline')
+        if deadline and not re.fullmatch(r'20\d\d-\d\d-\d\d', deadline):
+            raise ValueError(f'截止日期要寫 yyyy-mm-dd：{deadline!r}')
+        item = {'institution': checked_text(entry.get('institution'), 60, '機構'), 'title': checked_text(entry.get('title'), 140, '職位'),
+                'url': checked_url(entry.get('url')), 'reference': checked_text(entry.get('reference'), 60, '編號'),
+                'source': entry['source'], 'level': checked_text(entry.get('level'), 12, '級別'),
+                'years': checked_text(entry.get('years'), 20, '年資'), 'deadline': deadline or None,
+                'listed': entry.get('listed') or None, 'new_today': bool(entry.get('new_today')),
+                'closing_soon': bool(deadline and 0 <= (datetime.fromisoformat(deadline).date() - now.astimezone(HKT).date()).days <= 3),
+                'tags': [checked_text(tag, 16, '標籤') for tag in entry.get('tags', [])][:5],
+                'note': checked_text(entry.get('note'), 220, '說明')}
+        if not item['institution'] or not item['title']:
+            raise ValueError('人手補查嘅職位要有機構同職位名')
+        return item
+
     for key, title in SECTIONS:
         items = []
         for entry in decisions.get(key, []):
+            if 'extra' in entry:
+                # A post found by hand, placed among the radar's posts: {"extra": its place in the extra list, from 0}.
+                index = entry['extra']
+                if not isinstance(index, int) or not 0 <= index < len(extras) or index in placed:
+                    raise ValueError(f'extra 嘅編號唔啱或者重複：{index!r}')
+                if extras[index].get('section', 'notable') != key:
+                    raise ValueError(f"人手補查嘅職位放錯咗組：{extras[index].get('title')}")
+                placed.add(index)
+                items.append(by_hand(extras[index]))
+                continue
             found = by_prefix.get(str(entry.get('id', ''))[:10], [])
             if len(found) != 1:
                 raise ValueError(f"搵唔到職位 id {entry.get('id')!r}；id 要照 candidates 印出嚟嗰個")
@@ -211,25 +241,8 @@ def build(feed: dict, decisions: dict, manual: list[dict], now=None) -> dict:
                 raise ValueError(f"職位已截止或者已消失，唔好再報：{job['title']}")
             used.add(job['id'])
             items.append(radar_item(job, checked_text(entry.get('note'), 220, '說明'), now, start))
-        for entry in decisions.get('extra', []):
-            if entry.get('section', 'notable') != key:
-                continue
-            if entry.get('source') not in BOARDS:
-                raise ValueError(f"人手補查嘅職位要寫明來源（{'、'.join(BOARDS)}）：{entry.get('title')}")
-            deadline = entry.get('deadline')
-            if deadline and not re.fullmatch(r'20\d\d-\d\d-\d\d', deadline):
-                raise ValueError(f'截止日期要寫 yyyy-mm-dd：{deadline!r}')
-            item = {'institution': checked_text(entry.get('institution'), 60, '機構'), 'title': checked_text(entry.get('title'), 140, '職位'),
-                    'url': checked_url(entry.get('url')), 'reference': checked_text(entry.get('reference'), 60, '編號'),
-                    'source': entry['source'], 'level': checked_text(entry.get('level'), 12, '級別'),
-                    'years': checked_text(entry.get('years'), 20, '年資'), 'deadline': deadline or None,
-                    'listed': entry.get('listed') or None, 'new_today': bool(entry.get('new_today')),
-                    'closing_soon': bool(deadline and 0 <= (datetime.fromisoformat(deadline).date() - now.astimezone(HKT).date()).days <= 3),
-                    'tags': [checked_text(tag, 16, '標籤') for tag in entry.get('tags', [])][:5],
-                    'note': checked_text(entry.get('note'), 220, '說明')}
-            if not item['institution'] or not item['title']:
-                raise ValueError('人手補查嘅職位要有機構同職位名')
-            items.append(item)
+        # Posts found by hand that were given no place follow the radar's posts.
+        items += [by_hand(entry) for index, entry in enumerate(extras) if index not in placed and entry.get('section', 'notable') == key]
         sections.append({'id': key, 'title': title, 'items': items})
     unknown = [entry for entry in decisions.get('extra', []) if entry.get('section', 'notable') not in dict(SECTIONS)]
     if unknown:

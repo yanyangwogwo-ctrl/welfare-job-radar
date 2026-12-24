@@ -102,6 +102,15 @@ class Publishing(unittest.TestCase):
             with self.subTest(broken), self.assertRaises(ValueError):
                 self.build(extra=[broken])
 
+    def test_a_post_found_by_hand_can_be_placed_among_the_radar_posts(self):
+        def found(title):
+            return {'section': 'notable', 'institution': '某機構', 'title': title, 'url': 'https://jobs.example.com/' + title, 'source': 'CTgoodjobs'}
+        built = self.build(notable=[{'extra': 1}, {'id': '0000000001', 'note': ''}], extra=[found('甲'), found('乙')])
+        self.assertEqual([item['title'] for item in built['sections'][0]['items']], ['乙', '社會工作員 (長者中心)', '甲'])
+        for wrong in ([{'extra': 5}], [{'extra': 0}, {'extra': 0}]):
+            with self.subTest(wrong), self.assertRaises(ValueError):
+                self.build(notable=wrong, extra=[found('甲')])
+
     def test_unknown_closed_and_repeated_posts_are_refused(self):
         for decisions in ({'notable': [{'id': '9999999999'}]}, {'notable': [{'id': '0000000003'}]},
                           {'notable': [{'id': '0000000001'}], 'less': [{'id': '0000000001'}]}):
