@@ -1,16 +1,16 @@
 {
  "schema_version": 1,
  "date": "2026-12-24",
- "generated_at": "2026-12-24T20:07+08:00",
- "data_generated_at": "2026-12-24T12:06:26+00:00",
- "headline": "第一份報告：39 個值得留意，9 個聖誕假期內截止",
+ "generated_at": "2026-12-24T21:33+08:00",
+ "data_generated_at": "2026-12-24T13:31:58+00:00",
+ "headline": "第一份報告：41 個值得留意，10 個聖誕假期內截止",
  "summary": "排序：先係兩三日內截止嘅，然後係學位級（助理社會工作主任職級）職位，最後係程式讀唔到、要經求職網補查嘅東華三院、明愛、聖公會等職位。院舍、學校社工同偏遠地區嘅職位另外放喺「非首選」。",
  "counts": {
-  "notable": 39,
-  "less": 16,
+  "notable": 41,
+  "less": 18,
   "other": 0,
-  "new_today": 4,
-  "closing_soon": 11
+  "new_today": 2,
+  "closing_soon": 12
  },
  "sections": [
   {
@@ -153,6 +153,21 @@
      "note": "海怡，在校課後託管計劃，合約至 2027 年 8 月 31 日。"
     },
     {
+     "institution": "九龍樂善堂",
+     "title": "項目發展主任/助理項目發展主任 (社工) (Ref#SHS)",
+     "url": "https://www.loksintong.org/job-opportunity/job?id=406",
+     "reference": "job404",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "要 1 年經驗",
+     "deadline": "2026-12-26",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "過渡性房屋計劃：活動、個案審批同跟進、聯繫地區機構。要一年或以上社工經驗。"
+    },
+    {
      "institution": "香港耀能協會",
      "title": "半職項目主任 (社工) (兒童及家庭支援服務)",
      "url": "https://www.sahk1963.org.hk/b5_job_detail.php?id=MzI3MQ==",
@@ -260,32 +275,32 @@
     {
      "institution": "香港基督教服務處",
      "title": "社會工作員",
-     "url": "https://www.hkcss.org.hk/job/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-447/",
-     "reference": "",
+     "url": "https://www.hkcs.org/tc/career/%E7%A4%BE%E6%9C%83%E5%B7%A5%E4%BD%9C%E5%93%A1-6",
+     "reference": "20261217(1)",
      "source": "",
      "level": "學位級",
      "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-18",
+     "deadline": "2026-12-31",
+     "listed": "2026-12-24",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "長者同精神健康服務，建立社區網絡。廣告寫明無須工作經驗。"
+     "note": "深水埗家居照顧及支援服務隊：評估同安排服務、建立社區網絡，兼督導前線同工。廣告寫明無須工作經驗。"
     },
     {
      "institution": "香港基督教服務處",
      "title": "社會工作員",
-     "url": "https://www.hkcss.org.hk/job/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-451/",
-     "reference": "",
+     "url": "https://www.hkcs.org/tc/career/%E7%A4%BE%E6%9C%83%E5%B7%A5%E4%BD%9C%E5%93%A1-1",
+     "reference": "20261222(10)",
      "source": "",
      "level": "學位級",
      "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-22",
+     "deadline": "2027-01-06",
+     "listed": "2026-12-24",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "統籌長者同護老者嘅地區協作網絡。要有行政經驗；三年社工經驗優先。"
+     "note": "躍動晚年及社區照顧服務：隱蔽長者同護老者輔導、危機介入，兼統籌地區協作網絡。要有行政經驗；三年社工經驗優先。"
     },
     {
      "institution": "浸信會愛羣社會服務處",
@@ -391,6 +406,51 @@
      "closing_soon": false,
      "tags": [],
      "note": "復康服務。官方頁只列職位名，要求要開廣告睇。"
+    },
+    {
+     "institution": "利民會",
+     "title": "計劃主任(ASWO) 黃大仙區﹝職位編號: PO(ASWO)-JA﹞",
+     "url": "https://www.richmond.org.hk/zh-hk/node/1077",
+     "reference": "PO(ASWO)-JA",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "黃大仙，「賽馬會樂齡同行計劃」：管理同推行計劃、督導員工、訓練朋輩大使；合約制。三年精神健康或長者服務同項目管理經驗優先。"
+    },
+    {
+     "institution": "聖公會聖基道兒童院",
+     "title": "家庭支援社工*",
+     "url": "https://www.skhsch.org.hk/zh-hant/about/job_vacancy/",
+     "reference": "CCARE/FSSW",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "觀塘順利邨，c-care 親職啟航先導計劃：以家庭個案支援孕產中或者有 0 至 3 歲幼兒嘅家庭；有計劃管理同個案經驗優先。"
+    },
+    {
+     "institution": "利民會",
+     "title": "註冊社工 柴灣區 (職位編號: SWA-AMB)",
+     "url": "https://www.richmond.org.hk/zh-hk/node/1079",
+     "reference": "SWA-AMB",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "柴灣，具時限計劃：協助推行「精神健康推廣大使培訓先導計劃」；合約制。有精神復康同大型計劃經驗優先。"
     },
     {
      "institution": "東華三院",
@@ -571,36 +631,6 @@
      "closing_soon": false,
      "tags": [],
      "note": "大角咀。"
-    },
-    {
-     "institution": "利民會",
-     "title": "註冊社工 新界西區",
-     "url": "https://hk.jobsdb.com/job/96647530",
-     "reference": "SWA(TL)-RCSYL",
-     "source": "JobsDB",
-     "level": "未讀全文",
-     "years": "",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "new_today": true,
-     "closing_soon": false,
-     "tags": [],
-     "note": "屯門區。JobsDB 嘅廣告內文讀唔到，只知職位名。"
-    },
-    {
-     "institution": "利民會",
-     "title": "Social Worker Assistant - AMB",
-     "url": "https://hk.jobsdb.com/job/96647479",
-     "reference": "",
-     "source": "JobsDB",
-     "level": "未讀全文",
-     "years": "",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "new_today": true,
-     "closing_soon": false,
-     "tags": [],
-     "note": "柴灣。JobsDB 嘅廣告內文讀唔到，只知職位名。"
     }
    ]
   },
@@ -764,13 +794,13 @@
     {
      "institution": "香港基督教服務處",
      "title": "社會工作員",
-     "url": "https://www.hkcss.org.hk/job/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-450/",
-     "reference": "",
+     "url": "https://www.hkcs.org/tc/career/%E7%A4%BE%E6%9C%83%E5%B7%A5%E4%BD%9C%E5%93%A1-0",
+     "reference": "20261222(9)",
      "source": "",
      "level": "學位級",
      "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-22",
+     "deadline": "2027-01-20",
+     "listed": "2026-12-24",
      "new_today": false,
      "closing_soon": false,
      "tags": [
@@ -781,13 +811,13 @@
     {
      "institution": "香港基督教服務處",
      "title": "社會工作員",
-     "url": "https://www.hkcss.org.hk/job/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-449/",
-     "reference": "",
+     "url": "https://www.hkcs.org/tc/career/%E7%A4%BE%E6%9C%83%E5%B7%A5%E4%BD%9C%E5%93%A1",
+     "reference": "20261222(8)",
      "source": "",
      "level": "學位級",
      "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-22",
+     "deadline": "2027-01-20",
+     "listed": "2026-12-24",
      "new_today": false,
      "closing_soon": false,
      "tags": [
@@ -864,6 +894,40 @@
      "note": "東區，小學駐校；要兩年駐校或 SEN 經驗。"
     },
     {
+     "institution": "循道衛理中心",
+     "title": "小學駐校社工 (註冊社工(II)/ASWO Rank 或 註冊社工(III)/SWA Rank)",
+     "url": "https://www.methodist-centre.com/talent-recruitment",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：學校社工"
+     ],
+     "note": "小學駐校。"
+    },
+    {
+     "institution": "香港盲人輔導會",
+     "title": "Social Worker (DAC cum Hostel) (Shek Kep Mei)",
+     "url": "https://www.hksb.org.hk/en/careerDetail/6117388/SocialWorkerDACcumHostelShekKepMei/8/",
+     "reference": "MG/SW/SB",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：院舍"
+     ],
+     "note": "石硤尾，展能中心暨宿舍。"
+    },
+    {
      "institution": "東華三院",
      "title": "社工I (屯門小欖)",
      "url": "https://jobs.ctgoodjobs.hk/job/10375559/%e7%a4%be%e5%b7%a5i%e5%b1%af%e9%96%80%e5%b0%8f%e6%ac%96%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9f-swislocct",
@@ -905,7 +969,13 @@
    "name": "香港心理衞生會",
    "url": "https://www.mhahk.org.hk/zh/recruitment/",
    "status": "今日讀唔到",
-   "note": "機構網站今日連唔到。"
+   "note": "機構網站今晚連唔到。"
+  },
+  {
+   "name": "香港盲人輔導會",
+   "url": "https://www.hksb.org.hk/en/career/SocialWorkGrade/8/",
+   "status": "今日讀唔到",
+   "note": "機構網站今晚連唔到；早一輪讀到嘅職位仍然保留。"
   }
  ],
  "manual": [
@@ -928,12 +998,6 @@
    "why": "網站唔准程式讀；JobsDB 有登"
   },
   {
-   "name": "香港基督教服務處",
-   "url": "https://www.hkcs.org/tc/career",
-   "page": "招聘頁",
-   "why": "未有程式讀取"
-  },
-  {
    "name": "香港家庭福利會",
    "url": "https://www.hkfws.org.hk/support/join-us",
    "page": "招聘頁",
@@ -949,7 +1013,7 @@
    "name": "聖雅各福群會",
    "url": "https://sjs.org.hk/tc/about/recruit.php",
    "page": "招聘頁",
-   "why": "未有程式讀取"
+   "why": "網站要求瀏覽器驗證，程式讀唔到"
   },
   {
    "name": "香港路德會社會服務處",
@@ -967,13 +1031,13 @@
    "name": "基督教香港信義會社會服務部",
    "url": "https://www.elchk.org.hk/",
    "page": "機構首頁",
-   "why": "未有程式讀取"
+   "why": "官方招聘頁只登堂會職位，社會服務部職位未搵到"
   },
   {
    "name": "香港基督教女青年會",
    "url": "https://www.ywca.org.hk/join-us/career",
    "page": "招聘頁",
-   "why": "未有程式讀取"
+   "why": "網站暫停維修中"
   },
   {
    "name": "香港青年協會",
@@ -991,7 +1055,7 @@
    "name": "嗇色園",
    "url": "https://www2.siksikyuen.org.hk/aboutssy/jobvacancies",
    "page": "招聘頁",
-   "why": "未有程式讀取"
+   "why": "而家冇空缺，版面未能確認"
   },
   {
    "name": "仁愛堂",
@@ -1004,11 +1068,36 @@
    "url": "http://www.buddhist-hhckla.com/",
    "page": "機構首頁",
    "why": "未有程式讀取"
+  },
+  {
+   "name": "香港保護兒童會",
+   "url": "https://www.hkspc.org/zh-hant/about_us/career/",
+   "page": "招聘頁",
+   "why": "網站嘅自動讀取規則確認唔到，所以冇讀"
+  },
+  {
+   "name": "基督教宣道會社會服務處",
+   "url": "https://www.cmasshk.org/Recruit",
+   "page": "招聘頁",
+   "why": "網站嘅自動讀取規則確認唔到，所以冇讀"
+  },
+  {
+   "name": "香港國際社會服務社",
+   "url": "https://www.isshk.org/en/career/",
+   "page": "招聘頁",
+   "why": "職位頁版面未讀通，暫時未加入"
+  },
+  {
+   "name": "伸手助人協會",
+   "url": "https://www.helpinghand.org.hk/jobs",
+   "page": "招聘頁",
+   "why": "職位列表要用瀏覽器先顯示到"
   }
  ],
  "remarks": [
   "今日係第一份報告，資料庫 12 月 24 日先開始記錄，所以清單特別長。之後每日只報新出同快截止嘅職位。",
-  "另外仲有 35 個啱申請嘅職位（主要係文憑級、未有截止日）冇逐個列出，可以喺網站嘅「全部職位」睇返。",
+  "今晚加咗 7 個來源：基督教服務處、樂善堂、禮賢會、聖基道兒童院、循道衛理中心、利民會、盲人輔導會；呢份報告已經按新資料更新。",
+  "另外仲有 42 個啱申請嘅職位（主要係文憑級、未有截止日）冇逐個列出，可以喺網站嘅「全部職位」睇返。",
   "好多職位 12 月 25、26 日截止，想申請就要快。"
  ]
 }
