@@ -496,6 +496,24 @@ class ThirdLiveRunRepairs(unittest.TestCase):
         self.assertEqual(client.requested, ['https://example.org/jobs', wanted_file])
 
 
+class MoreSources(unittest.TestCase):
+    """Repairs made when adding organisations on 24 Dec 2026."""
+
+    def test_a_link_that_carries_todays_timestamp_is_the_same_post_tomorrow(self):
+        # Lok Sin Tong's list adds &t=<today> to every link; the post is the id, not the day it was listed.
+        def read(stamp):
+            link = f'https://example.org/jobs/job?id=256&t={stamp}'
+            listing = f'<html><body><a href="{link}">社會工作員 (長者中心)</a></body></html>'
+            detail = '<html><body><h1>社會工作員 (長者中心)</h1><p>註冊社工，持認可社會工作學位。負責個案及小組工作，須輪班工作。</p></body></html>'
+            client = FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/jobs/job?id=256': detail})
+            return collect(source(adapter='link_list', link_pattern=r'/jobs/job\?id=\d+', ignore_params=['t']), client).jobs
+        today, tomorrow = read(1798214400), read(1798300800)
+        self.assertEqual(len(today), 1)
+        self.assertEqual(today[0]['id'], tomorrow[0]['id'])
+        self.assertEqual(today[0]['url'], 'https://example.org/jobs/job?id=256')
+        self.assertIn('註冊社工', today[0]['description'])
+
+
 class WhatCountsAsASocialWorkPost(unittest.TestCase):
     """A post is a social-work post when its title says so, when the applicant
     must be a registered social worker, or when only a social-work

@@ -117,6 +117,14 @@ def with_page(url: str, param: str, page: int) -> str:
     return urlunsplit((bits.scheme, bits.netloc, bits.path, urlencode(query), ''))
 
 
+def without_params(url: str, names) -> str:
+    """The address without query parameters that change from visit to visit
+    (a timestamp, a 'back' marker) and so are no part of which post it is."""
+    bits = urlsplit(url)
+    kept = [(key, value) for key, value in parse_qsl(bits.query, keep_blank_values=True) if key not in names]
+    return urlunsplit((bits.scheme, bits.netloc, bits.path, urlencode(kept), bits.fragment))
+
+
 def slug_title(href: str) -> str:
     part = unquote(urlsplit(href).path.rstrip('/').rsplit('/', 1)[-1])
     part = re.sub(r'\.(?:pdf|html?|php|aspx)$', '', part, flags=re.I)
@@ -246,6 +254,8 @@ def listed_links(source: dict, client, result: Batch) -> dict:
             raise
         fresh = stale = 0
         for item in items_on(soup, url, pattern):
+            if item['url'] and source.get('ignore_params'):
+                item['url'] = without_params(item['url'], source['ignore_params'])
             if oldest and item['posted'] and item['posted'] < oldest:
                 stale += 1
                 continue

@@ -74,6 +74,13 @@ def main():
         summary = probe(source, prefs, out / name)
         (out / f'{name}.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')
         print(name, 'error: ' + summary['error'] if 'error' in summary else f"{len(summary['jobs'])} jobs, {len(summary['fetched'])} requests")
+        # What the collector made of the pages, one line a post, so a mis-read shows in the run's own log.
+        for line in summary.get('errors', [])[:5] + summary.get('notes', [])[:5]:
+            print('   !', line[:160])
+        for job in summary.get('jobs', []):
+            print('   -', ' | '.join(str(part) for part in (
+                job['title'][:70], job['reference'], job['deadline'], job['level'], job['required_years'],
+                'fit' if job['matches'] else '', f"{len(job['text'])} chars", job['url'][:110])))
 
 
 if __name__ == '__main__':
