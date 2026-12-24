@@ -4,3 +4,5 @@ soupsieve==2.10
 requests==2.34.2
 PyYAML==6.0.2
 pypdf==6.10.0
+# Reads the issuer address in a server certificate (monitor/tls.py).
+cryptography>=42,<60

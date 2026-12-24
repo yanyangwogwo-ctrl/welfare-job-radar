@@ -27,21 +27,24 @@ from .model import canonical_url, clean_text, parse_date, record
 
 # Posts that never need a social-work qualification are dropped at the list,
 # so no request is spent on their advertisement.
-SKIP_TITLES = (r'護士|護理員|治療師|治療助理|司機|廚|文員|照顧員|保健員|工友|職工|清潔|會計|教師|藥劑|中醫|配藥|庶務|維修|技工|保安|'
-               r'船主|舍監|心理學家|nurse|therapist|driver|cook|clerk|account|pharmac|technician|janitor|psychologist')
-GENERIC_LABEL = re.compile(r'^(?:more(?: details)?|details?|詳情|更多|查看|查看更多|了解更多|按此|apply(?: now)?|申請|下載|download|pdf)?$', re.I)
+SKIP_TITLES = (r'護士|護理員|護理助理|治療師|治療助理|司機|廚|文員|文書|秘書|照顧員|保健員|工友|職工|清潔|會計|教師|藥劑|中醫|配藥|庶務|維修|技工|保安|'
+               r'船主|舍監|心理學家|導師|訓練員|服務員|事務員|助理員|活動助理|程序助理|家務|宿舍家長|幼兒工作員|福利工作員|復康工作員|'
+               r'nurse|therapist|driver|cook|clerk|account|pharmac|technician|janitor|psychologist|instructor|\bIT\b')
+GENERIC_LABEL = re.compile(r'^(?:(?:read|learn|view) more|more(?: details)?|view(?: details)?|details?|詳情|更多|查看|查看更多|查看詳情|了解更多|按此|'
+                           r'apply(?: now| for job)?\.?|申請|立即申請|下載|download|pdf)?$', re.I)
 SOCIAL_WORK_LINE = re.compile(r'社工|社會工作|social\s*worker|\bASWO\b|\bSWA\b', re.I)
-REQUIREMENT_LINE = re.compile(r'持|須|必須|負責|具備|required|holder|registered under|responsib', re.I)
-REFERENCE = re.compile(r'(?:職位編號|參考編號|Ref(?:erence)?(?:\s*(?:No|Code))?\.?)\s*[:：]?\s*([A-Za-z0-9][A-Za-z0-9/()&_.\-]*(?:[ \t]?[-–][ \t]?[A-Za-z0-9/()&_.]+|[ \t]\d{2,5})?)', re.I)
+REQUIREMENT_LINE = re.compile(r'[。；]|持|須|必須|負責|具備|具有|經驗|或以上|學歷|required|holder|registered under|responsib|experience', re.I)
 QUALIFIED = re.compile(r'註冊社工|註冊社會工作者|registered social worker|社會工作[^，。；\n]{0,8}(?:學位|文憑)', re.I)
 JOB_TITLE_LINE = re.compile(r'^[^，。；：,;:]{2,30}$')
 JOB_TITLE_WORD = re.compile(r'員|主任|助理|幹事|師|經理|導師|officer|assistant|worker|manager|nurse|driver|coordinator', re.I)
-PLACEHOLDER_TITLE = '（標題待讀取）'
-MARK = '\u2063'  # invisible: flags a line that the page marked up as a heading
+REFERENCE = re.compile(r'(?:職位編號|參考編號|(?<![A-Za-z])Ref(?:erence)?\.?(?:\s*(?:No|Code))?\.?)\s*[:：]?\s*'
+                       r'([A-Za-z0-9][A-Za-z0-9/()&_.\-]*(?:[ \t]?[-–][ \t]?[A-Za-z0-9/()&_.]+|[ \t]\d{2,5})?)', re.I)
 NUMBERED_POST = re.compile(
     r'(?m)^[ \t]*[(（]?(\d{1,3})[)）.、][ \t]*\n?[ \t]*(?P<title>[^\n【]{2,60}?)[ \t]*'
-    r'(?:【\s*職位編號\s*[:：]\s*(?P<a>[^】\n]+)】|職位編號\s*[:：]\s*(?P<b>[A-Za-z][A-Za-z0-9/&()\-]*(?:[ \t]\d{2,5})?)'
-    r'|[(（]\s*Ref\.?\s*[:：]?\s*(?P<c>[^)）\n]+)[)）])(?P<rest>[^\n]*)')
+    r'(?:【\s*職位編號\s*[:：]\s*(?P<a>[^】\n]+)】|[(（]\s*(?:職位編號|Ref\.?(?:\s*No\.?)?)\s*[:：]?\s*(?P<c>[^)）\n]+)[)）]'
+    r'|職位編號\s*[:：]\s*(?P<b>[A-Za-z0-9][A-Za-z0-9/&()\-]*(?:[ \t]\d{2,5})?))(?P<rest>[^\n]*)')
+PLACEHOLDER_TITLE = '（標題待讀取）'
+MARK = '\u2063'  # invisible: flags a line that the page marked up as a heading
 
 
 def wanted(title: str, source: dict) -> bool:
@@ -65,6 +68,7 @@ def main_text(soup, selector: str | None = None) -> str:
     if node is None:
         return ''
     copy = BeautifulSoup(str(node), 'html.parser')
+    # ASP.NET pages wrap the whole body in one <form>, so forms must stay.
     for junk in copy.select('header, nav, footer, aside, .breadcrumb, .menu'):
         junk.decompose()
     return body_text(copy)
@@ -72,7 +76,10 @@ def main_text(soup, selector: str | None = None) -> str:
 
 def reference_in(text: str) -> str:
     match = REFERENCE.search(text or '')
-    return clean_text(match.group(1)).strip(' -–') if match else ''
+    if not match:
+        return ''
+    found = clean_text(match.group(1)).strip(' -–.')
+    return found.rstrip(')') if found.count(')') > found.count('(') else found
 
 
 def with_page(url: str, param: str, page: int) -> str:
@@ -158,13 +165,21 @@ def collect_wp_jobs(source: dict, client) -> Batch:
     return result
 
 
-def collect_link_list(source: dict, client) -> Batch:
+def listed_links(source: dict, client, result: Batch) -> dict:
     pattern = re.compile(source['link_pattern'])
     param, max_pages = source.get('page_param'), int(source.get('max_pages', 1))
-    result, found = Batch(), {}
+    found, first_page_count = {}, 0
     for page in range(1, max_pages + 1):
         url = source['url'] if page == 1 or not param else with_page(source['url'], param, page)
-        soup, fresh = soup_of(client.get(url)), 0
+        try:
+            soup = soup_of(client.get(url))
+        except CrawlError as error:
+            # Some sites answer a page past the last one with an error page.
+            if page > 1 and found and not error.stop_source and re.search(r'HTTP (?:4|5)\d\d', str(error)):
+                result.notes.append(f'第 {page} 頁沒有內容（{str(error)[:40]}），視為已到最後一頁。')
+                break
+            raise
+        fresh = 0
         for anchor in soup.select('a[href]'):
             href = urljoin(url, anchor['href'])
             if not pattern.search(href):
@@ -179,19 +194,31 @@ def collect_link_list(source: dict, client) -> Batch:
             elif len(label) > len(found[key]['label']):
                 found[key]['label'] = label
         result.pages += 1
-        if not param or not fresh:
+        first_page_count = first_page_count or fresh
+        # A short page is the last page, so the one after it is never requested.
+        if not param or not fresh or fresh < first_page_count:
             break
+    return found
+
+
+def collect_link_list(source: dict, client) -> Batch:
+    result = Batch()
+    found = listed_links(source, client, result)
     if not found:
         raise CrawlError('來源沒有符合規則的職位連結；未當作零職位處理。')
+    from_detail = source.get('title_from') == 'detail'
     for item in found.values():
-        title = item['label'] or slug_title(item['url'])
+        title = slug_title(item['url']) if from_detail else (item['label'] or slug_title(item['url']))
         if title and not wanted(title, source):
             continue
         job = record(source, title or PLACEHOLDER_TITLE, item['url'], department='', detail_complete=False)
-        job['title_pending'] = not title
+        job['title_pending'] = from_detail or not title
         apply_deadline(job, 'Closing date: ' + item['extra'])
         result.jobs.append(job)
+    # Social-work titles first, so a per-run request allowance is spent on them.
+    result.jobs.sort(key=lambda job: 0 if SOCIAL_WORK_LINE.search(job['title']) else 1)
     result.listing_complete = True
+    attachment = re.compile(source['detail_pdf_pattern']) if source.get('detail_pdf_pattern') else None
     for job in detail_jobs(client, result.jobs):
         try:
             if urlsplit(job['url']).path.lower().endswith('.pdf'):
@@ -201,11 +228,15 @@ def collect_link_list(source: dict, client) -> Batch:
                 text = main_text(soup, source.get('detail_body'))
                 node = soup.select_one('h1')
                 heading = clean_text(node.get_text(' ', strip=True)) if node else ''
+                if attachment:
+                    # The page only carries the advertisement as a PDF attachment.
+                    pdf = next((link for link in (urljoin(job['url'], a['href']) for a in soup.select('a[href]')) if attachment.search(link)), None)
+                    if pdf:
+                        text = clean_text(text + '\n' + pdf_text(client.get_bytes(pdf)))
             if len(text) < 40:
                 raise CrawlError('詳情頁沒有可讀職位內文。')
-            if job.get('title_pending'):
+            if job.get('title_pending') and (heading or job['title'] == PLACEHOLDER_TITLE):
                 job['title'] = heading or text.splitlines()[0][:120]
-                job['title_pending'] = False
             finish(job, text)
             mark_detail_success(client, job)
         except CrawlError as error:
@@ -222,7 +253,7 @@ def collect_link_list(source: dict, client) -> Batch:
 
 def split_posts(text: str) -> list[dict]:
     """One dict per advertised post: numbered posts with a reference where the
-    document has them, otherwise a window of text under each social-work title."""
+    document has them, otherwise the text under each social-work title."""
     heads = list(NUMBERED_POST.finditer(text))
     posts = []
     if len(heads) >= 3:
@@ -289,23 +320,32 @@ def posts_batch(source: dict, text: str, document_url: str) -> Batch:
         result.jobs.append(job)
     if not result.jobs:
         result.explicit_empty = True
-        result.notes.append('文件已讀取，未見需要社工資格的職位標題。')
+        # Say what was read, so a wrong file or unreadable text is visible on the status page.
+        result.notes.append(f'文件已讀取（{unquote(document_url).rsplit("/", 1)[-1][:60]}，{len(text)} 字），未見需要社工資格的職位標題。'
+                            f'開頭：{text[:80]!r}')
     result.listing_complete = True
     return result
 
 
 def collect_bulletin(source: dict, client) -> Batch:
     url = source['url']
-    soup = soup_of(client.get(url))
+    page = client.get(url)
+    soup = soup_of(page)
     hop = source.get('via_link_text')
     if hop:
         anchor = next((a for a in soup.select('a[href]') if hop in a.get_text(' ', strip=True)), None)
         if not anchor:
             raise CrawlError('找不到指定的職位公告連結。')
         url = urljoin(url, anchor['href'])
-        soup = soup_of(client.get(url))
+        page = client.get(url)
+        soup = soup_of(page)
     pattern = re.compile(source['pdf_pattern'])
-    links = [link for link in (urljoin(url, a['href']) for a in soup.select('a[href]')) if pattern.search(link)]
+    # The PDF may be a link, an embedded viewer, or only named in a script.
+    named = [node.get(attr) for css, attr in (('a[href]', 'href'), ('iframe[src]', 'src'), ('embed[src]', 'src'), ('object[data]', 'data'))
+             for node in soup.select(css)]
+    named += re.findall(r'''["']([^"'<>\s]+\.pdf)["']''', page, flags=re.I)
+    links = [link for link in (urljoin(url, html.unescape(value)) for value in named if value)
+             if pattern.search(link) or pattern.search(unquote(link))]
     if not links:
         raise CrawlError('找不到職位 PDF 連結；未當作零職位處理。')
     document = links[0]

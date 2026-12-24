@@ -52,3 +52,54 @@ def configure_host_tls(session, source):
     for host in requested:
         # Including the trailing slash avoids matching a lookalike host suffix.
         session.mount(f'https://{host}/', LegacyServerAdapter())
+    chain_hosts = set(source.get('fetch_intermediate_hosts', []))
+    if not chain_hosts <= allowed:
+        raise ValueError('Intermediate certificates may only be fetched for a source\'s own hosts.')
+    bundle = intermediate_bundle(sorted(chain_hosts)) if chain_hosts else None
+    if bundle:
+        session.verify = bundle
+
+
+def intermediate_bundle(hosts) -> str | None:
+    """A CA file for servers that leave out their intermediate certificate.
+
+    Browsers fetch the missing certificate from the issuer address printed in
+    the server's own certificate; Python does not. This does the same and adds
+    what it finds to the normal trusted roots. Validation is unchanged: the
+    chain must still end at a trusted root and match the host name, so an
+    unexpected or forged certificate still fails.
+    """
+    import tempfile
+    import urllib.request
+
+    import certifi
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+    from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
+
+    found = []
+    for host in hosts:
+        try:
+            certificate = x509.load_pem_x509_certificate(ssl.get_server_certificate((host, 443), timeout=15).encode())
+            for _ in range(3):
+                access = certificate.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+                address = next((item.access_location.value for item in access
+                                if item.access_method == AuthorityInformationAccessOID.CA_ISSUERS), '')
+                if not address.startswith(('http://', 'https://')):
+                    break
+                with urllib.request.urlopen(address, timeout=15) as reply:
+                    data = reply.read(200_000)
+                issuer = (x509.load_pem_x509_certificate(data) if data.lstrip().startswith(b'-----')
+                          else x509.load_der_x509_certificate(data))
+                if issuer.issuer == issuer.subject:
+                    break  # a root: only the roots already trusted count
+                found.append(issuer.public_bytes(Encoding.PEM).decode())
+                certificate = issuer
+        except Exception:
+            continue  # leave the normal verification to report the problem
+    if not found:
+        return None
+    with open(certifi.where(), encoding='utf-8') as roots, \
+            tempfile.NamedTemporaryFile('w', suffix='.pem', delete=False, encoding='utf-8') as handle:
+        handle.write(roots.read() + '\n' + '\n'.join(found))
+        return handle.name

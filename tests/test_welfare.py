@@ -183,6 +183,89 @@ class WelfareCollectors(unittest.TestCase):
         self.assertEqual((batch.jobs, batch.explicit_empty), ([], True))
 
 
+class FirstLiveRunRepairs(unittest.TestCase):
+    """Cases the first run against the real sites got wrong."""
+
+    def test_reference_is_not_read_out_of_ordinary_words(self):
+        self.assertEqual(welfare.reference_in('Relevant experience is preferred. Apply now'), '')
+        self.assertEqual(welfare.reference_in('(7) 社工 (職位編號:396)'), '396')
+        self.assertEqual(welfare.reference_in('Ref. No.: AB/12-26'), 'AB/12-26')
+
+    def test_numbered_posts_with_a_bracketed_numeric_reference(self):
+        text = ('愛羣現正招聘以下職位' + '。' * 5 + '\n' + '機構簡介' * 60 + '\n'
+                '(2) 社工 (職位編號:354)\n社會工作學士或以上，具5年或以上幼兒童服務經驗。\n'
+                '(7) 社工 (職位編號:396)\n社會工作學士或同等學歷。具有駐校工作經驗者優先。\n'
+                '(9) 活動幹事 (職位編號:401)\n中五程度。\n')
+        posts = welfare.split_posts(text)
+        self.assertEqual([(post['title'], post['reference']) for post in posts], [('社工', '354'), ('社工', '396'), ('活動幹事', '401')])
+        self.assertIn('駐校', posts[1]['body'])
+
+    def test_a_requirement_sentence_is_never_taken_as_a_job_title(self):
+        text = '社會工作員\n社會工作學士或同等學歷。具有駐校工作或支援SEN兒童兩年經驗者。\n持社會工作學位\n'
+        self.assertEqual([post['title'] for post in welfare.split_posts(text)], ['社會工作員'])
+
+    def test_generic_link_text_gives_way_to_the_row_or_the_advert_heading(self):
+        listing = ('<main><div class="job"><h3>社會工作員 (深宵外展)</h3><a href="/jobs/a/">Apply for job.</a></div>'
+                   '<p><a href="/jobs/20261211-02/">Read More</a></p></main>')
+        detail = '<main><h1>社會工作員 (綜合青少年服務)</h1><p>註冊社工，持認可社會工作學位。</p><p>負責個案輔導、小組及社區活動，並協助中心日常運作及服務推廣工作。</p></main>'
+        client = FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/jobs/a/': detail, 'https://example.org/jobs/20261211-02/': detail})
+        batch = collect(source(adapter='link_list', link_pattern=r'/jobs/.+'), client)
+        self.assertEqual(sorted(job['title'] for job in batch.jobs), ['社會工作員 (深宵外展)', '社會工作員 (綜合青少年服務)'])
+        self.assertFalse(any('title_pending' in job for job in batch.jobs))
+
+    def test_title_from_detail_ignores_a_category_shown_in_the_link(self):
+        listing = '<main><a href="/jobs/92493-cp-ss-服務主任社工-長者中心"><span>社會服務</span><span>服務主任</span></a></main>'
+        detail = '<main><h1>服務主任(註冊社工)(長者中心)</h1><p>註冊社工，持認可社會工作學位，具三年經驗。</p><p>負責個案輔導、小組及社區活動，並協助中心日常運作及服務推廣工作。</p></main>'
+        batch = collect(source(adapter='link_list', link_pattern=r'/jobs/\d+', title_from='detail'),
+                        FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/jobs/92493-cp-ss-服務主任社工-長者中心': detail}))
+        self.assertEqual([job['title'] for job in batch.jobs], ['服務主任(註冊社工)(長者中心)'])
+
+    def test_an_error_page_after_the_last_page_ends_the_list_without_failing(self):
+        class Paged(FakeClient):
+            def get(self, url):
+                if url.endswith('p=3'):
+                    raise CrawlError('網站未提供可讀頁面（HTTP 500）。')
+                return super().get(url)
+        def page(*ids):
+            return '<main>' + ''.join(f'<a href="/article/{n}">社會工作員 {n}</a>' for n in ids) + '</main>'
+        detail = '<main><h1>社會工作員</h1><p>註冊社工，持認可社會工作學位或以上學歷。</p><p>負責個案輔導、小組及社區活動，並協助中心日常運作及服務推廣工作。</p></main>'
+        pages = {'https://example.org/jobs': page(1, 2), 'https://example.org/jobs?p=2': page(3, 4)}
+        pages.update({f'https://example.org/article/{n}': detail for n in range(1, 5)})
+        client = Paged(pages=pages)
+        batch = collect(source(adapter='link_list', link_pattern=r'/article/\d+', page_param='p', max_pages=9), client)
+        self.assertEqual((len(batch.jobs), batch.complete, batch.listing_complete), (4, True, True))
+        self.assertTrue(any('最後一頁' in note for note in batch.notes))
+        short = Paged(pages={**pages, 'https://example.org/jobs?p=2': page(3)})
+        collect(source(adapter='link_list', link_pattern=r'/article/\d+', page_param='p', max_pages=9), short)
+        self.assertNotIn('https://example.org/jobs?p=3', short.requested)
+
+    def test_bulletin_finds_an_embedded_or_percent_encoded_pdf_and_skips_other_files(self):
+        text = '職位空缺\n' + '簡介' * 120 + '\n1. 助理社會工作主任【職位編號：ASWO - A】\n持認可社會工作學位。\n2. 司機【職位編號：D - B】\n持駕駛執照。\n3. 社會工作員【職位編號：SWA - C】\n持認可社會工作文憑。\n'
+        wanted_pdf = 'https://example.org/upload/page/21/self/%E8%81%B7%E4%BD%8D%E7%A9%BA%E7%BC%BA_2026-12-18.pdf'
+        page = ('<a href="/upload/page/21/self/application_form.pdf">申請表</a>'
+                '<a href="/upload/page/21/self/%E8%81%B7%E4%BD%8D%E7%A9%BA%E7%BC%BA_2026-12-18.pdf">現有空缺</a>')
+        with mock.patch.object(welfare, 'pdf_text', return_value=text):
+            batch = collect(source(adapter='bulletin', pdf_pattern=r'/upload/page/21/self/[^/]*職位空缺[^/]*\.pdf'),
+                            FakeClient(pages={'https://example.org/jobs': page}, files={wanted_pdf: b'%PDF'}))
+            embedded = collect(source(adapter='bulletin', pdf_pattern=r'/hr_doc/Job_Adv/.+\.pdf'),
+                               FakeClient(pages={'https://example.org/jobs': '<iframe src="/images/hr_doc/Job_Adv/20261218.pdf"></iframe>'},
+                                          files={'https://example.org/images/hr_doc/Job_Adv/20261218.pdf': b'%PDF'}))
+        self.assertEqual([job['url'] for job in batch.jobs], [wanted_pdf, wanted_pdf])
+        self.assertEqual(len(embedded.jobs), 2)
+
+    def test_an_empty_bulletin_says_what_it_read(self):
+        with mock.patch.object(welfare, 'pdf_text', return_value='申請表格 ' * 80):
+            batch = collect(source(adapter='bulletin', pdf_pattern=r'\.pdf$'),
+                            FakeClient(pages={'https://example.org/jobs': '<a href="/form.pdf">表格</a>'}, files={'https://example.org/form.pdf': b'%PDF'}))
+        self.assertTrue(batch.explicit_empty)
+        self.assertIn('form.pdf', batch.notes[0])
+
+    def test_intermediate_certificates_are_only_fetched_for_a_sources_own_hosts(self):
+        from monitor.tls import configure_host_tls
+        with self.assertRaises(ValueError):
+            configure_host_tls(mock.Mock(), {'allowed_hosts': ['example.org'], 'fetch_intermediate_hosts': ['other.example']})
+
+
 class WelfareConfig(unittest.TestCase):
     def test_every_source_is_https_on_its_own_host_with_what_its_collector_needs(self):
         sources, prefs = read_config(ROOT)

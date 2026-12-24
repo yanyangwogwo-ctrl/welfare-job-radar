@@ -9,7 +9,7 @@ stale_after_hours: 36
 welfare:
   levels: [degree]
   max_required_years: 2
-  senior_titles: '中心主任|服務主任|單位主任|院長|經理|督導|隊長|高級|總監|senior|manager|supervisor|team leader|in-charge|director|chief'
+  senior_titles: '中心主任|服務主任|單位主任|副主任|社工職級|院長|經理|督導|隊長|高級|總監|senior|manager|supervisor|team leader|in-charge|director|chief'
   # 服務範疇標籤，只用嚟篩選，唔影響「合適」判斷。
   service_areas:
     - {id: elderly, label: 長者, weight: 50, terms: [長者, 安老, 護老, 照顧者, elderly, ageing, carer]}
