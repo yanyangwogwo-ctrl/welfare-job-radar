@@ -1,25 +1,28 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-HK">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="香港社福機構社工職位監察：按機構、學歷級別、服務範疇及日期搜尋官方招聘資料，查看來源更新狀態。">
+  <meta name="description" content="香港社福機構社工職位：每日報告加全部職位資料庫，每個職位都連去官方廣告。">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#173e77">
-  <title>社福職位雷達 · Welfare Job Radar</title>
-  <link rel="stylesheet" href="./styles.css?v=20261118-reliability">
-  <script type="module" src="./app.js?v=20261224-scope"></script>
+  <meta name="theme-color" content="#ffffff">
+  <title>社福職位雷達</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+HK:wght@600;900&display=swap">
+  <link rel="stylesheet" href="./styles.css?v=20261224-sheet2">
+  <script type="module" src="./app.js?v=20261224-sheet2"></script>
 </head>
 <body>
-  <a class="skip-link" href="#results">跳至職位結果</a>
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">社</span><div><strong>社福職位雷達</strong><span>Welfare Job Radar · 社工職位每日監察</span></div></div>
-    <div class="top-actions"><span class="schedule-label">每日檢索 · 香港時間</span><button type="button" class="button button-outline" id="export-button">匯出 CSV</button></div>
+  <a class="skip" href="#view">跳去內容</a>
+  <header class="masthead">
+    <p class="name">社福職位雷達</p>
+    <p class="updated" id="updated"></p>
   </header>
-  <main id="app" aria-busy="true"><p class="loading-message" role="status">正在讀取職位及來源狀態…</p></main>
-  <noscript><p class="loading-message">請啟用 JavaScript 使用關鍵字篩選。官方招聘網址仍可在原有書籤開啟。</p></noscript>
-  <dialog id="job-dialog" aria-labelledby="job-dialog-title"></dialog>
-  <dialog id="save-dialog" aria-labelledby="save-dialog-title"></dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <main id="app" aria-busy="true"><p class="loading" role="status">讀緊今日嘅職位…</p></main>
+  <footer class="colophon">
+    <p>每日自動讀各機構嘅官方招聘頁，報告由 AI 讀完廣告內文再整理。申請之前請以官方廣告為準。</p>
+  </footer>
+  <noscript><p class="loading">呢個網站要開 JavaScript 先睇到職位。</p></noscript>
 </body>
 </html>

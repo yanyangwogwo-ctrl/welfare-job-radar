@@ -168,7 +168,8 @@ def radar_item(job: dict, note: str, now: datetime, start) -> dict:
             'level': LEVELS.get(job.get('level'), ''), 'years': '' if years is None else ('冇年資要求' if years == 0 else f'要 {years} 年經驗'),
             'deadline': job.get('deadline') if job.get('deadline_type') == 'closing' else None,
             'listed': effective_date(job) or None, 'new_today': new_today(job, now, start), 'closing_soon': closing_soon(job, now),
-            'tags': [tag['label'] for tag in tags_of(job) if not tag['id'].startswith(('level-', 'years-'))], 'note': note}
+            # Only the 'not preferred' marks: the note says what the service is, in the advert's own terms.
+            'tags': [tag['label'] for tag in tags_of(job) if tag['id'].startswith('less-')], 'note': note}
 
 
 def build(feed: dict, decisions: dict, manual: list[dict], now=None) -> dict:
@@ -236,7 +237,9 @@ def line_for(item: dict) -> str:
     marks = ''.join(mark for mark, on in (('【今日新增】', item['new_today']), ('【快截止】', item['closing_soon'])) if on)
     via = f"（{item['source']}）" if item['source'] else ''
     tail = f" — {item['note']}" if item['note'] else ''
-    return f"- {marks}{item['institution']}：[{item['title']}]({item['url']}){via}｜{'、'.join(facts)}{tail}"
+    # Several posts of one organisation often share a title; the reference tells them apart.
+    ref = f"（{item['reference']}）" if item['reference'] and item['reference'] not in item['title'] else ''
+    return f"- {marks}{item['institution']}：[{item['title']}]({item['url']}){ref}{via}｜{'、'.join(facts)}{tail}"
 
 
 def render(report: dict, site: str) -> str:

@@ -556,6 +556,33 @@ class WhatTheApplicantWants(unittest.TestCase):
         self.assertEqual(plain['score'], 90)
         self.assertFalse([tag for tag in plain['subjects'] if tag['id'].startswith('less-')])
 
+    def test_school_social_work_named_only_in_the_advert_text_is_marked(self):
+        # Seen on 24 Dec 2026: these read as ordinary posts because the title says nothing about schools.
+        adverts = [('助理主任幹事 (社工 ASWO)', '本會學校社會工作部現誠聘以下合約職位：\n負責中學學校社工工作，包括學生及家長小組工作\n須持有本港認可社會工作學士學位之註冊社工'),
+                   ('社會工作員', '學校社會工作服務 – 學校支援服務\n－駐校社會工作：負責提供小學全方位學生輔導服務\n－必須為註冊社會工作員。\n－持認可之社工學士學位。')]
+        for title, body in adverts:
+            with self.subTest(body[:12]):
+                self.assertIn('非首選：學校社工', [tag['label'] for tag in self.judge(title, body)['subjects']])
+
+    def test_school_experience_or_school_programmes_do_not_make_a_school_social_work_post(self):
+        for body in ('持認可社會工作學士學位，需為註冊社工\n具小學駐校服務經驗優先', '註冊社工，持認可社會工作文憑。\n推動及支援學校服務計劃'):
+            with self.subTest(body[-10:]):
+                self.assertFalse([tag for tag in self.judge('社會工作員', body)['subjects'] if tag['id'].startswith('less-')])
+
+    def test_a_relief_houseparent_post_is_residential(self):
+        result = self.judge('社會工作員 (替家長)', '註冊社會工作者，持認可社會工作文憑或以上學歷。')
+        self.assertIn('非首選：院舍', [tag['label'] for tag in result['subjects']])
+
+    def test_years_are_read_when_a_long_list_of_services_sits_between_the_number_and_the_word_experience(self):
+        cases = {'持認可社會工作學士學位，需為註冊社工\n需具最少兩年以上學前復康服務或小學駐校服務經驗': 2,
+                 '註冊社工，持認可社會工作文憑。\n具最少2年青少年服務、學校服務、輔導、小組工作或社區發展工作經驗': 2,
+                 # A date or a contract length is not a number of years of experience.
+                 '註冊社工，持認可社會工作文憑。\n合約期至2027年8月31日具相關工作經驗': 0,
+                 '註冊社工，持認可社會工作文憑。\n一年合約職位具青少年工作經驗': 0}
+        for body, years in cases.items():
+            with self.subTest(body[-14:]):
+                self.assertEqual(self.judge('社會工作員', body)['required_years'], years)
+
     def test_overnight_duty_in_the_text_marks_a_residential_post(self):
         result = self.judge('社會工作員', '註冊社工，持認可社會工作文憑。需輪班工作，包括通宵更。')
         self.assertIn('非首選：院舍', [tag['label'] for tag in result['subjects']])

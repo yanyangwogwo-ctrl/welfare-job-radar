@@ -121,7 +121,11 @@ DEGREE = re.compile(r'社會工作(?:學)?(?:學士)?學位|社會工作(?:學)?
                     r'social work[^.\n;]{0,25}degree|\baswo\b|助理社會工作主任', re.I)
 DIPLOMA = re.compile(r'社會工作[^，。；\n]{0,8}文憑|社工[^，。；\n]{0,4}文憑|文憑社工|副學士|高級文憑|(?:diploma|associate degree)[^.\n;]{0,40}social work|'
                      r'social work[^.\n;]{0,25}(?:diploma|associate degree)|\bswa\b|社會工作助理', re.I)
-YEARS_OF_EXPERIENCE = re.compile(r'([一二兩三四五六七八九十]|\d{1,2})\s*年[^，。；\n]{0,14}?經驗|(\d{1,2})\s*\+?\s*years?[^.;\n]{0,40}?experience|'
+# A number of years, then 'experience' in the same clause. The services the
+# experience must be in can be a long list ('最少2年青少年服務、學校服務、輔導…經驗').
+# A year in a date ('2027年8月31日') or the length of a contract is not a number of years.
+YEARS_OF_EXPERIENCE = re.compile(r'(?<![\d零〇一二三四五六七八九十])([一二兩三四五六七八九十]|\d{1,2})\s*年(?!\s*[\d一二三四五六七八九十]{1,2}\s*月)(?!\s*(?:合約|制|期|級))'
+                                 r'[^，。；\n]{0,40}?經驗|(\d{1,2})\s*\+?\s*years?[^.;\n]{0,40}?experience|'
                                  r'experience[^.;\n]{0,25}?(\d{1,2})\s*\+?\s*years?', re.I)
 PREFERRED = re.compile(r'優先|為佳|更佳|preferred|preferably|preferable|advantage|an asset', re.I)
 MANDATORY = re.compile(r'最少|至少|不少於|須具|必須具|at least|minimum|must have', re.I)
