@@ -37,8 +37,10 @@ class FakeClient:
         self.requested.append(url)
         return self.files[url]
 
-    def response(self, url):
+    def response(self, url, headers=None):
         self.requested.append(url)
+        if headers:
+            return mock.Mock(text=self.pages[(url, headers['Accept-Language'])])
         return self.api[url]
 
 
@@ -266,14 +268,202 @@ class FirstLiveRunRepairs(unittest.TestCase):
             configure_host_tls(mock.Mock(), {'allowed_hosts': ['example.org'], 'fetch_intermediate_hosts': ['other.example']})
 
 
+CATALOGUE = """<main><ul>
+<li><a href="javascript:">
+<div><span>截止申請日期</span> <span>2027-01-22</span></div>
+<strong>軌跡發展主任 - 兒童之家</strong>
+<p>申請職位編號 : 01-SGH-BGCA-TDC(FT/TSW)-261224</p>
+<p><em>#兒童之家</em></p></a></li>
+<li><a href="javascript:">
+<div><span>截止申請日期</span> <span>2027-01-22</span></div>
+<strong>School Social Worker - Stationing Secondary School</strong>
+<p>Ref: 09_SSW-BGCA-SWK3A-261224</p>
+<p><em>#Stationing Secondary School</em></p></a></li>
+<li><a href="javascript:">
+<div><span>截止申請日期</span> <span>2027-01-17</span></div>
+<strong>社會工作員 (學位社工) – 童心計劃</strong>
+<p>申請職位編號 : 16-PRO-BGCA-SWK3A-261218</p>
+<p><em>#童心計劃</em></p></a></li>
+<li><a href="javascript:">
+<div><span>截止申請日期</span> <span>2026-12-26</span></div>
+<strong>School Social Worker - Stationing Secondary School</strong>
+<p>Ref: 09_SSW-BGCA-SWK3A-261127</p>
+<p><em>#Stationing Secondary School</em></p></a></li>
+</ul>
+<div>
+<strong>軌跡發展主任 - 兒童之家</strong>
+<p>火炭/天水圍</p>
+<strong>職責內容</strong>
+<p>與兒童建立關係，制定個人發展計劃</p>
+<strong>要求</strong>
+<p>註冊社工，持社會工作學士學位或以上學歷</p>
+<p>及編號 : 01-SGH-BGCA-TDC(FT/TSW)-261224 。</p></div>
+<div>
+<strong>School Social Worker - Stationing Secondary School</strong>
+<p>-</p>
+<strong>職責內容</strong>
+<p>%s</p>
+<strong>申請方法</strong>
+<p>於 2027-01-22 或以前郵寄</p></div>
+<div>
+<strong>社會工作員 (學位社工) – 童心計劃</strong>
+<p>元朗</p>
+<strong>職責內容</strong>
+<p>協助社工提供有關兒童及青少年的行為輔導及推行各項活動</p>
+<strong>要求</strong>
+<p>持認可社會工作學位或以上程度之註冊社工</p></div>
+<div>
+<strong>School Social Worker - Stationing Secondary School</strong>
+<p>-</p>
+<strong>職責內容</strong>
+<p>%s</p>
+<strong>申請方法</strong>
+<p>於 2026-12-26 或以前郵寄</p></div>
+</main>"""
+ENGLISH_ADVERT = 'Provide school social work service. Degree in Social Work and Registered Social Worker.'
+
+WEEKLY = """http://www.example.org
+本會現誠聘以下職位：
+1.註冊護士 - Health
+Programme for Adults
+(編號：RN-JC(KFW)/04/12/26/M)
+職責範圍：
+–支援單位日常服務運作
+申請資格：
+–持護理學學士或以上學歷
+2.社會工作員
+(編號：SW(JCPC-3)/04/12/26/M) *
+職責範圍：
+–個案管理、家長工作
+申請資格：
+–認可社會工作文憑或以上學歷，必須為註冊社工
+3.計劃主任 (編號：PO(HQ)/04/12/26/M) *
+職責範圍：
+–推行社區計劃
+申請資格：
+–持認可社會工作學位，必須為註冊社工
+"""
+
+
+class SecondLiveRunRepairs(unittest.TestCase):
+    """Cases found by reading the real pages after the second run."""
+
+    def test_a_dated_catalogue_pairs_each_listed_post_with_its_own_advertisement(self):
+        page = CATALOGUE % ('請參閱英文版本', '請參閱英文版本')
+        english = CATALOGUE % (ENGLISH_ADVERT, ENGLISH_ADVERT)
+        client = FakeClient(pages={'https://example.org/jobs': page, ('https://example.org/jobs', 'en'): english})
+        batch = collect(source(adapter='page_posts', alternate_language='en'), client)
+        jobs = {job['reference']: job for job in batch.jobs}
+        self.assertEqual(sorted(jobs), ['01-SGH-BGCA-TDC(FT/TSW)-261224', '09_SSW-BGCA-SWK3A-261127', '09_SSW-BGCA-SWK3A-261224', '16-PRO-BGCA-SWK3A-261218'])
+        first = jobs['01-SGH-BGCA-TDC(FT/TSW)-261224']
+        self.assertEqual((first['title'], first['deadline']), ('軌跡發展主任 - 兒童之家', '2027-01-22'))
+        self.assertIn('社會工作學士學位', first['description'])
+        self.assertNotIn('童心計劃', first['description'])
+        # Two posts share a title: each keeps its own deadline, and the text only printed in English is filled in.
+        self.assertEqual(jobs['09_SSW-BGCA-SWK3A-261127']['deadline'], '2026-12-26')
+        self.assertIn('Degree in Social Work', jobs['09_SSW-BGCA-SWK3A-261224']['description'])
+        self.assertEqual(evaluate(jobs['16-PRO-BGCA-SWK3A-261218'], PREFS)['level'], 'degree')
+
+    def test_a_page_without_that_shape_is_not_read_as_a_catalogue(self):
+        self.assertEqual(welfare.catalogue_posts('截止日期 2027-01-22\n社會工作員\n持認可社會工作學位\n2027-01-23\n活動幹事\n中五程度\n'), [])
+
+    def test_section_headings_inside_an_advert_are_not_posts(self):
+        page = ('<main><h3>職位空缺</h3>'
+                '<h4>Assistant Director (Service Operations)</h4><h4>Key Responsibilities:</h4><ul><li>Lead designated service clusters.</li></ul>'
+                '<h4>Requirements:</h4><ul><li>A Master\'s degree in Social Work, and a Registered Social Worker in Hong Kong;</li></ul>'
+                '<h4>助理社會工作主任 (ASWO)</h4><ul><li>註冊社工，持認可社會工作學士學位。</li></ul>'
+                '<h4>登記護士</h4><ul><li>持登記護士證書。</li></ul>' + '<p>本會為市民提供精神健康服務。</p>' * 12 + '</main>')
+        batch = collect(source(adapter='page_posts'), FakeClient(pages={'https://example.org/jobs': page}))
+        self.assertEqual([job['title'] for job in batch.jobs], ['Assistant Director (Service Operations)', '助理社會工作主任 (ASWO)'])
+        self.assertIn('Registered Social Worker', batch.jobs[0]['description'])
+
+    def test_a_post_linked_twice_is_one_record_read_from_the_page_that_has_the_text(self):
+        listing = ('<main><div><a href="/vacancy/detail/253650">高級社會工作員 〈旺角〉</a><p><a href="/vacancy/detail/253650"></a>'
+                   '<a href="/eng/vacancy/detail/253650">詳情請參閱英文版本</a></p></div>'
+                   '<a href="/vacancy/detail/253528">社會工作員〈火炭〉\n須為註冊社會工作者</a></main>')
+        english = '<main><h1>Society</h1><p>Senior Social Worker II. Degree in Social Work, Registered Social Worker, with 5 years of experience.</p></main>'
+        chinese = '<main><h1>協會</h1><p>社會工作員：須為註冊社會工作者及持有認可社會工作文憑，具幼兒及家長工作經驗者優先。</p></main>'
+        client = FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/eng/vacancy/detail/253650': english,
+                                   'https://example.org/vacancy/detail/253528': chinese})
+        batch = collect(source(adapter='link_list', link_pattern=r'/vacancy/detail/\d+', same_post=r'/vacancy/detail/(\d+)'), client)
+        self.assertEqual([(job['title'], job['url']) for job in batch.jobs],
+                         [('高級社會工作員 〈旺角〉', 'https://example.org/eng/vacancy/detail/253650'), ('社會工作員〈火炭〉', 'https://example.org/vacancy/detail/253528')])
+        self.assertEqual((batch.complete, batch.errors), (True, []))
+        self.assertNotIn('https://example.org/vacancy/detail/253650', client.requested)
+
+    def test_weekly_bulletins_are_read_once_each_and_split_by_number(self):
+        def row(title, day, link):
+            cell = f'<a href="{link}">詳情</a>' if link else '-'
+            return f'<tr><td>{title}</td><td>{day}</td><td>{cell}</td></tr>'
+        today = welfare.datetime.now(welfare.ZoneInfo('Asia/Hong_Kong')).date()
+        recent = (today - welfare.timedelta(days=5)).strftime('%Y年%m月%d日')
+        old = (today - welfare.timedelta(days=200)).strftime('%Y年%m月%d日')
+        table = ('<table><tr><th>職位名稱</th><th>刊登日期</th><th>詳情</th></tr>'
+                 + row('註冊護士', recent, '/uploads/cms/job/1/pdf_tc/Web Posting.pdf') + row('社會工作員', recent, '/uploads/cms/job/2/pdf_tc/Web Posting.pdf')
+                 + row('計劃主任', recent, '/uploads/cms/job/3/pdf_tc/Web Posting.pdf') + row('社會工作員', recent, '') + row('社會工作員', old, '/uploads/cms/job/0/pdf_tc/Old.pdf')
+                 + '</table>')
+        first = 'https://example.org/uploads/cms/job/1/pdf_tc/Web Posting.pdf'
+        client = FakeClient(pages={'https://example.org/jobs': table}, files={first: b'%PDF'})
+        with mock.patch.object(welfare, 'pdf_text', return_value=WEEKLY):
+            batch = collect(source(adapter='table_bulletins', link_pattern=r'/uploads/cms/job/\d+/.+\.pdf', page_param='page', max_pages=9, max_age_days=60), client)
+        self.assertEqual(client.requested, ['https://example.org/jobs', first])  # one list page, one bulletin, nothing past the age limit
+        self.assertEqual([(job['title'], job['reference']) for job in batch.jobs],
+                         [('社會工作員', 'SW(JCPC-3)/04/12/26/M'), ('計劃主任', 'PO(HQ)/04/12/26/M'), ('社會工作員', '')])
+        verdicts = [evaluate(job, PREFS) for job in batch.jobs]
+        self.assertEqual([(v['level'], v['matches']) for v in verdicts], [('diploma', False), ('degree', True), ('unknown', False)])
+        self.assertNotIn('護理學', batch.jobs[0]['description'])  # each post keeps only its own section
+        self.assertEqual(batch.jobs[2]['url'], 'https://example.org/jobs')
+
+    def test_references_come_from_labels_not_from_ordinary_words(self):
+        cases = {'Reference No.:\n(職位編號) MAI/KCC/08-24 Region:': 'MAI/KCC/08-24', 'Please refer to Chinese version': '',
+                 'with reference to the above': '', 'Ref code : 09_SSW-BGCA-TL-261218': '09_SSW-BGCA-TL-261218',
+                 'Job Reference: 14_CAO-BGCA-ITD-ITSE-261127': '14_CAO-BGCA-ITD-ITSE-261127', 'Ref No. (please quote)': '',
+                 '申請職位編號 : 01-SGH-BGCA-TDC(FT/TSW)-261224': '01-SGH-BGCA-TDC(FT/TSW)-261224'}
+        for text, expected in cases.items():
+            with self.subTest(text):
+                self.assertEqual(welfare.reference_in(text), expected)
+
+    def test_degree_wording_seen_on_the_real_sites(self):
+        self.assertEqual(judged('社工', '社工學士學歷或以上；具精神復康工作經驗者優先。')['level'], 'degree')
+        self.assertTrue(judged('社工', '社工學士學歷或以上。具三年或以上精神健康工作經驗者優先。')['matches'])
+        self.assertEqual(judged('社會工作員', '註冊社工，持認可社會工作文憑/副學士學位或同等學歷。')['level'], 'diploma')
+
+    def test_a_source_marked_for_manual_checking_sends_no_request(self):
+        sources, _ = read_config(ROOT)
+        manual = next(item for item in sources if item.get('capability') == 'manual')
+        client = FakeClient()
+        batch = collect(manual, client)
+        self.assertEqual((client.requested, batch.capability, batch.listing_complete), ([], 'manual', False))
+
+    def test_a_deliberate_change_of_scope_starts_a_new_baseline(self):
+        from monitor.model import record
+        from monitor.adapters import Batch
+        from monitor.store import fresh_store, reconcile
+        _, prefs = read_config(ROOT)
+        place, now = source(notes='x', name='x', enabled=True), '2026-12-24T10:00:00+00:00'
+        def batch(count):
+            return Batch(jobs=[record(place, f'社會工作員 {n}', f'https://example.org/jobs/{n}', description='持認可社會工作學位') for n in range(count)])
+        state = fresh_store()
+        reconcile(state, place, batch(40), now, prefs)
+        reconcile(state, place, batch(6), now, prefs)
+        self.assertIn('職位數量大幅減少，暫不判定舊職位消失。', state['sources']['x']['errors'])
+        reconcile(state, {**place, 'scope': 2}, batch(6), now, prefs)
+        self.assertEqual((state['sources']['x']['errors'], state['sources']['x']['last_listing_count']), ([], 6))
+        reconcile(state, {**place, 'scope': 2}, batch(1), now, prefs)  # the guard is back for the new baseline
+        self.assertIn('職位數量大幅減少，暫不判定舊職位消失。', state['sources']['x']['errors'])
+
+
 class WelfareConfig(unittest.TestCase):
     def test_every_source_is_https_on_its_own_host_with_what_its_collector_needs(self):
         sources, prefs = read_config(ROOT)
         self.assertEqual(prefs['profile'], 'welfare')
-        needs = {'wp_jobs': ['api'], 'link_list': ['link_pattern'], 'bulletin': ['pdf_pattern'], 'page_posts': []}
+        needs = {'wp_jobs': ['api'], 'link_list': ['link_pattern'], 'bulletin': ['pdf_pattern'], 'page_posts': [],
+                 'table_bulletins': ['link_pattern'], 'availability_check': ['manual_reason']}
         for item in sources:
             with self.subTest(item['id']):
                 self.assertIn(item['adapter'], needs)
+                # A source the program may not read is marked for checking by hand, never left half-working.
+                self.assertEqual(item['adapter'] == 'availability_check', item.get('capability') == 'manual')
                 for key in needs[item['adapter']] + ['institution', 'name', 'notes']:
                     self.assertTrue(item.get(key))
                 for url in [item['url'], item.get('api', item['url'])]:

@@ -119,7 +119,7 @@ def evaluate(job: dict, prefs: dict) -> dict:
 SOCIAL_WORK_TITLE = re.compile(r'社工|社會工作|social\s*work|\baswo\b|\bswa\b|\brsw\b', re.I)
 SOCIAL_WORK_REQUIRED = re.compile(r'註冊社工|註冊社會工作者|registered social worker|\brsw\b|社會工作[^，。；\n]{0,8}(?:學位|文憑)|'
                                   r'(?:degree|diploma)[^.\n;]{0,40}social work', re.I)
-DEGREE = re.compile(r'社會工作(?:學)?(?:學士)?學位|社工學位|學位社工|社會工作學士|(?:degree|bachelor)[^.\n;]{0,40}social work|'
+DEGREE = re.compile(r'社會工作(?:學)?(?:學士)?學位|社會工作(?:學)?學士|社工(?:學)?(?:學士)?學位|社工(?:學)?學士|學位社工|(?:degree|bachelor)[^.\n;]{0,40}social work|'
                     r'social work[^.\n;]{0,25}degree|\baswo\b|助理社會工作主任', re.I)
 DIPLOMA = re.compile(r'社會工作[^，。；\n]{0,8}文憑|社工[^，。；\n]{0,4}文憑|文憑社工|副學士|高級文憑|(?:diploma|associate degree)[^.\n;]{0,40}social work|'
                      r'social work[^.\n;]{0,25}(?:diploma|associate degree)|\bswa\b|社會工作助理', re.I)

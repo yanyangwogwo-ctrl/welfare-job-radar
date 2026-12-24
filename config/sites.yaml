@@ -26,17 +26,18 @@ sources:
 - {id: naac, institution: 鄰舍輔導會, name: 鄰舍輔導會每週職位 PDF, group: naac, adapter: bulletin, enabled: true,
    url: 'https://www.naac.org.hk/zh-hant/join_us/', pdf_pattern: '/upload/page/21/self/[^/]*職位空缺[^/]*\.pdf',
    allowed_hosts: [www.naac.org.hk], notes: 每週一份 PDF，職位有編號。}
-- {id: ych, institution: 仁濟醫院, name: 仁濟醫院社會服務部每週職位 PDF, group: ych, adapter: bulletin, enabled: true,
-   url: 'https://www.ychss.org.hk/join-us', pdf_pattern: '/hr_doc/Job_Adv/.+\.pdf',
-   allowed_hosts: [www.ychss.org.hk], notes: PDF 版面未核對過，首輪要睇分段有冇錯。}
+- {id: ych, institution: 仁濟醫院, name: 仁濟醫院社會服務部每週職位 PDF, group: ych, adapter: availability_check, capability: manual, enabled: true,
+   url: 'https://www.ychss.org.hk/join-us', manual_reason: 每週職位 PDF 放喺網站 robots.txt 唔准自動讀取嘅資料夾,
+   allowed_hosts: [www.ychss.org.hk], notes: 要自己開官方頁睇每週職位 PDF；網站唔准程式讀嗰個資料夾，所以冇繞過。}
 - {id: heephong, institution: 協康會, name: 協康會工作機會, group: heephong, adapter: link_list, enabled: true,
-   url: 'https://www.heephong.org/vacancy', link_pattern: '/vacancy/detail/\d+',
+   url: 'https://www.heephong.org/vacancy', link_pattern: '/vacancy/detail/\d+', same_post: '/vacancy/detail/(\d+)',
    allowed_hosts: [www.heephong.org], fetch_intermediate_hosts: [www.heephong.org],
-   notes: 約 24 個職位，每個一頁。伺服器冇送中繼憑證，要自己補。}
-- {id: hongchi, institution: 匡智會, name: 匡智會職位空缺, group: hongchi, adapter: link_list, enabled: true,
-   url: 'https://www.hongchi.org.hk/tc/join-us', link_pattern: '/uploads/cms/job/\d+/.+\.pdf', page_param: page, max_pages: 40,
-   max_detail_fetches: 40, min_request_interval: 2,
-   allowed_hosts: [www.hongchi.org.hk], notes: 列表分 40 頁，每個職位係一份 PDF；詳情分批讀。}
+   notes: 約 24 個職位，每個一頁；只有英文版嘅職位會讀英文頁。伺服器冇送中繼憑證，要自己補。}
+- {id: hongchi, institution: 匡智會, name: 匡智會職位空缺, group: hongchi, adapter: table_bulletins, enabled: true,
+   url: 'https://www.hongchi.org.hk/tc/join-us', link_pattern: '/uploads/cms/job/\d+/.+\.pdf', page_param: page, max_pages: 45,
+   max_age_days: 62, max_detail_fetches: 12, min_request_interval: 2, scope: 2,
+   allowed_hosts: [www.hongchi.org.hk],
+   notes: 只睇最近兩個月（官方講明刊登兩個月冇回覆即唔考慮）。同一星期嘅職位共用一份 PDF，每份讀一次再按編號分開；冇附 PDF 嘅職位只有標題同日期。}
 - {id: fuhong, institution: 扶康會, name: 扶康會職位空缺, group: fuhong, adapter: link_list, enabled: true,
    url: 'https://www.fuhong.org/Position.aspx', link_pattern: 'PositionDetail\.aspx\?id=\d+',
    allowed_hosts: [www.fuhong.org], notes: 約 20 個職位，每個一頁。}
@@ -44,9 +45,9 @@ sources:
    url: 'https://yang.org.hk/career-opportunity-chi/', link_pattern: 'yang\.org\.hk/jobs/.+', max_detail_fetches: 30,
    allowed_hosts: [yang.org.hk, www.yang.org.hk], notes: 約 70 個職位，每個一頁；詳情分批讀。}
 - {id: bgca, institution: 香港小童群益會, name: 小童群益會加入我們, group: bgca, adapter: page_posts, enabled: true,
-   url: 'https://www.bgca.org.hk/articles/join-our-team',
+   url: 'https://www.bgca.org.hk/articles/join-our-team', alternate_language: en,
    allowed_hosts: [www.bgca.org.hk], fetch_intermediate_hosts: [www.bgca.org.hk],
-   notes: 全部職位喺同一頁，連結只能指去呢頁。伺服器冇送中繼憑證，要自己補。}
+   notes: 全部職位喺同一頁（先有清單，後有每個職位全文），連結只能指去呢頁。伺服器冇送中繼憑證，要自己補。}
 - {id: hohcs, institution: 基督教靈實協會, name: 靈實招聘網, group: hohcs, adapter: link_list, enabled: true,
    url: 'https://recruit.hohcs.org.hk/', link_pattern: '/article/\d+', page_param: p, max_pages: 15, max_detail_fetches: 30,
    allowed_hosts: [recruit.hohcs.org.hk], notes: 約 100 個職位分頁列出；詳情分批讀。}

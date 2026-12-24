@@ -61,6 +61,11 @@ def add_history(state: dict, job: dict, kind: str, now: str, before: dict | None
 def reconcile(state: dict, source: dict, batch: Batch, now: str, prefs: dict) -> dict:
     previous = state['sources'].get(source['id'], {})
     last_count = previous.get('last_listing_count', previous.get('last_complete_count', 0))
+    # A source whose configured scope was changed on purpose (what is listed,
+    # how far back) starts a new baseline; the old count says nothing about it.
+    scope = str(source.get('scope', ''))
+    if scope != previous.get('scope', ''):
+        last_count = 0
     listing_complete = batch.complete if batch.listing_complete is None else batch.listing_complete
     capability = batch.capability or source.get('capability', 'pending' if source.get('adapter') == 'availability_check' else 'full')
     guarded_listing = False
@@ -181,7 +186,7 @@ def reconcile(state: dict, source: dict, batch: Batch, now: str, prefs: dict) ->
               'external_failure': external,
               'baseline_started': bool(unique) or existing_source_jobs or previous.get('baseline_started', False)}
     if listing_complete:
-        health.update(last_listing_success=now, last_listing_count=len(unique))
+        health.update(last_listing_success=now, last_listing_count=len(unique), scope=scope)
     if batch.complete:
         health.update(last_success=now, last_complete_count=len(unique), baseline_completed=True)
     state['sources'][source['id']] = health

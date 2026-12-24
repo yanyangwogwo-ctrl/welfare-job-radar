@@ -7,6 +7,8 @@ config-driven collector here:
 * ``link_list``   a page of links, one advertisement per link (HTML or PDF)
 * ``bulletin``    one PDF that holds every current vacancy
 * ``page_posts``  one HTML page that holds every current vacancy
+* ``table_bulletins``  a table of posts whose rows link to weekly PDFs, each
+  PDF holding every post advertised that week
 
 Nothing here guesses at an API or works round a block: every request goes
 through PublicClient, which honours robots.txt, allowed hosts and pacing.
@@ -17,7 +19,10 @@ import hashlib
 import html
 import io
 import re
+from datetime import datetime, timedelta
 from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
+
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
@@ -37,12 +42,25 @@ REQUIREMENT_LINE = re.compile(r'[。；]|持|須|必須|負責|具備|具有|經
 QUALIFIED = re.compile(r'註冊社工|註冊社會工作者|registered social worker|社會工作[^，。；\n]{0,8}(?:學位|文憑)', re.I)
 JOB_TITLE_LINE = re.compile(r'^[^，。；：,;:]{2,30}$')
 JOB_TITLE_WORD = re.compile(r'員|主任|助理|幹事|師|經理|導師|officer|assistant|worker|manager|nurse|driver|coordinator', re.I)
-REFERENCE = re.compile(r'(?:職位編號|參考編號|(?<![A-Za-z])Ref(?:erence)?\.?(?:\s*(?:No|Code))?\.?)\s*[:：]?\s*'
+# An English label needs "No"/"Code" or a colon after it, so that "refer to"
+# and "reference to" in ordinary sentences are not read as a label.
+REFERENCE = re.compile(r'(?:(?:職位|參考)編號\s*[:：]?|(?<![A-Za-z])Ref(?:erence)?\b\.?\s*(?:(?:No|Code|Number)\b\.?\s*[:：]?|[:：]))\s*'
+                       r'(?:[(（]\s*(?:申請|工作)?(?:職位|參考)編號\s*[)）]\s*)?'
                        r'([A-Za-z0-9][A-Za-z0-9/()&_.\-]*(?:[ \t]?[-–][ \t]?[A-Za-z0-9/()&_.]+|[ \t]\d{2,5})?)', re.I)
+# A heading that names a part of an advertisement, not a post.
+SECTION_LABEL = re.compile(r'^(?:(?:key |main |major |job )?(?:responsibilities|duties|requirements|qualifications?|descriptions?)|applications?|how to apply|'
+                           r'remarks?(?: ?/ ?statement)?|benefits|(?:主要)?職責|工作(?:範圍|內容|性質)|(?:入職)?(?:要求|條件)|資歷(?:要求)?|申請(?:方法|手續)|'
+                           r'薪酬(?:及福利)?|福利|備註|職位空缺)\s*[:：]?$', re.I)
 NUMBERED_POST = re.compile(
     r'(?m)^[ \t]*[(（]?(\d{1,3})[)）.、][ \t]*\n?[ \t]*(?P<title>[^\n【]{2,60}?)[ \t]*'
     r'(?:【\s*職位編號\s*[:：]\s*(?P<a>[^】\n]+)】|[(（]\s*(?:職位編號|Ref\.?(?:\s*No\.?)?)\s*[:：]?\s*(?P<c>[^)）\n]+)[)）]'
     r'|職位編號\s*[:：]\s*(?P<b>[A-Za-z0-9][A-Za-z0-9/&()\-]*(?:[ \t]\d{2,5})?))(?P<rest>[^\n]*)')
+# A link that only says the full text is on the page in the other language.
+POINTER_LABEL = re.compile(r'請參閱(?:英文|中文)版本?|see (?:the )?(?:english|chinese) version|(?:english|chinese) version only', re.I)
+STUB_BODY = re.compile(r'請參閱(?:英文|中文)版本?|refer to (?:the )?(?:english|chinese) version', re.I)
+DATED_LINE = re.compile(r'^(?P<label>[^\d\n]{0,14}?)\s*[:：]?\s*(?P<date>20\d{2}[-/.]\d{1,2}[-/.]\d{1,2})$')
+SECTION_START = re.compile(r'(?m)^[ \t]*(\d{1,2})\.[ \t]*(?=\S)')
+SECTION_REFERENCE = re.compile(r'[(（]?\s*(?:職位)?編號\s*[:：]\s*(?P<ref>[^\n]+)')
 PLACEHOLDER_TITLE = '（標題待讀取）'
 MARK = '\u2063'  # invisible: flags a line that the page marked up as a heading
 
@@ -79,7 +97,8 @@ def reference_in(text: str) -> str:
     if not match:
         return ''
     found = clean_text(match.group(1)).strip(' -–.')
-    return found.rstrip(')') if found.count(')') > found.count('(') else found
+    found = found.rstrip(')') if found.count(')') > found.count('(') else found
+    return found if re.search(r'\d|[A-Z]{2}', found) else ''  # a plain word is not a reference
 
 
 def with_page(url: str, param: str, page: int) -> str:
@@ -165,9 +184,45 @@ def collect_wp_jobs(source: dict, client) -> Batch:
     return result
 
 
+def page_links(soup, url: str, pattern):
+    for anchor in soup.select('a[href]'):
+        href = urljoin(url, anchor['href'])
+        if not pattern.search(href):
+            continue
+        lines = clean_text(anchor.get_text('\n', strip=True)).splitlines()
+        label = lines[0] if lines else ''
+        pointer = bool(POINTER_LABEL.search(label))
+        if pointer:
+            label = ''
+        elif GENERIC_LABEL.match(label):
+            label = row_label(anchor)
+        yield {'url': href, 'label': label, 'extra': ' '.join(lines[1:]), 'pointer': pointer, 'posted': None}
+
+
+def table_rows(soup, url: str, pattern):
+    """One item per table row: the post named in the first cell, a date from
+    the other cells, and the row's link where it has one."""
+    for row in soup.select('tr'):
+        cells = row.find_all('td')
+        if len(cells) < 2:
+            continue
+        title = ' '.join(cells[0].get_text(' ', strip=True).split())
+        if not title:
+            continue
+        posted = next((day for day in (parse_date(cell.get_text(' ', strip=True)) for cell in cells[1:]) if day), None)
+        href = next((link for link in (urljoin(url, a['href']) for a in row.select('a[href]')) if pattern.search(link)), None)
+        yield {'url': href, 'label': title, 'extra': '', 'pointer': False, 'posted': posted}
+
+
 def listed_links(source: dict, client, result: Batch) -> dict:
     pattern = re.compile(source['link_pattern'])
+    same_post = re.compile(source['same_post']) if source.get('same_post') else None
+    items_on = table_rows if source.get('rows') == 'table' else page_links
     param, max_pages = source.get('page_param'), int(source.get('max_pages', 1))
+    oldest = None
+    if source.get('max_age_days'):
+        today = datetime.now(ZoneInfo('Asia/Hong_Kong')).date()
+        oldest = (today - timedelta(days=int(source['max_age_days']))).isoformat()
     found, first_page_count = {}, 0
     for page in range(1, max_pages + 1):
         url = source['url'] if page == 1 or not param else with_page(source['url'], param, page)
@@ -179,24 +234,31 @@ def listed_links(source: dict, client, result: Batch) -> dict:
                 result.notes.append(f'第 {page} 頁沒有內容（{str(error)[:40]}），視為已到最後一頁。')
                 break
             raise
-        fresh = 0
-        for anchor in soup.select('a[href]'):
-            href = urljoin(url, anchor['href'])
-            if not pattern.search(href):
+        fresh = stale = 0
+        for item in items_on(soup, url, pattern):
+            if oldest and item['posted'] and item['posted'] < oldest:
+                stale += 1
                 continue
-            lines = clean_text(anchor.get_text('\n', strip=True)).splitlines()
-            label = lines[0] if lines else ''
-            if GENERIC_LABEL.match(label):
-                label = row_label(anchor)
-            key = canonical_url(href)
-            if key not in found:
-                found[key], fresh = {'url': href, 'label': label, 'extra': ' '.join(lines[1:])}, fresh + 1
-            elif len(label) > len(found[key]['label']):
-                found[key]['label'] = label
+            if item['url']:
+                post = same_post.search(item['url']) if same_post else None
+                key = 'post:' + post.group(1) if post else canonical_url(item['url'])
+            else:
+                key = 'row:' + hashlib.sha1(f"{item['label']}\0{item['posted']}".encode()).hexdigest()[:12]
+            known = found.get(key)
+            if known is None:
+                found[key], fresh = {**item, 'key': key, 'read': item['url'] if item['pointer'] else None}, fresh + 1
+            elif item['pointer']:
+                known['read'] = item['url']  # the site says the full text is on this page
+            else:
+                if known['pointer']:
+                    known.update(url=item['url'], pointer=False)
+                if len(item['label']) > len(known['label']):
+                    known.update(label=item['label'], extra=item['extra'])
         result.pages += 1
         first_page_count = first_page_count or fresh
-        # A short page is the last page, so the one after it is never requested.
-        if not param or not fresh or fresh < first_page_count:
+        # Lists run newest first, so a page that reaches past the age limit is the
+        # last one needed. Where every page but the last is full, a short page ends it too.
+        if not param or not fresh or stale or (source.get('last_page_is_short') and fresh < first_page_count):
             break
     return found
 
@@ -208,10 +270,18 @@ def collect_link_list(source: dict, client) -> Batch:
         raise CrawlError('來源沒有符合規則的職位連結；未當作零職位處理。')
     from_detail = source.get('title_from') == 'detail'
     for item in found.values():
+        if not item['url']:
+            # Listed without a page or file of its own: the row is all there is.
+            if wanted(item['label'], source):
+                job = record(source, item['label'], f"{source['url']}#{item['key'][4:]}", posted_date=item['posted'])
+                job['url'] = source['url']
+                result.jobs.append(job)
+            continue
         title = slug_title(item['url']) if from_detail else (item['label'] or slug_title(item['url']))
         if title and not wanted(title, source):
             continue
-        job = record(source, title or PLACEHOLDER_TITLE, item['url'], department='', detail_complete=False)
+        job = record(source, title or PLACEHOLDER_TITLE, item['url'], posted_date=item['posted'], detail_complete=False)
+        job['url'] = item['read'] or item['url']  # same post, but the page that carries the text
         job['title_pending'] = from_detail or not title
         apply_deadline(job, 'Closing date: ' + item['extra'])
         result.jobs.append(job)
@@ -251,9 +321,84 @@ def collect_link_list(source: dict, client) -> Batch:
     return result
 
 
+def catalogue_posts(text: str) -> list[dict]:
+    """Posts on a page that first lists every post as 'date / title /
+    reference' and then repeats each title above its full advertisement.
+    Returns nothing unless the page really has that shape."""
+    lines = [line.lstrip(MARK).strip() for line in text.splitlines()]
+    entries = []
+    for at in range(len(lines) - 1):
+        dated = DATED_LINE.match(lines[at])
+        if not dated or DATED_LINE.match(lines[at + 1]):
+            continue
+        extra, cursor = [], at + 2
+        while cursor < len(lines) and len(extra) < 3 and not DATED_LINE.match(lines[cursor]):
+            extra.append(lines[cursor])
+            cursor += 1
+        entries.append({'at': at, 'title': lines[at + 1], 'dated': lines[at], 'date': dated.group('date'), 'extra': extra})
+    if len(entries) < 3:
+        return []
+    titles = {entry['title'] for entry in entries}
+    heads = [at for at in range(entries[-1]['at'] + 2, len(lines)) if lines[at] in titles]
+    if len(heads) * 2 < len(entries):
+        return []
+    blocks = [{'title': lines[at], 'text': '\n'.join(lines[at + 1:heads[n + 1] if n + 1 < len(heads) else len(lines)]), 'used': False}
+              for n, at in enumerate(heads)]
+    # The last entry's trailing lines run into the first advertisement.
+    entries[-1]['extra'] = [line for line in entries[-1]['extra'] if line not in titles][:2]
+    posts = []
+    for entry in entries:
+        listed = [line for line in entry['extra'] if line not in titles]
+        reference = next((found for found in map(reference_in, listed) if found), '')
+        same = [block for block in blocks if block['title'] == entry['title'] and not block['used']]
+        # Two posts can share a title; the reference or the date tells their advertisements apart.
+        block = next((b for b in same if reference and reference in b['text']), None) \
+            or next((b for b in same if entry['date'] in b['text']), None) or (same[0] if same else None)
+        if block:
+            block['used'] = True
+        posts.append({'title': entry['title'], 'reference': reference,
+                      'body': clean_text('\n'.join([entry['dated'], *listed, block['text'] if block else '']))})
+    return posts
+
+
+def numbered_sections(text: str) -> list[dict]:
+    """Posts in a bulletin that numbers them 1., 2., 3. … with the title on
+    the numbered line and a reference line under it."""
+    starts, expected = [], 1
+    for match in SECTION_START.finditer(text):
+        if int(match.group(1)) == expected:
+            starts.append(match)
+            expected += 1
+    if len(starts) < 2:
+        return []
+    posts = []
+    for n, match in enumerate(starts):
+        lines = text[match.end():starts[n + 1].start() if n + 1 < len(starts) else len(text)].splitlines()
+        head, reference = [], ''
+        for index, line in enumerate(lines[:5]):
+            labelled = SECTION_REFERENCE.search(line)
+            if labelled:
+                if index == 0:
+                    head.append(line[:labelled.start()])
+                found = labelled.group('ref').strip().rstrip('*').strip()
+                reference = found[:-1].strip() if found.endswith((')', '）')) and found.count(')') + found.count('）') > found.count('(') + found.count('（') else found
+                break
+            if SECTION_LABEL.match(line.strip()) or re.match(r'職責|申請資格|入職要求|工作範圍', line.strip()):
+                break
+            head.append(line)
+        title = ' '.join(' '.join(head).split())
+        if title:
+            posts.append({'title': title, 'reference': reference, 'body': clean_text('\n'.join(lines))})
+    return posts
+
+
 def split_posts(text: str) -> list[dict]:
-    """One dict per advertised post: numbered posts with a reference where the
-    document has them, otherwise the text under each social-work title."""
+    """One dict per advertised post: a dated catalogue or numbered posts with a
+    reference where the document has them, otherwise the text under each
+    social-work title."""
+    listed = catalogue_posts(text)
+    if listed:
+        return listed
     heads = list(NUMBERED_POST.finditer(text))
     posts = []
     if len(heads) >= 3:
@@ -354,11 +499,81 @@ def collect_bulletin(source: dict, client) -> Batch:
     return result
 
 
-def collect_page_posts(source: dict, client) -> Batch:
-    soup = soup_of(client.get(source['url']))
+def page_posts_text(source: dict, page: str) -> str:
+    soup = soup_of(page)
     headings = soup.select('h2, h3, h4, h5')
     if len(headings) >= 3:
         # The page marks each post up as a heading; use that instead of guessing from the text.
         for node in headings:
-            node.insert(0, MARK)
-    return posts_batch(source, main_text(soup, source.get('detail_body')), source['url'])
+            if not SECTION_LABEL.match(clean_text(node.get_text(' ', strip=True))):
+                node.insert(0, MARK)
+    return main_text(soup, source.get('detail_body'))
+
+
+def collect_page_posts(source: dict, client) -> Batch:
+    result = posts_batch(source, page_posts_text(source, client.get(source['url'])), source['url'])
+    language = source.get('alternate_language')
+    stubs = [job for job in result.jobs if STUB_BODY.search(job['description'])]
+    if language and stubs:
+        # Some posts are advertised in one language only; the same address
+        # serves the other language to a reader who asks for it.
+        try:
+            other = page_posts_text(source, client.response(source['url'], headers={'Accept-Language': language}).text)
+            twins = {}
+            for post in split_posts(other):
+                twins.setdefault(post['reference'] or post['title'], post)
+            for job in stubs:
+                twin = twins.get(job['reference'] or job['title'])
+                if twin and not STUB_BODY.search(twin['body']):
+                    finish(job, twin['body'])
+            result.pages += 1
+        except CrawlError:
+            result.notes.append('另一語言版本未能讀取；只以一種語言刊登的職位暫時只有標題。')
+    return result
+
+
+def collect_table_bulletins(source: dict, client) -> Batch:
+    """A table of posts whose rows link to the bulletin each was advertised
+    in. One bulletin covers every post of its week, so each distinct file is
+    read once and split into its numbered posts."""
+    result = Batch()
+    rows = list(listed_links({**source, 'rows': 'table'}, client, result).values())
+    if not rows:
+        raise CrawlError('來源沒有符合規則的職位列；未當作零職位處理。')
+    result.listing_complete = True
+    documents, ids = {}, set()
+    for row in rows:
+        if row['url']:
+            documents.setdefault((row['posted'], unquote(row['url']).rsplit('/', 1)[-1]), row)
+    for row in list(documents.values())[:int(source.get('max_detail_fetches', 12))]:
+        try:
+            text = pdf_text(client.get_bytes(row['url']))
+        except CrawlError as error:
+            result.complete = False
+            result.errors.append(str(error))
+            if error.stop_source:
+                break
+            continue
+        result.pages += 1
+        posts = numbered_sections(text) or [{'title': row['label'], 'reference': '', 'body': text}]
+        for number, post in enumerate(posts, 1):
+            if not wanted(post['title'], source):
+                continue
+            job = record(source, post['title'], row['url'] if post['reference'] else f"{row['url']}#{number}", post['reference'], posted_date=row['posted'])
+            job['url'] = row['url']
+            if job['id'] not in ids:
+                ids.add(job['id'])
+                finish(job, post['body'])
+                result.jobs.append(job)
+    if len(documents) > int(source.get('max_detail_fetches', 12)):
+        result.complete = False
+        result.errors.append('公告數量超過每輪讀取上限，部分週次未讀取。')
+    for row in rows:
+        # Listed without a bulletin: the row is all there is.
+        if not row['url'] and wanted(row['label'], source):
+            job = record(source, row['label'], f"{source['url']}#{row['key'][4:]}", posted_date=row['posted'])
+            job['url'] = source['url']
+            result.jobs.append(job)
+    if not result.jobs and result.complete:
+        result.explicit_empty = True
+    return result
