@@ -321,7 +321,8 @@ CATALOGUE = """<main><ul>
 <p>於 2026-12-26 或以前郵寄</p></div>
 </main>"""
 ENGLISH_ADVERT = ('Provide school social work service. Degree in Social Work and Registered Social Worker.</p>\n'
-                  '<p>Application deadline rules: checks have applied to new staff since December 1, 2011.')
+                  '<p>Information of unsuccessful applicants will be destroyed within 1 month after the application deadline.</p>\n'
+                  '<p>With effect from December 1, 2011 new appointees are required to pass a record check.')
 
 WEEKLY = """http://www.example.org
 本會現誠聘以下職位：
@@ -351,7 +352,7 @@ class SecondLiveRunRepairs(unittest.TestCase):
 
     def test_a_dated_catalogue_pairs_each_listed_post_with_its_own_advertisement(self):
         page = CATALOGUE % ('請參閱英文版本', '請參閱英文版本')
-        english = CATALOGUE % (ENGLISH_ADVERT, ENGLISH_ADVERT)
+        english = CATALOGUE.replace('截止申請日期', 'Deadline') % (ENGLISH_ADVERT, ENGLISH_ADVERT)  # the English page labels the date differently
         client = FakeClient(pages={'https://example.org/jobs': page, ('https://example.org/jobs', 'en'): english})
         batch = collect(source(adapter='page_posts', alternate_language='en'), client)
         jobs = {job['reference']: job for job in batch.jobs}
