@@ -453,6 +453,45 @@ class SecondLiveRunRepairs(unittest.TestCase):
         self.assertIn('職位數量大幅減少，暫不判定舊職位消失。', state['sources']['x']['errors'])
 
 
+class ThirdLiveRunRepairs(unittest.TestCase):
+    def test_the_title_filter_never_drops_a_title_that_names_social_work(self):
+        self.assertTrue(welfare.wanted('社會工作員/福利工作員', {}))
+        self.assertFalse(welfare.wanted('福利工作員', {}))
+        self.assertFalse(welfare.wanted('社會服務部職位', {'skip_titles_extra': '社會服務部職位'}))
+
+    def test_title_and_dates_come_from_the_advert_heading_not_from_a_form_label(self):
+        listing = '<main><div><p>Your name</p><a href="/ads/20261211-02/">Read More</a></div><div><a href="/ads/個案經理-喜晴計劃/">Apply for job.</a></div></main>'
+        first = ('<main><h1>社會工作員 (綜合青少年服務) (職位編號 : HNIT/RSW)<br>刊登日期：2026 年 12 月 11 日</h1>'
+                 '<p>入職要求：註冊社工，持有認可之社會工作學位或以上學歷；具相關工作經驗優先。</p><p>截止日期：2026 年 12 月 25 日</p></main>')
+        second = '<main><h1>Your name</h1><p>個案經理－喜晴計劃</p><p>屬助理社會工作主任職級，需為註冊社工，持社會工作學位或以上學歷</p></main>'
+        client = FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/ads/20261211-02/': first,
+                                   'https://example.org/ads/個案經理-喜晴計劃/': second})
+        batch = collect(source(adapter='link_list', link_pattern=r'/ads/.+', title_from='detail'), client)
+        jobs = {job['url'].rsplit('/', 2)[-2]: job for job in batch.jobs}
+        one = jobs['20261211-02']
+        self.assertEqual((one['title'], one['reference'], one['posted_date'], one['deadline']),
+                         ('社會工作員 (綜合青少年服務) (職位編號 : HNIT/RSW)', 'HNIT/RSW', '2026-12-11', '2026-12-25'))
+        self.assertEqual(jobs['個案經理-喜晴計劃']['title'], '個案經理－喜晴計劃')
+
+    def test_numbered_bulletin_variants_seen_in_real_files(self):
+        text = ('現誠聘以下職位：\n1.Services Manager 1 (Ref.: SM1(JTSE)/27/11/26/M)\nRequirements:\n–Degree in Social Work\n'
+                '2.社會工作員\n2a. (編號︰ SW(JCPC-4)/06/11/26/M) *\n2b. (編號︰ SW(HCCH)/06/11/26/M) *\n職責範圍：\n–個案管理\n')
+        self.assertEqual([(post['title'], post['reference']) for post in welfare.numbered_sections(text)],
+                         [('Services Manager 1', 'SM1(JTSE)/27/11/26/M'), ('社會工作員', 'SW(JCPC-4)/06/11/26/M')])
+        self.assertEqual(welfare.reference_in('社工 (編號：CRSI/ICRC/ASWO)'), 'CRSI/ICRC/ASWO')
+        self.assertEqual(welfare.reference_in('慈善團體免稅檔案編號: 91/465'), '')
+
+    def test_a_bulletin_whose_listed_posts_are_all_unwanted_is_not_opened(self):
+        today = welfare.datetime.now(welfare.ZoneInfo('Asia/Hong_Kong')).date().strftime('%Y年%m月%d日')
+        table = (f'<table><tr><td>訓練導師</td><td>{today}</td><td><a href="/uploads/cms/job/1/pdf_tc/TI.pdf">詳情</a></td></tr>'
+                 f'<tr><td>社會工作員</td><td>{today}</td><td><a href="/uploads/cms/job/2/pdf_tc/Web Posting.pdf">詳情</a></td></tr></table>')
+        wanted_file = 'https://example.org/uploads/cms/job/2/pdf_tc/Web Posting.pdf'
+        client = FakeClient(pages={'https://example.org/jobs': table}, files={wanted_file: b'%PDF'})
+        with mock.patch.object(welfare, 'pdf_text', return_value=WEEKLY):
+            collect(source(adapter='table_bulletins', link_pattern=r'/uploads/cms/job/\d+/.+\.pdf'), client)
+        self.assertEqual(client.requested, ['https://example.org/jobs', wanted_file])
+
+
 class WelfareConfig(unittest.TestCase):
     def test_every_source_is_https_on_its_own_host_with_what_its_collector_needs(self):
         sources, prefs = read_config(ROOT)

@@ -28,12 +28,13 @@ from bs4 import BeautifulSoup
 
 from .adapters import Batch, apply_deadline, body_text, soup_of
 from .http import CrawlError, detail_jobs, mark_detail_failure, mark_detail_success
-from .model import canonical_url, clean_text, parse_date, record
+from .model import canonical_url, clean_text, parse_date, posted_from, record
 
 # Posts that never need a social-work qualification are dropped at the list,
 # so no request is spent on their advertisement.
 SKIP_TITLES = (r'護士|護理員|護理助理|治療師|治療助理|司機|廚|文員|文書|秘書|照顧員|保健員|工友|職工|清潔|會計|教師|藥劑|中醫|配藥|庶務|維修|技工|保安|'
-               r'船主|舍監|心理學家|導師|訓練員|服務員|事務員|助理員|活動助理|程序助理|家務|宿舍家長|幼兒工作員|福利工作員|復康工作員|'
+               r'船主|舍監|心理學家|導師|訓練員|服務員|事務員|助理員|活動助理|程序助理|院舍助理|服務助理|家務|[代替正副]家長|宿舍家長|幼兒工作員|福利工作員|復康工作員|'
+               r'朋輩支援|校長|醫師|醫生|牙科|傳道|福音幹事|售貨員|'
                r'nurse|therapist|driver|cook|clerk|account|pharmac|technician|janitor|psychologist|instructor|\bIT\b')
 GENERIC_LABEL = re.compile(r'^(?:(?:read|learn|view) more|more(?: details)?|view(?: details)?|details?|詳情|更多|查看|查看更多|查看詳情|了解更多|按此|'
                            r'apply(?: now| for job)?\.?|申請|立即申請|下載|download|pdf)?$', re.I)
@@ -44,7 +45,8 @@ JOB_TITLE_LINE = re.compile(r'^[^，。；：,;:]{2,30}$')
 JOB_TITLE_WORD = re.compile(r'員|主任|助理|幹事|師|經理|導師|officer|assistant|worker|manager|nurse|driver|coordinator', re.I)
 # An English label needs "No"/"Code" or a colon after it, so that "refer to"
 # and "reference to" in ordinary sentences are not read as a label.
-REFERENCE = re.compile(r'(?:(?:職位|參考)編號\s*[:：]?|(?<![A-Za-z])Ref(?:erence)?\b\.?\s*(?:(?:No|Code|Number)\b\.?\s*[:：]?|[:：]))\s*'
+REFERENCE = re.compile(r'(?:(?:職位|參考)編號\s*[:：︰]?|(?<![檔案電話牌照註冊登記])編號\s*[:：︰]|'
+                       r'(?<![A-Za-z])Ref(?:erence)?\b\.?\s*(?:(?:No|Code|Number)\b\.?\s*[:：]?|[:：]))\s*'
                        r'(?:[(（]\s*(?:申請|工作)?(?:職位|參考)編號\s*[)）]\s*)?'
                        r'([A-Za-z0-9][A-Za-z0-9/()&_.\-]*(?:[ \t]?[-–][ \t]?[A-Za-z0-9/()&_.]+|[ \t]\d{2,5})?)', re.I)
 # A heading that names a part of an advertisement, not a post.
@@ -60,14 +62,22 @@ POINTER_LABEL = re.compile(r'請參閱(?:英文|中文)版本?|see (?:the )?(?:e
 STUB_BODY = re.compile(r'請參閱(?:英文|中文)版本?|refer to (?:the )?(?:english|chinese) version', re.I)
 DATED_LINE = re.compile(r'^(?P<label>[^\d\n]{0,14}?)\s*[:：]?\s*(?P<date>20\d{2}[-/.]\d{1,2}[-/.]\d{1,2})$')
 SECTION_START = re.compile(r'(?m)^[ \t]*(\d{1,2})\.[ \t]*(?=\S)')
-SECTION_REFERENCE = re.compile(r'[(（]?\s*(?:職位)?編號\s*[:：]\s*(?P<ref>[^\n]+)')
+SECTION_REFERENCE = re.compile(r'[(（]?\s*(?:(?:職位)?編號|Ref\.?(?:\s*No\.?)?)\s*[:：︰]\s*(?P<ref>[^\n]+)')
+FORM_LABEL = re.compile(r'^(?:your name|name|姓名|\*?姓名)$', re.I)
 PLACEHOLDER_TITLE = '（標題待讀取）'
 MARK = '\u2063'  # invisible: flags a line that the page marked up as a heading
 
 
 def wanted(title: str, source: dict) -> bool:
-    pattern = SKIP_TITLES + ('|' + source['skip_titles_extra'] if source.get('skip_titles_extra') else '')
-    return not re.search(pattern, title, re.I)
+    if source.get('skip_titles_extra') and re.search(source['skip_titles_extra'], title, re.I):
+        return False
+    # A title that names social work is always kept, whatever else it mentions.
+    return bool(SOCIAL_WORK_LINE.search(title)) or not re.search(SKIP_TITLES, title, re.I)
+
+
+def tight_dates(text: str) -> str:
+    """'2026 年 12 月 25 日' written with spaces, closed up so the date is read."""
+    return re.sub(r'(?<=\d)[ \t]+(?=[年月日])|(?<=[年月])[ \t]+(?=\d)', '', text)
 
 
 def pdf_text(data: bytes) -> str:
@@ -135,7 +145,7 @@ def finish(job: dict, text: str):
         job['reference'] = reference_in(job['title']) or reference_in(text[:1500])
     if re.search(r'半職|兼職|part[\s-]*time|half[\s-]*time', job['title'], re.I):
         job['employment_type'] = 'part-time'
-    apply_deadline(job, text)
+    apply_deadline(job, tight_dates(text))
 
 
 def collect_wp_jobs(source: dict, client) -> Batch:
@@ -297,7 +307,11 @@ def collect_link_list(source: dict, client) -> Batch:
                 soup = soup_of(client.get(job['url']))
                 text = main_text(soup, source.get('detail_body'))
                 node = soup.select_one('h1')
-                heading = clean_text(node.get_text(' ', strip=True)) if node else ''
+                # Only the first line of the heading is the title; some sites print a date under it.
+                printed = clean_text(node.get_text('\n', strip=True)).splitlines() if node else []
+                heading = '' if not printed or FORM_LABEL.match(printed[0]) else printed[0]
+                if printed and not job.get('posted_date'):
+                    job['posted_date'] = posted_from(tight_dates(' '.join(printed)))
                 if attachment:
                     # The page only carries the advertisement as a PDF attachment.
                     pdf = next((link for link in (urljoin(job['url'], a['href']) for a in soup.select('a[href]')) if attachment.search(link)), None)
@@ -305,8 +319,8 @@ def collect_link_list(source: dict, client) -> Batch:
                         text = clean_text(text + '\n' + pdf_text(client.get_bytes(pdf)))
             if len(text) < 40:
                 raise CrawlError('詳情頁沒有可讀職位內文。')
-            if job.get('title_pending') and (heading or job['title'] == PLACEHOLDER_TITLE):
-                job['title'] = heading or text.splitlines()[0][:120]
+            if job.get('title_pending'):
+                job['title'] = heading or next((line for line in text.splitlines() if not FORM_LABEL.match(line)), job['title'])[:120]
             finish(job, text)
             mark_detail_success(client, job)
         except CrawlError as error:
@@ -318,6 +332,8 @@ def collect_link_list(source: dict, client) -> Batch:
     for job in result.jobs:
         if job['title'] != PLACEHOLDER_TITLE:
             job.pop('title_pending', None)
+        if not job.get('reference'):  # also for adverts whose text came from the cache
+            job['reference'] = reference_in(job['title']) or reference_in((job.get('description') or '')[:1500])
     return result
 
 
@@ -518,6 +534,9 @@ def collect_page_posts(source: dict, client) -> Batch:
         # Some posts are advertised in one language only; the same address
         # serves the other language to a reader who asks for it.
         try:
+            session = getattr(client, 'session', None)
+            if session is not None:
+                session.cookies.clear()  # the first reply may have fixed the language in a cookie
             other = page_posts_text(source, client.response(source['url'], headers={'Accept-Language': language}).text)
             twins = {}
             for post in split_posts(other):
@@ -541,10 +560,14 @@ def collect_table_bulletins(source: dict, client) -> Batch:
     if not rows:
         raise CrawlError('來源沒有符合規則的職位列；未當作零職位處理。')
     result.listing_complete = True
-    documents, ids = {}, set()
+    documents, needed, ids = {}, set(), set()
     for row in rows:
         if row['url']:
-            documents.setdefault((row['posted'], unquote(row['url']).rsplit('/', 1)[-1]), row)
+            name = (row['posted'], unquote(row['url']).rsplit('/', 1)[-1])
+            documents.setdefault(name, row)
+            if wanted(row['label'], source):
+                needed.add(name)  # a bulletin none of whose listed posts is wanted is not opened
+    documents = {name: row for name, row in documents.items() if name in needed}
     for row in list(documents.values())[:int(source.get('max_detail_fetches', 12))]:
         try:
             text = pdf_text(client.get_bytes(row['url']))
