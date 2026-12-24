@@ -546,6 +546,19 @@ class MoreSources(unittest.TestCase):
         jobs = collect(source(adapter='link_list', link_pattern=r'/post/\d+'), client).jobs
         self.assertEqual([job['title'] for job in jobs], ['Contract Social Worker, Tin Shui Wai'])
 
+    def test_menus_and_footer_printed_with_the_advert_do_not_count_as_the_advert(self):
+        # Christian Service: every post was marked 'school social work' because the footer lists that service.
+        listing = '<ul><li><a href="https://example.org/post/8">社會工作員</a></li></ul>'
+        detail = ('<html><body><div>首頁 加入我們</div><div>主内容開始</div><div>社會工作員<br>服務單位：家居照顧及支援服務隊<br>'
+                  '須為註冊社會工作員，持認可社工學士學位。無須工作經驗。</div><div>返回</div>'
+                  '<div>網頁地圖<br>兒童住宿照顧服務<br>學校社會工作服務</div></body></html>')
+        client = FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/post/8': detail})
+        job = collect(source(adapter='link_list', link_pattern=r'/post/\d+', body_between=['主内容開始', '網頁地圖']), client).jobs[0]
+        self.assertIn('家居照顧', job['description'])
+        self.assertNotIn('學校社會工作服務', job['description'])
+        _, prefs = read_config(ROOT)
+        self.assertFalse([tag for tag in evaluate(job, prefs)['subjects'] if tag['id'].startswith('less-')])
+
     def test_only_the_vacancy_table_is_read_where_news_is_linked_the_same_way(self):
         # Richmond Fellowship links a table-tennis tournament with the same kind of address as its posts.
         page = ('<div class="news"><a href="https://example.org/post/9">慈善盃乒乓球公開賽</a></div>'

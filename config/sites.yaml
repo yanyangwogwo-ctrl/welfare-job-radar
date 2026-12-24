@@ -5,7 +5,7 @@ sources:
 - {id: hkcss, institution: 社聯職位板, name: 社聯「社福機構職位空缺」, group: hkcss, adapter: wp_jobs, enabled: true,
    url: 'https://www.hkcss.org.hk/communications/latest-news/welfare-job-opportunities/',
    api: 'https://www.hkcss.org.hk/wp-json/wp/v2/job-listings', per_page: 10, max_pages: 40, min_request_interval: 8,
-   skip_institutions: '^(?:保良局|基督教家庭服務中心|香港基督教服務處|利民會)$', scope: 2,
+   skip_institutions: '^(?:香港基督教服務處|利民會)$', scope: 2,
    allowed_hosts: [www.hkcss.org.hk], notes: 每頁 10 個；連續讀太快會被限速，所以每次請求相隔 8 秒。機構名取自廣告本身。}
 - {id: plk, institution: 保良局, name: 保良局職位空缺, group: plk, adapter: link_list, enabled: true,
    url: 'https://www.poleungkuk.org.hk/career', link_pattern: '/career/20\d\d-\d\d-\d\d/', max_detail_fetches: 30,
@@ -90,5 +90,5 @@ sources:
    allowed_hosts: [www.hksb.org.hk, hksb.org.hk], notes: 只讀「Social Work Grade」分類；英文版，每個職位一頁。}
 - {id: hkcs, institution: 香港基督教服務處, name: 香港基督教服務處職位空缺, group: hkcs, adapter: link_list, enabled: true,
    url: 'https://www.hkcs.org/tc/career', link_pattern: 'hkcs\.org/tc/career/.+',
-   max_detail_fetches: 20,
-   allowed_hosts: [www.hkcs.org, hkcs.org], notes: 約 30 個職位，每個職位一頁；詳情分批讀。}
+   max_detail_fetches: 30, body_between: ['主内容開始', '網頁地圖'],
+   allowed_hosts: [www.hkcs.org, hkcs.org], notes: 約 30 個職位，每個職位一頁；職位頁連選單同頁尾一齊印，只取中間嘅廣告內文。}

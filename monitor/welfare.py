@@ -121,6 +121,17 @@ def with_page(url: str, param: str, page: int) -> str:
     return urlunsplit((bits.scheme, bits.netloc, bits.path, urlencode(query), ''))
 
 
+def between(text: str, marks) -> str:
+    """The advert itself, on a site whose pages print their menus and footer in
+    the same block: what follows the first mark and comes before the second."""
+    start, end = marks
+    at = text.find(start)
+    if at != -1:
+        text = text[at + len(start):]
+    at = text.find(end)
+    return (text[:at] if at != -1 else text).strip()
+
+
 def without_params(url: str, names) -> str:
     """The address without query parameters that change from visit to visit
     (a timestamp, a 'back' marker) and so are no part of which post it is."""
@@ -331,6 +342,8 @@ def collect_link_list(source: dict, client) -> Batch:
             else:
                 soup = soup_of(client.get(job['url']))
                 text = main_text(soup, source.get('detail_body'))
+                if source.get('body_between'):
+                    text = between(text, source['body_between'])
                 node = soup.select_one('h1')
                 # Only the first line of the heading is the title; some sites print a date under it.
                 printed = clean_text(node.get_text('\n', strip=True)).splitlines() if node else []
