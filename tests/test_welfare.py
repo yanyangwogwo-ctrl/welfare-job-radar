@@ -533,6 +533,12 @@ class MoreSources(unittest.TestCase):
         jobs = self.listed('<table><tr><td>助理社會工作主任</td><td><a href="https://example.org/post/3">更多詳情</a></td></tr></table>')
         self.assertEqual([job['title'] for job in jobs], ['助理社會工作主任'])
 
+    def test_a_row_whose_link_is_only_a_badge_or_a_date_is_titled_from_the_rest_of_the_row(self):
+        # Second probe: the first fix was not enough, because the title sits beside the link, not inside it.
+        jobs = self.listed('<table><tr><td>2026年11月20日</td><td>中心主任 (長者日間護理中心)</td><td><a href="https://example.org/post/5">詳情</a></td></tr>'
+                           '<tr><td><a href="https://example.org/post/6">EN</a></td><td>Contract Social Worker, Tin Shui Wai</td></tr></table>')
+        self.assertEqual([job['title'] for job in jobs], ['Contract Social Worker, Tin Shui Wai', '中心主任 (長者日間護理中心)'])
+
     def test_only_the_vacancy_table_is_read_where_news_is_linked_the_same_way(self):
         # Richmond Fellowship links a table-tennis tournament with the same kind of address as its posts.
         page = ('<div class="news"><a href="https://example.org/post/9">慈善盃乒乓球公開賽</a></div>'

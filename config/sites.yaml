@@ -79,9 +79,6 @@ sources:
    url: 'https://www.ssd.rhenish.org/join.php?t1=job', link_pattern: 'join\.php\?t1=job&n=\d+',
    page_param: p, max_pages: 4,
    allowed_hosts: [www.ssd.rhenish.org], notes: 每頁約 6 個職位，每個職位一頁。}
-- {id: helpinghand, institution: 伸手助人協會, name: 伸手助人協會職位, group: helpinghand, adapter: link_list, enabled: true,
-   url: 'https://www.helpinghand.org.hk/jobs', link_pattern: 'helpinghand\.org\.hk/jobs/[^?#]+',
-   allowed_hosts: [www.helpinghand.org.hk, helpinghand.org.hk], notes: 主要係安老院舍職位，每個職位一頁。}
 - {id: skhsch, institution: 聖公會聖基道兒童院, name: 聖基道兒童院職位空缺, group: skhsch, adapter: page_posts, enabled: true,
    url: 'https://www.skhsch.org.hk/zh-hant/about/job_vacancy/',
    allowed_hosts: [www.skhsch.org.hk, skhsch.org.hk], notes: 約 25 個職位全部喺同一頁，連結只能指去呢頁。}

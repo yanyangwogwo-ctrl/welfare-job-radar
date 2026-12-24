@@ -145,7 +145,8 @@ def row_label(anchor) -> str:
         if node is None or node.name in ('body', 'html', 'main'):
             break
         if node.name in ('tr', 'li', 'article', 'div', 'section'):
-            lines = [line for line in clean_text(node.get_text('\n', strip=True)).splitlines() if not GENERIC_LABEL.match(line.strip())]
+            lines = [line for line in clean_text(node.get_text('\n', strip=True)).splitlines()
+                     if not GENERIC_LABEL.match(line.strip()) and not BEFORE_TITLE.match(line.strip())]
             if lines and 2 <= len(lines[0]) <= 120 and len(lines) <= 12:
                 return lines[0]
     return ''
@@ -225,7 +226,7 @@ def page_links(soup, url: str, pattern):
         if pointer:
             label = ''
         elif GENERIC_LABEL.match(label):
-            label = row_label(anchor)
+            label = row_label(anchor)  # also when the link held nothing but a date or a badge
         yield {'url': href, 'label': label, 'extra': ' '.join(lines[1:]), 'pointer': pointer, 'posted': posted}
 
 
@@ -333,7 +334,7 @@ def collect_link_list(source: dict, client) -> Batch:
                 node = soup.select_one('h1')
                 # Only the first line of the heading is the title; some sites print a date under it.
                 printed = clean_text(node.get_text('\n', strip=True)).splitlines() if node else []
-                heading = '' if not printed or FORM_LABEL.match(printed[0]) else printed[0]
+                heading = '' if not printed or FORM_LABEL.match(printed[0]) or BEFORE_TITLE.match(printed[0]) else printed[0]
                 if printed and not job.get('posted_date'):
                     job['posted_date'] = posted_from(tight_dates(' '.join(printed)))
                 if attachment:
