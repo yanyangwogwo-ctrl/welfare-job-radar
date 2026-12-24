@@ -320,7 +320,8 @@ CATALOGUE = """<main><ul>
 <strong>申請方法</strong>
 <p>於 2026-12-26 或以前郵寄</p></div>
 </main>"""
-ENGLISH_ADVERT = 'Provide school social work service. Degree in Social Work and Registered Social Worker.'
+ENGLISH_ADVERT = ('Provide school social work service. Degree in Social Work and Registered Social Worker.</p>\n'
+                  '<p>Application deadline rules: checks have applied to new staff since December 1, 2011.')
 
 WEEKLY = """http://www.example.org
 本會現誠聘以下職位：
@@ -362,6 +363,8 @@ class SecondLiveRunRepairs(unittest.TestCase):
         # Two posts share a title: each keeps its own deadline, and the text only printed in English is filled in.
         self.assertEqual(jobs['09_SSW-BGCA-SWK3A-261127']['deadline'], '2026-12-26')
         self.assertIn('Degree in Social Work', jobs['09_SSW-BGCA-SWK3A-261224']['description'])
+        # A date inside the English text must not replace the closing date listed beside the post.
+        self.assertEqual((jobs['09_SSW-BGCA-SWK3A-261224']['deadline'], jobs['09_SSW-BGCA-SWK3A-261127']['deadline']), ('2027-01-22', '2026-12-26'))
         self.assertEqual(evaluate(jobs['16-PRO-BGCA-SWK3A-261218'], PREFS)['level'], 'degree')
 
     def test_a_page_without_that_shape_is_not_read_as_a_catalogue(self):

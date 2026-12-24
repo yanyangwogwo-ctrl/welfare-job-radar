@@ -372,9 +372,18 @@ def catalogue_posts(text: str) -> list[dict]:
             or next((b for b in same if entry['date'] in b['text']), None) or (same[0] if same else None)
         if block:
             block['used'] = True
-        posts.append({'title': entry['title'], 'reference': reference,
+        closing = re.search(r'deadline|closing|截止', entry['dated'], re.I)
+        posts.append({'title': entry['title'], 'reference': reference, 'dated': entry['dated'],
+                      'deadline': parse_date(entry['date']) if closing else None,
                       'body': clean_text('\n'.join([entry['dated'], *listed, block['text'] if block else '']))})
     return posts
+
+
+def keep_listed_deadline(job: dict, post: dict):
+    """The closing date printed beside a post in the list is the post's own;
+    a date found somewhere in the advertisement text must not replace it."""
+    if post.get('deadline'):
+        job.update(deadline=post['deadline'], deadline_type='closing', deadline_raw=post['dated'])
 
 
 def numbered_sections(text: str) -> list[dict]:
@@ -476,6 +485,7 @@ def posts_batch(source: dict, text: str, document_url: str) -> Batch:
             continue
         ids.add(job['id'])
         finish(job, post['body'])
+        keep_listed_deadline(job, post)
         if job['deadline_type'] == 'unknown':
             apply_deadline(job, text)  # one closing date printed for the whole document
         result.jobs.append(job)
@@ -544,7 +554,9 @@ def collect_page_posts(source: dict, client) -> Batch:
             for job in stubs:
                 twin = twins.get(job['reference'] or job['title'])
                 if twin and not STUB_BODY.search(twin['body']):
+                    listed = {'deadline': job['deadline'], 'dated': job['deadline_raw']} if job['deadline_type'] == 'closing' else twin
                     finish(job, twin['body'])
+                    keep_listed_deadline(job, listed)
             result.pages += 1
         except CrawlError:
             result.notes.append('另一語言版本未能讀取；只以一種語言刊登的職位暫時只有標題。')
