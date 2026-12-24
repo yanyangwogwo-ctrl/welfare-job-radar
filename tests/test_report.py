@@ -146,6 +146,41 @@ class Publishing(unittest.TestCase):
         self.assertEqual((again['reported_on'], again['new_today']), ('2026-12-28', False))
         self.assertIn('【之前報過】', report.render(day3, 'https://example.org/'))
 
+    def test_the_six_days_before_stay_on_the_page_less_what_closed_or_is_shown_again(self):
+        def at(day):
+            return datetime.fromisoformat(f'{day}T01:00:00+00:00')
+
+        def found(title, **more):
+            return {'section': 'notable', 'institution': '某機構', 'title': title, 'url': 'https://jobs.example.com/' + title, 'source': 'CTgoodjobs', **more}
+        jobs = [post(1, title='甲', deadline='2026-12-31', deadline_type='closing'), post(2, title='乙'), post(4, title='丁'), post(5, title='戊')]
+        day1 = report.build(feed(*jobs), {'notable': [{'id': '0000000001'}, {'id': '0000000002', 'note': '沙田'}], 'less': [{'id': '0000000005'}],
+                                          'extra': [found('求職網一', deadline='2026-12-27'), found('求職網二')]}, [], now=at('2026-12-26'))
+        self.assertEqual(day1['earlier'], [])
+        day2 = report.build(feed(*jobs), {'notable': [{'id': '0000000004'}]}, [], now=at('2026-12-27'), previous=day1)
+        self.assertEqual([(day['date'], [item['title'] for item in day['items']]) for day in day2['earlier']],
+                         [('2026-12-26', ['甲', '乙', '求職網一', '求職網二', '戊'])])
+        self.assertEqual({item['title']: item['group'] for item in day2['earlier'][0]['items']}['戊'], 'less')
+        # Day 3: 戊 has been taken down, 求職網一 is past its closing date, and 甲 is shown again because it closes soon.
+        day3 = report.build(feed(*jobs[:3]), {'notable': [{'id': '0000000001'}]}, [], now=at('2026-12-28'), previous=day2)
+        self.assertEqual([(day['date'], [item['title'] for item in day['items']]) for day in day3['earlier']],
+                         [('2026-12-27', ['丁']), ('2026-12-26', ['乙', '求職網二'])])
+        self.assertEqual(day3['earlier'][1]['items'][0]['note'], '沙田')  # the note written on the day stays with the post
+        # A week on, 26 December has dropped off the page; what is still open from the 27th has not.
+        later = report.build(feed(*jobs[:3]), {'notable': []}, [], now=at('2027-01-02'), previous=day3)
+        self.assertEqual([day['date'] for day in later['earlier']], ['2026-12-27'])
+        # Publishing again on the same day changes nothing about the days before.
+        again = report.build(feed(*jobs[:3]), {'notable': [{'id': '0000000001'}]}, [], now=at('2026-12-28'), previous=day3)
+        self.assertEqual(again['earlier'], day3['earlier'])
+
+    def test_two_posts_sharing_a_page_and_a_title_are_told_apart_by_reference(self):
+        # One organisation lists every post as '社工' on a single page; reporting one must not mark the others as reported.
+        first = post(1, title='社工', reference='386', url='https://example.org/recruitment')
+        second = post(2, title='社工', reference='406', url='https://example.org/recruitment')
+        day1 = report.build(feed(first, second), {'notable': [{'id': '0000000001'}]}, [], now=datetime.fromisoformat('2026-12-28T01:00:00+00:00'))
+        day2 = report.build(feed(first, second), {'notable': [{'id': '0000000001'}, {'id': '0000000002'}]}, [],
+                            now=datetime.fromisoformat('2026-12-29T01:00:00+00:00'), previous=day1)
+        self.assertEqual([item['reported_on'] for item in day2['sections'][0]['items']], ['2026-12-28', None])
+
     def test_publishing_twice_on_one_day_does_not_make_todays_posts_old(self):
         first = report.build(self.feed, {'notable': [{'id': '0000000001'}]}, [], now=NOW)
         second = report.build(self.feed, {'notable': [{'id': '0000000001'}]}, [], now=NOW, previous=first)

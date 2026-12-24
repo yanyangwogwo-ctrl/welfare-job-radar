@@ -1,7 +1,7 @@
 import { filterJobs, dayKey, defaultCriteria, validScope } from './search.mjs?v=20261224-sheet';
 import { loadDataset, loadArchive, needsArchive, lastCrawlAt } from './data-source.mjs?v=20261224-sheet';
 import { sourceStatus } from './source-health.mjs?v=20261224-sheet';
-import { loadReport, safeLink, dayLabel, deadlineLabel, reportFreshness, listedLabel, reportedLabel } from './report.mjs?v=20261224-links';
+import { loadReport, safeLink, dayLabel, deadlineLabel, reportFreshness, listedLabel, reportedLabel } from './report.mjs?v=20261224-week';
 
 const app = document.querySelector('#app');
 const views = { report: '今日報告', jobs: '全部職位', sources: '來源' };
@@ -45,6 +45,23 @@ function reportView() {
       <h2 id="g-${esc(section.id)}">${esc(section.title)}<span class="n">${section.items.length}</span></h2>
       <ul class="${section.id === 'other' ? 'lines' : 'posts'}">${section.id === 'other' ? brief(section) : full(section)}</ul>
     </section>`).join('');
+  // The days before: one line a post, so a missed day can be caught up on without paging through old reports.
+  const pastLine = item => {
+    const due = deadlineLabel(item.deadline, today());
+    const facts = [item.level, item.years, item.group === 'less' && !item.tags.some(tag => tag.startsWith('非首選')) ? '非首選' : '', ...item.tags,
+      item.source ? `經 ${item.source}` : ''].filter(Boolean);
+    return `<li>${item.deadline ? `<span class="when${due.near ? ' near' : ''}">${esc(due.text)}</span>` : ''}${outside(item.url, item.title)}` +
+      `<span class="org">${esc(item.institution)}${item.reference && !item.title.includes(item.reference) ? `　${esc(item.reference)}` : ''}</span>` +
+      // The facts line opens the note written on the day, so a post takes two lines until it is asked about.
+      (item.note ? `<details><summary>${esc(facts.join('　') || '說明')}</summary><p>${esc(item.note)}</p></details>`
+        : `<span class="facts">${esc(facts.join('　'))}</span>`) + '</li>';
+  };
+  const pastCount = report.earlier.reduce((sum, day) => sum + day.items.length, 0);
+  const past = pastCount ? `<section class="past" aria-labelledby="past-title">
+      <h2 id="past-title">之前六日報過、仲未截止<span class="n">${pastCount}</span></h2>
+      ${report.earlier.map(day => `<h3>${esc(dayLabel(day.date))}<span class="n">${day.items.length}</span></h3>
+      <ul class="lines">${day.items.map(pastLine).join('')}</ul>`).join('')}
+    </section>` : '';
   const aside = [
     report.boardsChecked.length ? `<h2>求職網補查</h2><ul class="plain">${report.boardsChecked.map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : '',
     report.sources.length ? `<h2>今日讀唔齊嘅來源</h2><ul class="plain">${report.sources.map(row => `<li>${outside(row.url, row.name)}　${esc(row.status)}${row.note ? '：' + esc(row.note) : ''}</li>`).join('')}</ul>` : '',
@@ -58,6 +75,7 @@ function reportView() {
       ${report.summary ? `<p class="summary">${esc(report.summary)}</p>` : ''}
     </header>
     ${sections || '<p class="notice">今日冇值得留意嘅新職位。</p>'}
+    ${past}
     ${aside ? `<section class="group quiet">${aside}</section>` : ''}`;
 }
 

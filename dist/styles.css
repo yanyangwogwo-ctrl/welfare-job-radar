@@ -82,6 +82,17 @@ summary { width: fit-content; cursor: pointer; font-size: .8125rem; color: var(-
 .empty { padding: 1.4rem 0; color: var(--soft); }
 
 /* Posts that only need a line. */
+/* The days before today: quieter than today's posts, one line each. */
+.past { margin-top: 3.4rem; }
+.past h2 { display: flex; align-items: baseline; gap: .6rem; padding-bottom: .45rem; border-bottom: 2px solid var(--ink); font-size: 1rem; font-weight: 700; }
+.past h2 .n, .past h3 .n { font-weight: 400; color: var(--soft); font-variant-numeric: tabular-nums; }
+.past h3 { display: flex; align-items: baseline; gap: .6rem; margin-top: 1.5rem; padding: .3rem .6rem; background: var(--wash); font-size: .875rem; font-weight: 600; }
+.lines .when { margin-right: .7rem; font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lines .when.near { color: var(--red); }
+.lines details { margin-top: .1rem; }
+.lines summary { width: fit-content; cursor: pointer; font-size: .8125rem; color: var(--soft); }
+.lines summary:hover { color: var(--ink); }
+.lines details p { margin: .25rem 0 .15rem; font-size: .9375rem; max-width: 38em; }
 .lines li { padding: .6rem 0; border-bottom: 1px solid var(--rule); font-size: .9375rem; }
 .lines .org { margin: 0 0 0 .7rem; color: var(--soft); font-size: .8125rem; }
 .lines .facts { display: block; margin-top: .1rem; }

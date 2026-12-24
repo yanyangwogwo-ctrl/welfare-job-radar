@@ -19,11 +19,16 @@ export function validReport(value) {
     newToday: entry.new_today === true, closingSoon: entry.closing_soon === true,
     listed: day(entry.listed), listedBasis: ['posted', 'seen'].includes(entry.listed_basis) ? entry.listed_basis : '', reportedOn: day(entry.reported_on),
     tags: Array.isArray(entry.tags) ? entry.tags.slice(0, 8).map(tag => text(tag, 24)) : [], note: text(entry.note),
+    group: entry.group === 'less' ? 'less' : 'notable',
   });
+  const usable = items => (Array.isArray(items) ? items : []).map(item).filter(entry => entry.url && entry.title);
   return {
     date: value.date, generatedAt: text(value.generated_at, 40), headline: text(value.headline, 200), summary: text(value.summary, 600),
     // A post without a usable link is dropped: every post shown must lead to its advert.
     sections: value.sections.map(section => ({ id: text(section.id, 20), title: text(section.title, 60), items: (section.items ?? []).map(item).filter(entry => entry.url && entry.title) })),
+    // The six days before this report, newest first: what each showed and is still open.
+    earlier: (Array.isArray(value.earlier) ? value.earlier : []).filter(entry => day(entry?.date) && entry.date < value.date).slice(0, 6)
+      .map(entry => ({ date: entry.date, items: usable(entry.items) })).filter(entry => entry.items.length),
     boardsChecked: (value.boards_checked ?? []).map(line => text(line, 200)),
     sources: (value.sources ?? []).map(row => ({ name: text(row.name, 60), url: safeLink(row.url), status: text(row.status, 20), note: text(row.note, 240) })),
     manual: (value.manual ?? []).map(row => ({ name: text(row.name, 60), url: linkOrPlain(row.url), why: text(row.why, 80) })).filter(row => row.url),

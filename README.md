@@ -58,6 +58,8 @@ Discord 通知預設關閉，設好 `DISCORD_WEBHOOK_URL` 之後先喺 `preferen
 補查求職網上面機構網站冇嘅職位，再用 `tools/welfare_report.py publish decisions.json` 寫入 `dist/data/report.json`。
 職位名、連結、截止日一律由資料帶出，唔由人手打；人手補查嘅職位要寫明來源同連結。報告入面唔可以有任何人嘅個人資料。
 `dist/manual-sources.json` 係程式讀唔到嘅機構名單。
+報告頁顯示七日：當日嘅報告，加之前六日報過而仲未截止嘅職位（每日一組、每個職位一行）。之前嗰六日由 `publish` 由上一份報告帶落嚟，
+已截止或者落咗架嘅會自動除去；每份報告亦帶住 45 日內報過嘅職位清單，所以同一個職位唔會報兩次，除非佢快截止。
 
 ## 核對過同未核對嘅地方
 

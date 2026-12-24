@@ -70,3 +70,15 @@ test('a post shows when it was listed, and says so when only the first sighting 
   assert.equal(reportedLabel(seen), '');
   assert.equal(reportedLabel(unknown), '');
 });
+
+test('the days before the report are kept, newest first, without posts that have no link', () => {
+  const post = (title, more = {}) => ({ institution: '機構', title, url: 'https://example.org/' + title, ...more });
+  const report = validReport({ schema_version: 1, date: '2026-12-28', sections: [], earlier: [
+    { date: '2026-12-27', items: [post('甲', { group: 'less', note: '小學駐校' }), { ...post('乙'), url: 'javascript:alert(1)' }] },
+    { date: '2026-12-26', items: [] },
+    { date: '2026-12-28', items: [post('同日')] },
+    { date: 'yesterday', items: [post('壞日期')] }] });
+  assert.deepEqual(report.earlier.map(day => [day.date, day.items.map(item => item.title)]), [['2026-12-27', ['甲']]]);
+  assert.equal(report.earlier[0].items[0].group, 'less');
+  assert.deepEqual(validReport({ schema_version: 1, date: '2026-12-28', sections: [] }).earlier, []);
+});

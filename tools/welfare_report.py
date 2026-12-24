@@ -133,24 +133,81 @@ def last_report(root: Path) -> dict:
 
 
 KEEP_REPORTED_DAYS = 45
+SHOWN_DAYS = 7  # today's report and the six days before it stay on the page
 
 
-def reported_before(previous: dict, today: str) -> dict:
+def triple(item: dict) -> tuple:
+    # Several posts of one organisation can share a page and a title; the reference tells them apart.
+    return (item.get('url'), item.get('title'), item.get('reference') or '')
+
+
+def keys_of(item: dict) -> set:
+    return {triple(item)} | ({item['id']} if item.get('id') else set())
+
+
+def reported_rows(previous: dict, today: str) -> list[dict]:
     """Every post an earlier report showed, with the day it was first shown.
 
     Each report carries this list forward, so a post is known as reported long
     after the report that showed it has been replaced. A report of the same
     day is an earlier version of today's, not an earlier report."""
-    seen = {}
+    rows = {}
+
+    def add(item: dict, day: str, by_hand: bool):
+        known = rows.get(triple(item))
+        if known is None or day < known['date']:
+            rows[triple(item)] = {'url': item.get('url'), 'title': item.get('title'), 'reference': item.get('reference') or '',
+                                  **({'id': item['id']} if item.get('id') else {}), 'date': day, **({'by_hand': True} if by_hand else {})}
     for row in previous.get('reported', []):
         if isinstance(row, dict) and row.get('date') and row.get('url'):
-            seen[(row['url'], row.get('title'))] = {'date': row['date'], 'by_hand': bool(row.get('by_hand'))}
+            add(row, row['date'], bool(row.get('by_hand')))
     if previous.get('date') and previous['date'] < today:
         for section in previous.get('sections', []):
             for item in section.get('items', []):
-                seen.setdefault((item.get('url'), item.get('title')), {'date': previous['date'], 'by_hand': bool(item.get('source'))})
+                add(item, previous['date'], bool(item.get('source')))
     cutoff = (date.fromisoformat(today) - timedelta(days=KEEP_REPORTED_DAYS)).isoformat()
-    return {key: row for key, row in seen.items() if row['date'] >= cutoff}
+    return sorted((row for row in rows.values() if row['date'] >= cutoff), key=lambda row: (row['date'], row['url'] or '', row['title'] or ''))
+
+
+def first_reported(rows: list[dict]) -> dict:
+    return {key: row for row in rows for key in keys_of(row)}
+
+
+def earlier_days(previous: dict, today: str, feed: dict, now: datetime, shown_today: set) -> list[dict]:
+    """The six days before today, for the reader who missed one: what each day's
+    report showed, less what has since closed and what today's report shows again."""
+    days = {}
+    if previous.get('date') and previous['date'] < today:
+        days[previous['date']] = [{**item, 'group': section.get('id')} for section in previous.get('sections', [])
+                                  if section.get('id') in ('notable', 'less') for item in section.get('items', [])]
+    for day in previous.get('earlier', []):
+        if isinstance(day, dict) and day.get('date') and day['date'] not in days:
+            days[day['date']] = [item for item in day.get('items', []) if isinstance(item, dict)]
+    oldest = (date.fromisoformat(today) - timedelta(days=SHOWN_DAYS - 1)).isoformat()
+    still_open = {key: job for job in feed['jobs'] if is_open(job, today) for key in keys_of(job)}
+    kept_days = []
+    for day in sorted(days, reverse=True):
+        if not oldest <= day < today:
+            continue
+        kept = []
+        for item in days[day]:
+            if keys_of(item) & shown_today:
+                continue  # back in today's report
+            if item.get('source'):
+                # Found by hand on a job board: the radar cannot tell when it is taken down.
+                if item.get('deadline') and item['deadline'] < today:
+                    continue
+                closing = bool(item.get('deadline') and (date.fromisoformat(item['deadline']) - date.fromisoformat(today)).days <= 3)
+            else:
+                job = next((still_open[key] for key in keys_of(item) if key in still_open), None)
+                if job is None:
+                    continue  # closed, withdrawn or past its deadline
+                item = {**item, 'id': job['id'], 'deadline': job.get('deadline') if job.get('deadline_type') == 'closing' else None}
+                closing = closing_soon(job, now)
+            kept.append({**item, 'new_today': False, 'closing_soon': closing, 'reported_on': None})
+        if kept:
+            kept_days.append({'date': day, 'items': kept})
+    return kept_days
 
 
 def candidates(root: Path, days: int, limit: int, now=None) -> str:
@@ -158,10 +215,10 @@ def candidates(root: Path, days: int, limit: int, now=None) -> str:
     last = last_report(root)
     now = now or datetime.now(timezone.utc)
     today, since = now.astimezone(HKT).strftime('%Y-%m-%d'), (now.astimezone(HKT) - timedelta(days=days - 1)).strftime('%Y-%m-%d')
-    reported = reported_before(last, today)
+    reported = first_reported(reported_rows(last, today))
     start = baseline(feed)
     out = [f"DATA {feed['meta'].get('generated_at')} | NOW {now.astimezone(HKT):%Y-%m-%d %H:%M} HKT | posts since {since} | records begin {start.astimezone(HKT):%Y-%m-%d %H:%M}" if start else 'NO DATA']
-    out.append(f"LAST REPORT {last.get('date') or 'none'} | {len(reported)} posts reported in the last {KEEP_REPORTED_DAYS} days")
+    out.append(f"LAST REPORT {last.get('date') or 'none'} | {len(reported_rows(last, today))} posts reported in the last {KEEP_REPORTED_DAYS} days")
     for row in source_lines(feed):
         out.append(f"SOURCE {row['id']} {row['name']} {row['status']} | {row['url']} | {row['errors']}")
     open_jobs = [job for job in feed['jobs'] if is_open(job, today) and job.get('role') == 'social-worker']
@@ -173,8 +230,10 @@ def candidates(root: Path, days: int, limit: int, now=None) -> str:
     }
     for name, jobs in groups.items():
         out.append(f'\n== {name}：{len(jobs)} 個')
-        for job in sorted(jobs, key=lambda j: ((j['url'], j['title']) in reported, not new_today(j, now, start), j.get('deadline') or '9999', j['institution'])):
-            earlier = reported.get((job['url'], job['title']))
+        def earlier_of(job):
+            return next((reported[key] for key in keys_of(job) if key in reported), None)
+        for job in sorted(jobs, key=lambda j: (bool(earlier_of(j)), not new_today(j, now, start), j.get('deadline') or '9999', j['institution'])):
+            earlier = earlier_of(job)
             flags = ' '.join(flag for flag, on in (('今日新增', new_today(job, now, start) and not earlier), ('快截止', closing_soon(job, now)),
                                                     (f"上次已報({earlier['date'][5:]})" if earlier else '', earlier)) if on)
             out.append(f"[{short(job)}] {flags} {job['institution']}｜{job['title']}"
@@ -184,10 +243,10 @@ def candidates(root: Path, days: int, limit: int, now=None) -> str:
     out.append(f'\n== C 其他社工職位（最近新出，唔符合條件）：{len(others)} 個')
     for job in sorted(others, key=lambda j: (j['institution'], j['title'])):
         out.append(f"[{short(job)}] {job['institution']}｜{job['title']}｜{describe(job)}｜截止 {job.get('deadline') or '未列'}")
-    by_hand = [(key, row) for key, row in reported.items() if row['by_hand']]
+    by_hand = [row for row in reported_rows(last, today) if row.get('by_hand')]
     out.append(f"\n== 之前報告人手補查過嘅職位（再見到就唔使重複報，除非快截止）：{len(by_hand)} 個")
-    for (url, title), row in sorted(by_hand, key=lambda pair: pair[1]['date'], reverse=True):
-        out.append(f"已報({row['date'][5:]})｜{title}｜{url}")
+    for row in sorted(by_hand, key=lambda row: row['date'], reverse=True):
+        out.append(f"已報({row['date'][5:]})｜{row['title']}｜{row['url']}")
     return '\n'.join(out)
 
 
@@ -209,7 +268,7 @@ def checked_text(value, limit: int, what: str) -> str:
 
 def radar_item(job: dict, note: str, now: datetime, start) -> dict:
     years = job.get('required_years')
-    return {'institution': job['institution'], 'title': job['title'], 'url': checked_url(job['url']),
+    return {'id': job['id'], 'institution': job['institution'], 'title': job['title'], 'url': checked_url(job['url']),
             'reference': job.get('reference') or '', 'source': '',
             'level': LEVELS.get(job.get('level'), ''), 'years': '' if years is None else ('冇年資要求' if years == 0 else f'要 {years} 年經驗'),
             'deadline': job.get('deadline') if job.get('deadline_type') == 'closing' else None,
@@ -282,12 +341,14 @@ def build(feed: dict, decisions: dict, manual: list[dict], now=None, previous: d
     sources = [{'name': row['name'], 'url': row['url'], 'status': {'manual': '要自己睇', 'unreachable': '今日讀唔到', 'partial': '未讀齊', 'error': '讀取出錯'}.get(row['status'], row['status']),
                 'note': notes.get(row['id'], '')} for row in source_lines(feed)]
     # A post that an earlier report showed is back for a reason (it closes soon); it is not new.
-    before = reported_before(previous or {}, today)
+    rows = reported_rows(previous or {}, today)
+    before = first_reported(rows)
     for section in sections:
         for item in section['items']:
-            earlier = before.get((item['url'], item['title']))
+            earlier = next((before[key] for key in keys_of(item) if key in before), None)
             item['reported_on'] = earlier['date'] if earlier else None
             item['new_today'] = item['new_today'] and not earlier
+    shown_today = {key for section in sections for item in section['items'] for key in keys_of(item)}
     counts = {key: len(section['items']) for key, section in zip(dict(SECTIONS), sections)}
     flat = [item for section in sections[:2] for item in section['items']]
     counts.update(new_today=sum(item['new_today'] for item in flat), closing_soon=sum(item['closing_soon'] for item in flat))
@@ -299,8 +360,7 @@ def build(feed: dict, decisions: dict, manual: list[dict], now=None, previous: d
             'boards_checked': [checked_text(line, 160, '補查說明') for line in decisions.get('boards_checked', [])][:8],
             'sources': sources, 'manual': manual,
             'remarks': [checked_text(line, 240, '備註') for line in decisions.get('remarks', [])][:6],
-            'reported': [{'url': url, 'title': title, 'date': row['date'], **({'by_hand': True} if row['by_hand'] else {})}
-                         for (url, title), row in sorted(before.items(), key=lambda pair: (pair[1]['date'], pair[0][0]))]}
+            'earlier': earlier_days(previous or {}, today, feed, now, shown_today), 'reported': rows}
 
 
 def listed_text(item: dict) -> str:
