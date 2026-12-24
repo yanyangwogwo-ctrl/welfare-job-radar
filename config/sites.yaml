@@ -5,7 +5,7 @@ sources:
 - {id: hkcss, institution: 社聯職位板, name: 社聯「社福機構職位空缺」, group: hkcss, adapter: wp_jobs, enabled: true,
    url: 'https://www.hkcss.org.hk/communications/latest-news/welfare-job-opportunities/',
    api: 'https://www.hkcss.org.hk/wp-json/wp/v2/job-listings', per_page: 10, max_pages: 40, min_request_interval: 8,
-   skip_institutions: '^(?:保良局|基督教家庭服務中心|香港基督教服務處|利民會)$',
+   skip_institutions: '^(?:保良局|基督教家庭服務中心|香港基督教服務處|利民會)$', scope: 2,
    allowed_hosts: [www.hkcss.org.hk], notes: 每頁 10 個；連續讀太快會被限速，所以每次請求相隔 8 秒。機構名取自廣告本身。}
 - {id: plk, institution: 保良局, name: 保良局職位空缺, group: plk, adapter: link_list, enabled: true,
    url: 'https://www.poleungkuk.org.hk/career', link_pattern: '/career/20\d\d-\d\d-\d\d/', max_detail_fetches: 30,
@@ -68,9 +68,6 @@ sources:
    url: 'https://ymca.org.hk/aboutymca/job/', link_pattern: 'ymca\.org\.hk/20\d\d/\d\d/\d\d/.+',
    allowed_hosts: [ymca.org.hk, www.ymca.org.hk], notes: 每個職位一頁。}
 # 2026-12-24 加入：頭 33 間入面未寫嘅，同按津助額排第 34 位之後嘅機構。
-- {id: isshk, institution: 香港國際社會服務社, name: 香港國際社會服務社職位, group: isshk, adapter: link_list, enabled: true,
-   url: 'https://www.isshk.org/en/career/', link_pattern: 'isshk\.org/en/career/detail/\d+',
-   allowed_hosts: [www.isshk.org, isshk.org], notes: 英文版招聘頁，每個職位一頁。}
 - {id: loksintong, institution: 九龍樂善堂, name: 九龍樂善堂就職機會, group: loksintong, adapter: link_list, enabled: true,
    url: 'https://www.loksintong.org/job-opportunity', link_pattern: 'loksintong\.org/job-opportunity/job\?id=\d+',
    ignore_params: [t], title_from: detail, max_detail_fetches: 50,

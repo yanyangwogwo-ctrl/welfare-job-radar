@@ -115,12 +115,13 @@ function sourcesView() {
       <span class="who">${outside(safeLink(source.url), source.institution)}</span><span class="state">${esc(words(source))}</span>
       ${trouble(source) && why(source) ? `<span class="why">${esc(why(source))}</span>` : ''}</li>`).join('');
   return `<section class="group">
-      <h2>每日自動讀嘅官方招聘頁<span class="n">${dataset.sources.length}</span></h2>
+      <h2>每日自動讀嘅來源<span class="n">${dataset.sources.length}</span></h2>
+      <p class="hint">「社聯職位板」係匯總，帶入多間機構嘅職位；其餘係機構自己嘅招聘頁。</p>
       <ul class="sources">${rows}</ul>
     </section>
     ${manual.length ? `<section class="group">
-      <h2>程式讀唔到嘅機構<span class="n">${manual.length}</span></h2>
-      <p class="hint">呢啲機構嘅網站唔准或者擋住程式讀取。每日報告會喺求職網補查，但未必齊，最好隔幾日自己開嚟睇。</p>
+      <h2>程式未讀到嘅機構<span class="n">${manual.length}</span></h2>
+      <p class="hint">多數係網站唔准或者擋住程式讀取，少數係未做好。每日報告會喺求職網補查，但未必齊，最好隔幾日自己開嚟睇。</p>
       <ul class="sources">${manual.map(row => `<li><span class="who">${outside(row.url, row.name)}</span><span class="state">${esc(row.page || '')}</span><span class="why">${esc(row.why || '')}</span></li>`).join('')}</ul>
     </section>` : ''}`;
 }

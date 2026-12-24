@@ -18,12 +18,6 @@
   "why": "網站唔准程式讀；JobsDB 有登"
  },
  {
-  "name": "香港基督教服務處",
-  "url": "https://www.hkcs.org/tc/career",
-  "page": "招聘頁",
-  "why": "未有程式讀取"
- },
- {
   "name": "香港家庭福利會",
   "url": "https://www.hkfws.org.hk/support/join-us",
   "page": "招聘頁",
@@ -39,7 +33,7 @@
   "name": "聖雅各福群會",
   "url": "https://sjs.org.hk/tc/about/recruit.php",
   "page": "招聘頁",
-  "why": "未有程式讀取"
+  "why": "網站要求瀏覽器驗證，程式讀唔到"
  },
  {
   "name": "香港路德會社會服務處",
@@ -57,13 +51,13 @@
   "name": "基督教香港信義會社會服務部",
   "url": "https://www.elchk.org.hk/",
   "page": "機構首頁",
-  "why": "未有程式讀取"
+  "why": "官方招聘頁只登堂會職位，社會服務部職位未搵到"
  },
  {
   "name": "香港基督教女青年會",
   "url": "https://www.ywca.org.hk/join-us/career",
   "page": "招聘頁",
-  "why": "未有程式讀取"
+  "why": "網站暫停維修中"
  },
  {
   "name": "香港青年協會",
@@ -81,7 +75,7 @@
   "name": "嗇色園",
   "url": "https://www2.siksikyuen.org.hk/aboutssy/jobvacancies",
   "page": "招聘頁",
-  "why": "未有程式讀取"
+  "why": "而家冇空缺，版面未能確認"
  },
  {
   "name": "仁愛堂",
@@ -94,5 +88,29 @@
   "url": "http://www.buddhist-hhckla.com/",
   "page": "機構首頁",
   "why": "未有程式讀取"
+ },
+ {
+  "name": "香港保護兒童會",
+  "url": "https://www.hkspc.org/zh-hant/about_us/career/",
+  "page": "招聘頁",
+  "why": "網站嘅自動讀取規則確認唔到，所以冇讀"
+ },
+ {
+  "name": "基督教宣道會社會服務處",
+  "url": "https://www.cmasshk.org/Recruit",
+  "page": "招聘頁",
+  "why": "網站嘅自動讀取規則確認唔到，所以冇讀"
+ },
+ {
+  "name": "香港國際社會服務社",
+  "url": "https://www.isshk.org/en/career/",
+  "page": "招聘頁",
+  "why": "職位頁版面未讀通，暫時未加入"
+ },
+ {
+  "name": "伸手助人協會",
+  "url": "https://www.helpinghand.org.hk/jobs",
+  "page": "招聘頁",
+  "why": "職位列表要用瀏覽器先顯示到"
  }
 ]
