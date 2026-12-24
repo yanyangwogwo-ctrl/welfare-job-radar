@@ -541,7 +541,7 @@ class MoreSources(unittest.TestCase):
 
     def test_a_title_read_from_the_advert_page_skips_a_language_badge_printed_first(self):
         listing = '<ul><li><a href="https://example.org/post/7"><img alt=""></a></li></ul>'
-        detail = '<html><body><main><p>EN</p><p>Contract Social Worker, Tin Shui Wai</p><p>Registered Social Worker with a degree in social work. Casework and group work.</p></main></body></html>'
+        detail = '<html><body><main><p>EN</p><p>繁</p><p>简</p><p>Contract Social Worker, Tin Shui Wai</p><p>Registered Social Worker with a degree in social work. Casework and group work.</p></main></body></html>'
         client = FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/post/7': detail})
         jobs = collect(source(adapter='link_list', link_pattern=r'/post/\d+'), client).jobs
         self.assertEqual([job['title'] for job in jobs], ['Contract Social Worker, Tin Shui Wai'])

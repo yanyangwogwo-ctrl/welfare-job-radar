@@ -73,8 +73,8 @@ sources:
    allowed_hosts: [www.isshk.org, isshk.org], notes: 英文版招聘頁，每個職位一頁。}
 - {id: loksintong, institution: 九龍樂善堂, name: 九龍樂善堂就職機會, group: loksintong, adapter: link_list, enabled: true,
    url: 'https://www.loksintong.org/job-opportunity', link_pattern: 'loksintong\.org/job-opportunity/job\?id=\d+',
-   ignore_params: [t], title_from: detail, max_detail_fetches: 20,
-   allowed_hosts: [www.loksintong.org, loksintong.org], notes: 約 45 個職位，每個一頁；連結帶住當日時間，讀取時會除去。}
+   ignore_params: [t], title_from: detail, max_detail_fetches: 50,
+   allowed_hosts: [www.loksintong.org, loksintong.org], notes: 約 45 個職位，每個一頁，職位名喺職位頁；連結帶住當日時間，讀取時會除去。}
 - {id: rhenish, institution: 中華基督教禮賢會香港區會, name: 禮賢會社會服務部職位, group: rhenish, adapter: link_list, enabled: true,
    url: 'https://www.ssd.rhenish.org/join.php?t1=job', link_pattern: 'join\.php\?t1=job&n=\d+',
    page_param: p, max_pages: 4,
