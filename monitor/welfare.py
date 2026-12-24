@@ -39,7 +39,7 @@ SKIP_TITLES = (r'護士|護理員|護理助理|治療師|治療助理|司機|廚
 GENERIC_LABEL = re.compile(r'^(?:(?:read|learn|view) more|more(?: details)?|view(?: details)?|details?|詳情|更多|更多詳情|詳細內容|詳細資料|查看|查看更多|查看詳情|了解更多|按此|'
                            r'apply(?: now| for job)?\.?|申請|立即申請|下載|download|pdf)?$', re.I)
 # A date or a language badge that a list prints above the title, inside the same link.
-BEFORE_TITLE = re.compile(r'^(?:20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日|20\d{2}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]20\d{2}|EN|ENG|English|中|中文|繁|簡|简|繁體|簡體|简体|繁體中文|简体中文|NEW|HOT)$', re.I)
+BEFORE_TITLE = re.compile(r'^(?:20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日|20\d{2}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]20\d{2}|(?:(?:EN|ENG|English|中|中文|繁|簡|简|繁體|簡體|简体|繁體中文|简体中文)[\s|/]*)+|NEW|HOT)$', re.I)
 # 'Ref: ABC/SWA' names a grade but is not the post's title.
 REFERENCE_LABEL = re.compile(r'^(?:職位|空缺)?編號\s*[:：]|^ref(?:erence)?\.?\s*(?:no\.?)?\s*[:：]', re.I)
 SOCIAL_WORK_LINE = re.compile(r'社工|社會工作|social\s*worker|\bASWO\b|\bSWA\b', re.I)
