@@ -241,8 +241,13 @@ def evaluate_welfare(job: dict, prefs: dict) -> dict:
         tags.append({'id': 'senior', 'label': '管理／督導職級'})
     fits = (is_social_work and not senior and level in rule.get('levels', ['degree'])
             and (years or 0) <= int(rule.get('max_required_years', 2)))
+    # Settings the applicant would rather avoid: still a fit, but marked and ranked lower.
+    avoided = [item for item in rule.get('less_preferred', []) if is_social_work and (
+        re.search(item['title'], job['title'], re.I) or (item.get('text') and re.search(item['text'], job['title'] + '\n' + body, re.I)))]
+    for item in avoided:
+        tags.append({'id': 'less-' + item['id'], 'label': '非首選：' + item['label']})
     excluded = any(contains(text, term) for term in prefs.get('notifications', {}).get('exclude', []))
-    score = 0 if not is_social_work else (90 if fits else {'degree': 60, 'diploma': 45, 'unknown': 30}[level])
+    score = 0 if not is_social_work else ((70 if avoided else 90) if fits else {'degree': 60, 'diploma': 45, 'unknown': 30}[level])
     return {'role': 'social-worker' if is_social_work else 'other', 'subjects': tags, 'score': score, 'evidence': evidence,
             'matches': bool(fits and not excluded), 'match_basis': 'detail' if body else 'title',
             'level': level if is_social_work else None, 'required_years': years if is_social_work else None}

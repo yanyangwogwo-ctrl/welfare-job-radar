@@ -1,0 +1,98 @@
+[
+ {
+  "name": "東華三院",
+  "url": "https://www.tungwahcsd.org/tc/join-us/job-vacancies",
+  "page": "招聘頁",
+  "why": "職位登喺 CTgoodjobs，官方網有防機械人檢查"
+ },
+ {
+  "name": "香港明愛",
+  "url": "http://sws.caritas.org.hk",
+  "page": "機構首頁",
+  "why": "網站擋機械人；JobsDB 有登"
+ },
+ {
+  "name": "香港聖公會福利協會",
+  "url": "https://www.skhwc.org.hk/en/join_us/job_vacancies/",
+  "page": "招聘頁",
+  "why": "網站唔准程式讀；JobsDB 有登"
+ },
+ {
+  "name": "香港基督教服務處",
+  "url": "https://www.hkcs.org/tc/career",
+  "page": "招聘頁",
+  "why": "未有程式讀取"
+ },
+ {
+  "name": "香港家庭福利會",
+  "url": "https://www.hkfws.org.hk/support/join-us",
+  "page": "招聘頁",
+  "why": "網站擋機械人"
+ },
+ {
+  "name": "新生精神康復會",
+  "url": "http://www.nlpra.org.hk/",
+  "page": "機構首頁",
+  "why": "網站連唔到；JobsDB 有登"
+ },
+ {
+  "name": "聖雅各福群會",
+  "url": "https://sjs.org.hk/tc/about/recruit.php",
+  "page": "招聘頁",
+  "why": "未有程式讀取"
+ },
+ {
+  "name": "香港路德會社會服務處",
+  "url": "http://www.hklss.hk",
+  "page": "機構首頁",
+  "why": "網站擋機械人；JobsDB 有登"
+ },
+ {
+  "name": "香港耆康老人福利會",
+  "url": "http://www.sage.org.hk/",
+  "page": "機構首頁",
+  "why": "網站擋機械人；CTgoodjobs 有登"
+ },
+ {
+  "name": "基督教香港信義會社會服務部",
+  "url": "https://www.elchk.org.hk/",
+  "page": "機構首頁",
+  "why": "未有程式讀取"
+ },
+ {
+  "name": "香港基督教女青年會",
+  "url": "https://www.ywca.org.hk/join-us/career",
+  "page": "招聘頁",
+  "why": "未有程式讀取"
+ },
+ {
+  "name": "香港青年協會",
+  "url": "https://erecruit.hkfyg.org.hk/",
+  "page": "招聘頁",
+  "why": "網站唔准程式讀"
+ },
+ {
+  "name": "基督教懷智服務處",
+  "url": "http://www.wjcs.org.hk/",
+  "page": "機構首頁",
+  "why": "網站唔准程式讀"
+ },
+ {
+  "name": "嗇色園",
+  "url": "https://www2.siksikyuen.org.hk/aboutssy/jobvacancies",
+  "page": "招聘頁",
+  "why": "未有程式讀取"
+ },
+ {
+  "name": "仁愛堂",
+  "url": "http://www.yot.org.hk/",
+  "page": "機構首頁",
+  "why": "網站擋機械人"
+ },
+ {
+  "name": "香海正覺蓮社",
+  "url": "http://www.buddhist-hhckla.com/",
+  "page": "機構首頁",
+  "why": "未有程式讀取"
+ }
+]

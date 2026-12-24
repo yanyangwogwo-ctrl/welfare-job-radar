@@ -530,6 +530,37 @@ class WhatCountsAsASocialWorkPost(unittest.TestCase):
         self.assertTrue(self.is_social_work('Social Worker', 'Bachelor’s degree in Social Work, Counselling or related discipline'))
 
 
+class WhatTheApplicantWants(unittest.TestCase):
+    """Settings from config/preferences.yaml: which levels count, and which settings rank lower."""
+
+    def setUp(self):
+        _, self.prefs = read_config(ROOT)
+
+    def judge(self, title, body):
+        return evaluate({'title': title, 'match_text': body, 'description': body}, self.prefs)
+
+    def test_a_diploma_level_post_is_a_fit_because_a_degree_holder_can_apply(self):
+        result = self.judge('社會工作員', '註冊社工，持認可社會工作文憑或以上學歷。具相關經驗者優先。')
+        self.assertEqual((result['level'], result['matches'], result['score']), ('diploma', True, 90))
+
+    def test_less_preferred_settings_stay_fits_but_are_marked_and_ranked_lower(self):
+        cases = {'院舍': ('社會工作員 (護理安老院)', '註冊社工，持認可社會工作學位。'),
+                 '學校社工': ('小學駐校社工(學位)', '註冊社工，持認可社會工作學位。'),
+                 '偏遠地區': ('社會工作員', '註冊社工，持認可社會工作學位。\n工作地點：長洲')}
+        for label, (title, body) in cases.items():
+            with self.subTest(label):
+                result = self.judge(title, body)
+                self.assertEqual((result['matches'], result['score']), (True, 70))
+                self.assertIn('非首選：' + label, [tag['label'] for tag in result['subjects']])
+        plain = self.judge('社會工作員 (長者地區中心)', '註冊社工，持認可社會工作學位。')
+        self.assertEqual(plain['score'], 90)
+        self.assertFalse([tag for tag in plain['subjects'] if tag['id'].startswith('less-')])
+
+    def test_overnight_duty_in_the_text_marks_a_residential_post(self):
+        result = self.judge('社會工作員', '註冊社工，持認可社會工作文憑。需輪班工作，包括通宵更。')
+        self.assertIn('非首選：院舍', [tag['label'] for tag in result['subjects']])
+
+
 class WelfareConfig(unittest.TestCase):
     def test_every_source_is_https_on_its_own_host_with_what_its_collector_needs(self):
         sources, prefs = read_config(ROOT)

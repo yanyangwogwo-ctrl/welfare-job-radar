@@ -2,5 +2,7 @@
   "enabled": true,
   "url": "https://raw.githubusercontent.com/yanyangwogwo-ctrl/welfare-job-radar/main/dist/data/jobs.json",
   "repository": "https://github.com/yanyangwogwo-ctrl/welfare-job-radar",
-  "workflow": "https://github.com/yanyangwogwo-ctrl/welfare-job-radar/actions/workflows/daily.yml"
+  "workflow": "https://github.com/yanyangwogwo-ctrl/welfare-job-radar/actions/workflows/daily.yml",
+  "site": "https://yanyangwogwo-ctrl.github.io/welfare-job-radar/",
+  "report": "https://raw.githubusercontent.com/yanyangwogwo-ctrl/welfare-job-radar/main/dist/data/report.json"
 }

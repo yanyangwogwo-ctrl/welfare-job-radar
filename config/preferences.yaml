@@ -7,8 +7,17 @@ stale_after_hours: 36
 # 「合適」嘅定義：要社工資格、學歷級別喺 levels 入面、必須年資唔超過 max_required_years、
 # 而且唔係管理／督導職級。朋友想睇埋文憑級就改做 [degree, diploma]。
 welfare:
-  levels: [degree]
+  # 文憑級（「社會工作文憑或以上」）有學位都申請得，所以一樣計做啱申請。
+  levels: [degree, diploma]
   max_required_years: 2
+  # 唔係首選：照樣計做啱申請，但會標明同排後。title 只對職位名，text 對職位名同內文。
+  less_preferred:
+    - {id: residential, label: 院舍, title: '院舍|宿舍|安老院|護養院|護理院|護理安老|兒童之家|家舍|住宿|院友|hostel|residential|care home|group home|nursing home',
+       text: '留宿|通宵更|通宵當值|輪宿|院舍工作|宿舍工作|住宿服務單位|overnight|sleep-in'}
+    - {id: school, label: 學校社工, title: '駐校|學校社工|學校社會工作|入校|駐學前|小學|中學|幼稚園|school social work|stationing|school-based',
+       text: '提供駐校|駐校社工服務|駐校服務|stationing school social work'}
+    - {id: remote, label: 偏遠地區, title: '長洲|坪洲|南丫|大澳|梅窩|離島|Cheung Chau|Peng Chau|Lamma|Tai O|Mui Wo',
+       text: '工作地點[^\n]{0,12}(?:長洲|坪洲|南丫島|大澳|梅窩)|(?:長洲|坪洲|南丫島|大澳|梅窩)[^\n]{0,6}(?:工作|中心|單位)'}
   senior_titles: '中心主任|服務主任|單位主任|副主任|社工職級|院長|經理|督導|隊長|高級|總監|senior|manager|supervisor|team leader|in-charge|director|chief'
   # 服務範疇標籤，只用嚟篩選，唔影響「合適」判斷。
   service_areas:
