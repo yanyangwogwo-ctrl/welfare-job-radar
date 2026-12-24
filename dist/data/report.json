@@ -1,0 +1,1014 @@
+{
+ "schema_version": 1,
+ "date": "2026-12-24",
+ "generated_at": "2026-12-24T20:07+08:00",
+ "data_generated_at": "2026-12-24T12:06:26+00:00",
+ "headline": "第一份報告：39 個值得留意，9 個聖誕假期內截止",
+ "summary": "排序：先係兩三日內截止嘅，然後係學位級（助理社會工作主任職級）職位，最後係程式讀唔到、要經求職網補查嘅東華三院、明愛、聖公會等職位。院舍、學校社工同偏遠地區嘅職位另外放喺「非首選」。",
+ "counts": {
+  "notable": 39,
+  "less": 16,
+  "other": 0,
+  "new_today": 4,
+  "closing_soon": 11
+ },
+ "sections": [
+  {
+   "id": "notable",
+   "title": "值得留意",
+   "items": [
+    {
+     "institution": "保良局",
+     "title": "社會工作員",
+     "url": "https://www.poleungkuk.org.hk/career/2026-12-25/sw5-dsc-st3",
+     "reference": "SW5-DSC-ST",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "沙田，康復服務科。有照顧者服務、復康經驗或者三年經驗會優先，但唔係硬性要求。"
+    },
+    {
+     "institution": "香港青少年服務處",
+     "title": "社會工作員 (綜合青少年服務) (職位編號 : HNIT/RSW)",
+     "url": "https://cys.org.hk/ads/20261211-02/",
+     "reference": "HNIT/RSW",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-11",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "綜合青少年服務：課餘託管、地區同入校服務。同一個編號另有文憑級空缺。"
+    },
+    {
+     "institution": "保良局",
+     "title": "社會工作員(短期職位)",
+     "url": "https://www.poleungkuk.org.hk/career/2026-12-25/swa6-newcom",
+     "reference": "SWA6-NEWCOM",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "灣仔，綜合家庭服務科，短期合約。"
+    },
+    {
+     "institution": "保良局",
+     "title": "社會工作員",
+     "url": "https://www.poleungkuk.org.hk/career/2026-12-25/SW6-HCS-KT",
+     "reference": "SW6-HCS-KT",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "葵青，安老服務科。"
+    },
+    {
+     "institution": "保良局",
+     "title": "社會工作員",
+     "url": "https://www.poleungkuk.org.hk/career/2026-12-25/SW6-LCSPD",
+     "reference": "SW6-LCSPD",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "觀塘，安老服務科。"
+    },
+    {
+     "institution": "香港耀能協會",
+     "title": "社會工作助理 (SWA) (成人服務)",
+     "url": "https://www.sahk1963.org.hk/b5_job_detail.php?id=MzI2MQ==",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "柴灣、屯門，成人康復服務；有康復經驗優先。"
+    },
+    {
+     "institution": "香港耀能協會",
+     "title": "社會工作助理 (SWA) (社區支援服務)",
+     "url": "https://www.sahk1963.org.hk/b5_job_detail.php?id=MzI1NA==",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "荃灣，社區支援服務，要輪班。"
+    },
+    {
+     "institution": "香港小童群益會",
+     "title": "外展社會工作員(文憑社工) - 青少年外展社會工作隊 (深水埗區)",
+     "url": "https://www.bgca.org.hk/articles/join-our-team",
+     "reference": "07_YOT-BGCA-SWK3S-261127",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-26",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "深水埗區青少年外展隊；有兩年青少年或邊青服務經驗優先。"
+    },
+    {
+     "institution": "香港小童群益會",
+     "title": "計劃主任 (文憑社工) - 在校課後託管計劃 (海怡)",
+     "url": "https://www.bgca.org.hk/articles/join-our-team",
+     "reference": "02-ICY-BGCA-SH-PJO-ASC-261127",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-26",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [],
+     "note": "海怡，在校課後託管計劃，合約至 2027 年 8 月 31 日。"
+    },
+    {
+     "institution": "香港耀能協會",
+     "title": "半職項目主任 (社工) (兒童及家庭支援服務)",
+     "url": "https://www.sahk1963.org.hk/b5_job_detail.php?id=MzI3MQ==",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2027-01-01",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "九龍，兒童及家庭支援服務，半職。"
+    },
+    {
+     "institution": "保良局",
+     "title": "社會工作員",
+     "url": "https://www.poleungkuk.org.hk/career/2027-01-08/c--cklelc-sw4-5",
+     "reference": "C-CKLELC-SW4/5",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2027-01-08",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "黃大仙，幼兒服務科，服務有特殊需要嘅幼兒；有相關經驗優先。"
+    },
+    {
+     "institution": "香港小童群益會",
+     "title": "社會工作員 (學位社工) – 凝聚同行‧童心計劃",
+     "url": "https://www.bgca.org.hk/articles/join-our-team",
+     "reference": "16-PRO-BGCA-SWK3A-261218",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2027-01-17",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "元朗，合約至 2027 年底，要輪班同週末返工。"
+    },
+    {
+     "institution": "鄰舍輔導會",
+     "title": "助理社會工作主任 (於鴨脷洲工作)",
+     "url": "https://www.naac.org.hk/upload/page/21/self/職位空缺_2026-12-18.pdf",
+     "reference": "ASWO - HE05",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "鴨脷洲。個案輔導、危機介入、外展同轉介跟進；有相關經驗優先。"
+    },
+    {
+     "institution": "鄰舍輔導會",
+     "title": "助理社會工作主任 (於天水圍區工作)",
+     "url": "https://www.naac.org.hk/upload/page/21/self/職位空缺_2026-12-18.pdf",
+     "reference": "ASWO - HE07",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "天水圍。個案輔導、危機介入、外展同轉介跟進；有相關經驗優先。"
+    },
+    {
+     "institution": "鄰舍輔導會",
+     "title": "社會工作員(服務發展及研究統籌)",
+     "url": "https://www.naac.org.hk/upload/page/21/self/職位空缺_2026-12-18.pdf",
+     "reference": "ASWO(MH) - REOS",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "唔係前線崗位：服務研究、同工培訓同知識管理。"
+    },
+    {
+     "institution": "循道衛理楊震社會服務處",
+     "title": "社會工作員 — 深水埗區晉晴支援服務中心",
+     "url": "https://yang.org.hk/jobs/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-%e6%b7%b1%e6%b0%b4%e5%9f%97%e5%8d%80%e6%99%89%e6%99%b4%e6%94%af%e6%8f%b4%e6%9c%8d%e5%8b%99%e4%b8%ad%e5%bf%83-2/",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "深水埗，殘疾人士地區支援中心：個案管理、小組同社區教育。"
+    },
+    {
+     "institution": "香港基督教服務處",
+     "title": "社會工作員",
+     "url": "https://www.hkcss.org.hk/job/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-447/",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-18",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "長者同精神健康服務，建立社區網絡。廣告寫明無須工作經驗。"
+    },
+    {
+     "institution": "香港基督教服務處",
+     "title": "社會工作員",
+     "url": "https://www.hkcss.org.hk/job/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-451/",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-22",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "統籌長者同護老者嘅地區協作網絡。要有行政經驗；三年社工經驗優先。"
+    },
+    {
+     "institution": "浸信會愛羣社會服務處",
+     "title": "社工",
+     "url": "https://www.bokss.org.hk/recruitment",
+     "reference": "386",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "精神健康推廣大使培訓先導計劃，灣仔、東區及葵青；精神復康經驗優先。"
+    },
+    {
+     "institution": "浸信會愛羣社會服務處",
+     "title": "社工",
+     "url": "https://www.bokss.org.hk/recruitment",
+     "reference": "406",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "葵青，精神健康個案支援同外展探訪；三年經驗優先。"
+    },
+    {
+     "institution": "浸信會愛羣社會服務處",
+     "title": "社工",
+     "url": "https://www.bokss.org.hk/recruitment",
+     "reference": "366/367/368/369",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "隱蔽長者同護老者地區支援，四個空缺；三年長者服務經驗優先。"
+    },
+    {
+     "institution": "浸信會愛羣社會服務處",
+     "title": "社工",
+     "url": "https://www.bokss.org.hk/recruitment",
+     "reference": "354",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "長沙灣。要識用 AI 工具，有個人興趣發展經驗。"
+    },
+    {
+     "institution": "救世軍社會服務部",
+     "title": "社會工作員 (大埔)",
+     "url": "https://salvationarmy.org.hk/wp-content/uploads/2026/12/25-Dec-2026.pdf",
+     "reference": "SC/TPISSC 1421",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "大埔，護老者支援計劃：個案管理、小組同訓練；要輪值，起薪 $37,585。"
+    },
+    {
+     "institution": "救世軍社會服務部",
+     "title": "社會工作員 (荔景)",
+     "url": "https://salvationarmy.org.hk/wp-content/uploads/2026/12/25-Dec-2026.pdf",
+     "reference": "RSE/LKCH 1424",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "荔景，智障人士服務：個案管理同臨床個案督導，要輪值。廣告冇寫明係咪宿舍單位，申請前問清楚。"
+    },
+    {
+     "institution": "基督教靈實協會",
+     "title": "社工 (編號：CRSI/ICRC/ASWO)",
+     "url": "https://recruit.hohcs.org.hk/article/752",
+     "reference": "CRSI/ICRC/ASWO",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "復康服務。官方頁只列職位名，要求要開廣告睇。"
+    },
+    {
+     "institution": "東華三院",
+     "title": "個案工作員 (社工I) (灣仔)",
+     "url": "https://jobs.ctgoodjobs.hk/job/10375547/%e5%80%8b%e6%a1%88%e5%b7%a5%e4%bd%9c%e5%93%a1%e7%a4%be%e5%b7%a5i%e7%81%a3%e4%bb%94%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9f-swihbfdcc-ct",
+     "reference": "SWI/HBFDCC",
+     "source": "CTgoodjobs",
+     "level": "學位級",
+     "years": "要有畢業後經驗",
+     "deadline": "2027-01-04",
+     "listed": "2026-12-22",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "灣仔，健康理財教育、熱線諮詢同個案輔導，要輪班；起薪 $37,585。要有畢業後社工經驗，冇寫年數。"
+    },
+    {
+     "institution": "香港明愛",
+     "title": "助理社會工作主任",
+     "url": "https://jobs.ctgoodjobs.hk/job/10377077/%e5%8a%a9%e7%90%86%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e4%b8%bb%e4%bb%bb%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9fnyc-bdf-aswo-281",
+     "reference": "NYC-BDF-ASWO-281",
+     "source": "CTgoodjobs",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2027-01-08",
+     "listed": "2026-12-23",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "石硤尾，一年合約。夜場外展接觸隱蔽同有濫藥習慣嘅女性、個案輔導、治療小組；按需要輪班，起薪 $37,585。"
+    },
+    {
+     "institution": "香港明愛",
+     "title": "助理社會工作主任 (ASWO)",
+     "url": "https://jobs.ctgoodjobs.hk/job/10377075/%e5%8a%a9%e7%90%86%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e4%b8%bb%e4%bb%bbaswo%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9fnyc-cr-aswo-278",
+     "reference": "NYC-CR-ASWO-278",
+     "source": "CTgoodjobs",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2026-12-31",
+     "listed": "2026-12-23",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "上環，一年合約。社區共享空間項目，服務中高齡人士同長者；要輪值同週末返工。有團隊管理經驗或者熟地區工作優先。"
+    },
+    {
+     "institution": "香港聖公會福利協會",
+     "title": "社會工作員",
+     "url": "https://jobs.ctgoodjobs.hk/job/10378197/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-ref-wdeccaswo20261224-1",
+     "reference": "WDECC/ASWO/20261224-1",
+     "source": "CTgoodjobs",
+     "level": "學位級",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": true,
+     "closing_soon": false,
+     "tags": [],
+     "note": "中西區，「賽馬會樂齡同行計劃」同長者精神健康服務：個案輔導、治療小組。只睇到求職網列表嘅摘要，年資同截止日要開廣告睇。"
+    },
+    {
+     "institution": "香港聖公會福利協會",
+     "title": "社會工作員／計劃主任",
+     "url": "https://jobs.ctgoodjobs.hk/job/10372415/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1%e8%a8%88%e5%8a%83%e4%b8%bb%e4%bb%bb-social-workerproject-officer-ref%ef%bc%9amosnpo20261218-1",
+     "reference": "MOSN/PO/20261218-1",
+     "source": "CTgoodjobs",
+     "level": "文憑或以上",
+     "years": "要 2 年經驗",
+     "deadline": null,
+     "listed": "2026-12-18",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "沙田，愛藝術青年學院。要最少兩年青少年、學校、輔導、小組或社區工作經驗。只睇到求職網列表嘅摘要。"
+    },
+    {
+     "institution": "香港明愛",
+     "title": "社會工作助理 (SWA)",
+     "url": "https://jobs.ctgoodjobs.hk/job/10370857/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%8a%a9%e7%90%86-swa%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9f-nyc-wts-swa-274",
+     "reference": "NYC-WTS-SWA-274",
+     "source": "CTgoodjobs",
+     "level": "文憑或以上",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-18",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "黃大仙，專責讀寫障礙社區藝術發展。只睇到求職網列表嘅摘要。"
+    },
+    {
+     "institution": "香港仔坊會",
+     "title": "社會工作員 I (Social Worker I)",
+     "url": "https://jobs.ctgoodjobs.hk/job/10379451/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-i-social-worker-i%e3%80%90%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9f%ef%bc%9a-cc-swi-122026-ct%e3%80%91",
+     "reference": "CC-SWI-12/2026",
+     "source": "CTgoodjobs",
+     "level": "未讀全文",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": true,
+     "closing_soon": false,
+     "tags": [],
+     "note": "香港仔。求職網列表寫 0 至 2 年經驗；要求以廣告為準。"
+    },
+    {
+     "institution": "香港明愛",
+     "title": "社會工作助理 (SWA)",
+     "url": "https://jobs.ctgoodjobs.hk/job/10377096/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%8a%a9%e7%90%86-swa%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9fycs-cr-swa-280",
+     "reference": "YCS-CR-SWA-280",
+     "source": "CTgoodjobs",
+     "level": "未讀全文",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-23",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "中西區。"
+    },
+    {
+     "institution": "香港明愛",
+     "title": "社會工作助理 (SWA)",
+     "url": "https://jobs.ctgoodjobs.hk/job/10377094/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%8a%a9%e7%90%86-swa%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9f-ycs-psgp-swa-279",
+     "reference": "YCS-PSGP-SWA-279",
+     "source": "CTgoodjobs",
+     "level": "未讀全文",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-23",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "太子。"
+    },
+    {
+     "institution": "香港明愛",
+     "title": "社會工作助理 (SWA)",
+     "url": "https://jobs.ctgoodjobs.hk/job/10377093/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%8a%a9%e7%90%86swa%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9fnyc-cr-swa-277",
+     "reference": "NYC-CR-SWA-277",
+     "source": "CTgoodjobs",
+     "level": "未讀全文",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-23",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "求職網列表寫 1 至 6 年經驗。"
+    },
+    {
+     "institution": "香港耆康老人福利會",
+     "title": "社工 Social Worker",
+     "url": "https://jobs.ctgoodjobs.hk/job/10370012/%e7%a4%be%e5%b7%a5social-worker%ef%bc%88%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9f%ef%bc%9aswa-261230%ef%bc%89",
+     "reference": "SWA - 261230",
+     "source": "CTgoodjobs",
+     "level": "未讀全文",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-18",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "荃灣。"
+    },
+    {
+     "institution": "旺角街坊會陳慶社會服務中心",
+     "title": "社工 (社會工作助理職級 SWA)",
+     "url": "https://jobs.ctgoodjobs.hk/job/10371777/%e7%a4%be%e5%b7%a5%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%8a%a9%e7%90%86%e8%81%b7%e7%b4%9a-swa",
+     "reference": "",
+     "source": "CTgoodjobs",
+     "level": "未讀全文",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-18",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [],
+     "note": "大角咀。"
+    },
+    {
+     "institution": "利民會",
+     "title": "註冊社工 新界西區",
+     "url": "https://hk.jobsdb.com/job/96647530",
+     "reference": "SWA(TL)-RCSYL",
+     "source": "JobsDB",
+     "level": "未讀全文",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": true,
+     "closing_soon": false,
+     "tags": [],
+     "note": "屯門區。JobsDB 嘅廣告內文讀唔到，只知職位名。"
+    },
+    {
+     "institution": "利民會",
+     "title": "Social Worker Assistant - AMB",
+     "url": "https://hk.jobsdb.com/job/96647479",
+     "reference": "",
+     "source": "JobsDB",
+     "level": "未讀全文",
+     "years": "",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": true,
+     "closing_soon": false,
+     "tags": [],
+     "note": "柴灣。JobsDB 嘅廣告內文讀唔到，只知職位名。"
+    }
+   ]
+  },
+  {
+   "id": "less",
+   "title": "非首選（院舍、學校社工、偏遠地區）",
+   "items": [
+    {
+     "institution": "香港小童群益會",
+     "title": "School Social Worker - Stationing Secondary School",
+     "url": "https://www.bgca.org.hk/articles/join-our-team",
+     "reference": "09_SSW-BGCA-SWK3A-261127",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2026-12-26",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [
+      "非首選：學校社工"
+     ],
+     "note": "中學駐校。"
+    },
+    {
+     "institution": "保良局",
+     "title": "社會工作員 (替家長)",
+     "url": "https://www.poleungkuk.org.hk/career/2026-12-25/swa6-sgh-31",
+     "reference": "SWA6-SGH",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [
+      "非首選：院舍"
+     ],
+     "note": "兒童之家替更家長，大埔、深水埗、將軍澳、筲箕灣。"
+    },
+    {
+     "institution": "保良局",
+     "title": "社會工作員 (替家長)",
+     "url": "https://www.poleungkuk.org.hk/career/2027-01-08/f-sgh-sw6",
+     "reference": "F-SGH-SW6",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2027-01-08",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：院舍"
+     ],
+     "note": "兒童之家替更家長，大埔、深水埗、將軍澳、筲箕灣。"
+    },
+    {
+     "institution": "保良局",
+     "title": "社會工作員",
+     "url": "https://www.poleungkuk.org.hk/career/2027-01-08/f-wo-sw5",
+     "reference": "F-WO-SW5",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2027-01-08",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：院舍"
+     ],
+     "note": "綜合家庭服務科；有家庭服務同院舍工作經驗優先。"
+    },
+    {
+     "institution": "保良局",
+     "title": "社會工作員",
+     "url": "https://www.poleungkuk.org.hk/career/2027-01-08/f-dawn-sw5",
+     "reference": "F-DAWN-SW5",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2027-01-08",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：院舍"
+     ],
+     "note": "綜合家庭服務科；有家庭服務同院舍工作經驗優先。"
+    },
+    {
+     "institution": "保良局",
+     "title": "小學駐校社工(學位)",
+     "url": "https://www.poleungkuk.org.hk/career/2027-01-08/x-guidance-sw5",
+     "reference": "X-GUIDANCE-SW5",
+     "source": "",
+     "level": "學位級",
+     "years": "要 1 年經驗",
+     "deadline": "2027-01-08",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：學校社工"
+     ],
+     "note": "油尖旺，小學駐校。"
+    },
+    {
+     "institution": "香港小童群益會",
+     "title": "School Social Worker - Stationing Secondary School",
+     "url": "https://www.bgca.org.hk/articles/join-our-team",
+     "reference": "09_SSW-BGCA-SWK3A-261224",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2027-01-22",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：學校社工"
+     ],
+     "note": "中學駐校。"
+    },
+    {
+     "institution": "香港小童群益會",
+     "title": "軌跡發展主任 - 兒童之家",
+     "url": "https://www.bgca.org.hk/articles/join-our-team",
+     "reference": "01-SGH-BGCA-TDC(FT/TSW)-261224",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2027-01-22",
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：院舍"
+     ],
+     "note": "兒童之家，火炭或天水圍，兩年合約。"
+    },
+    {
+     "institution": "香港中華基督教青年會",
+     "title": "助理主任幹事 (社工 ASWO)",
+     "url": "https://ymca.org.hk/2026/12/11/%e5%8a%a9%e7%90%86%e4%b8%bb%e4%bb%bb%e5%b9%b9%e4%ba%8b-%e7%a4%be%e5%b7%a5-aswo-10/",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：學校社工"
+     ],
+     "note": "學校社會工作部，負責中學學校社工工作。"
+    },
+    {
+     "institution": "香港基督教服務處",
+     "title": "社會工作員",
+     "url": "https://www.hkcss.org.hk/job/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-450/",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-22",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：學校社工"
+     ],
+     "note": "小學駐校，全方位學生輔導服務。"
+    },
+    {
+     "institution": "香港基督教服務處",
+     "title": "社會工作員",
+     "url": "https://www.hkcss.org.hk/job/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-449/",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-22",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：學校社工"
+     ],
+     "note": "學前單位駐校，荃灣及葵青。"
+    },
+    {
+     "institution": "循道衛理楊震社會服務處",
+     "title": "社會工作員　—　院舍外展醫生到診服務",
+     "url": "https://yang.org.hk/jobs/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1%e3%80%80-%e3%80%80%e9%99%a2%e8%88%8d%e5%a4%96%e5%b1%95%e9%86%ab%e7%94%9f%e5%88%b0%e8%a8%ba%e6%9c%8d%e5%8b%99/",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：院舍"
+     ],
+     "note": "跟外展醫生到院舍，唔使留宿。"
+    },
+    {
+     "institution": "循道衛理楊震社會服務處",
+     "title": "輔助宿舍主任 — 悦翠居",
+     "url": "https://yang.org.hk/jobs/%e8%bc%94%e5%8a%a9%e5%ae%bf%e8%88%8d%e4%b8%bb%e4%bb%bb-%e6%82%a6%e7%bf%a0%e5%b1%85/",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：院舍"
+     ],
+     "note": "宿舍，要輪值，間中留宿候命。"
+    },
+    {
+     "institution": "浸信會愛羣社會服務處",
+     "title": "社工(小學駐校)",
+     "url": "https://www.bokss.org.hk/recruitment",
+     "reference": "410",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "要 2 年經驗",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：學校社工"
+     ],
+     "note": "葵青，小學駐校；要兩年駐校或 SEN 經驗。"
+    },
+    {
+     "institution": "浸信會愛羣社會服務處",
+     "title": "社工(小學駐校)",
+     "url": "https://www.bokss.org.hk/recruitment",
+     "reference": "412",
+     "source": "",
+     "level": "學位級",
+     "years": "要 2 年經驗",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：學校社工"
+     ],
+     "note": "東區，小學駐校；要兩年駐校或 SEN 經驗。"
+    },
+    {
+     "institution": "東華三院",
+     "title": "社工I (屯門小欖)",
+     "url": "https://jobs.ctgoodjobs.hk/job/10375559/%e7%a4%be%e5%b7%a5i%e5%b1%af%e9%96%80%e5%b0%8f%e6%ac%96%e8%81%b7%e4%bd%8d%e7%b7%a8%e8%99%9f-swislocct",
+     "reference": "SWI/SLOC",
+     "source": "CTgoodjobs",
+     "level": "學位級",
+     "years": "要有畢業後經驗",
+     "deadline": "2027-01-03",
+     "listed": "2026-12-22",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：院舍"
+     ],
+     "note": "小欖，嚴重智障人士日間活動中心暨宿舍同護理院；帶領藝術發展團隊，要輪班，有穿梭巴士。"
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "title": "其他社工職位",
+   "items": []
+  }
+ ],
+ "boards_checked": [
+  "JobsDB：睇咗「social worker」最近 3 日 72 個結果嘅頭 60 個（第 3 頁讀唔到）。廣告內文讀唔到，所以只報職位名同連結。",
+  "CTgoodjobs：睇咗「社工」最近 7 日 106 個結果嘅頭 30 個（按相關度排），讀咗其中 4 個廣告全文。",
+  "明報 JUMP：網站擋住自動瀏覽，今日冇補查。",
+  "東華三院、明愛、聖公會福利協會嘅官方招聘頁程式讀唔到，上面嘅職位係經求職網搵返嚟。"
+ ],
+ "sources": [
+  {
+   "name": "仁濟醫院",
+   "url": "https://www.ychss.org.hk/join-us",
+   "status": "要自己睇",
+   "note": ""
+  },
+  {
+   "name": "香港心理衞生會",
+   "url": "https://www.mhahk.org.hk/zh/recruitment/",
+   "status": "今日讀唔到",
+   "note": "機構網站今日連唔到。"
+  }
+ ],
+ "manual": [
+  {
+   "name": "東華三院",
+   "url": "https://www.tungwahcsd.org/tc/join-us/job-vacancies",
+   "page": "招聘頁",
+   "why": "職位登喺 CTgoodjobs，官方網有防機械人檢查"
+  },
+  {
+   "name": "香港明愛",
+   "url": "http://sws.caritas.org.hk",
+   "page": "機構首頁",
+   "why": "網站擋機械人；JobsDB 有登"
+  },
+  {
+   "name": "香港聖公會福利協會",
+   "url": "https://www.skhwc.org.hk/en/join_us/job_vacancies/",
+   "page": "招聘頁",
+   "why": "網站唔准程式讀；JobsDB 有登"
+  },
+  {
+   "name": "香港基督教服務處",
+   "url": "https://www.hkcs.org/tc/career",
+   "page": "招聘頁",
+   "why": "未有程式讀取"
+  },
+  {
+   "name": "香港家庭福利會",
+   "url": "https://www.hkfws.org.hk/support/join-us",
+   "page": "招聘頁",
+   "why": "網站擋機械人"
+  },
+  {
+   "name": "新生精神康復會",
+   "url": "http://www.nlpra.org.hk/",
+   "page": "機構首頁",
+   "why": "網站連唔到；JobsDB 有登"
+  },
+  {
+   "name": "聖雅各福群會",
+   "url": "https://sjs.org.hk/tc/about/recruit.php",
+   "page": "招聘頁",
+   "why": "未有程式讀取"
+  },
+  {
+   "name": "香港路德會社會服務處",
+   "url": "http://www.hklss.hk",
+   "page": "機構首頁",
+   "why": "網站擋機械人；JobsDB 有登"
+  },
+  {
+   "name": "香港耆康老人福利會",
+   "url": "http://www.sage.org.hk/",
+   "page": "機構首頁",
+   "why": "網站擋機械人；CTgoodjobs 有登"
+  },
+  {
+   "name": "基督教香港信義會社會服務部",
+   "url": "https://www.elchk.org.hk/",
+   "page": "機構首頁",
+   "why": "未有程式讀取"
+  },
+  {
+   "name": "香港基督教女青年會",
+   "url": "https://www.ywca.org.hk/join-us/career",
+   "page": "招聘頁",
+   "why": "未有程式讀取"
+  },
+  {
+   "name": "香港青年協會",
+   "url": "https://erecruit.hkfyg.org.hk/",
+   "page": "招聘頁",
+   "why": "網站唔准程式讀"
+  },
+  {
+   "name": "基督教懷智服務處",
+   "url": "http://www.wjcs.org.hk/",
+   "page": "機構首頁",
+   "why": "網站唔准程式讀"
+  },
+  {
+   "name": "嗇色園",
+   "url": "https://www2.siksikyuen.org.hk/aboutssy/jobvacancies",
+   "page": "招聘頁",
+   "why": "未有程式讀取"
+  },
+  {
+   "name": "仁愛堂",
+   "url": "http://www.yot.org.hk/",
+   "page": "機構首頁",
+   "why": "網站擋機械人"
+  },
+  {
+   "name": "香海正覺蓮社",
+   "url": "http://www.buddhist-hhckla.com/",
+   "page": "機構首頁",
+   "why": "未有程式讀取"
+  }
+ ],
+ "remarks": [
+  "今日係第一份報告，資料庫 12 月 24 日先開始記錄，所以清單特別長。之後每日只報新出同快截止嘅職位。",
+  "另外仲有 35 個啱申請嘅職位（主要係文憑級、未有截止日）冇逐個列出，可以喺網站嘅「全部職位」睇返。",
+  "好多職位 12 月 25、26 日截止，想申請就要快。"
+ ]
+}
