@@ -1,0 +1,42 @@
+name: Probe sources
+# Reads chosen sources once and keeps what was read for one day, so a
+# collector that mis-reads a site can be fixed against the real pages.
+# Started by hand only; it never changes the stored vacancy data.
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: Source ids, separated by spaces
+        required: true
+      details:
+        description: Adverts to open per source
+        default: '4'
+      pages:
+        description: List pages to read per source (0 = as configured)
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Read the chosen sources
+        env:
+          SOURCES: ${{ inputs.sources }}
+          DETAILS: ${{ inputs.details }}
+          PAGES: ${{ inputs.pages }}
+        run: python -m tools.probe --out probe --details "$DETAILS" --pages "$PAGES" $SOURCES
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: probe
+          path: probe
+          retention-days: 1
