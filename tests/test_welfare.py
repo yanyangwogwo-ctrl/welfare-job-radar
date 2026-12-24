@@ -549,15 +549,21 @@ class MoreSources(unittest.TestCase):
     def test_menus_and_footer_printed_with_the_advert_do_not_count_as_the_advert(self):
         # Christian Service: every post was marked 'school social work' because the footer lists that service.
         listing = '<ul><li><a href="https://example.org/post/8">社會工作員</a></li></ul>'
-        detail = ('<html><body><div>首頁 加入我們</div><div>主内容開始</div><div>社會工作員<br>服務單位：家居照顧及支援服務隊<br>'
+        detail = ('<html><body><div>首頁 加入我們</div><div>主内容開始</div><div>社會工作員<br>服務單位：家居照顧及支援服務隊<br>截止日期：<br>31/12/2026<br>'
                   '須為註冊社會工作員，持認可社工學士學位。無須工作經驗。</div><div>返回</div>'
                   '<div>網頁地圖<br>兒童住宿照顧服務<br>學校社會工作服務</div></body></html>')
         client = FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/post/8': detail})
-        job = collect(source(adapter='link_list', link_pattern=r'/post/\d+', body_between=['主内容開始', '網頁地圖']), client).jobs[0]
+        job = collect(source(adapter='link_list', link_pattern=r'/post/\d+', body_between=['主内容開始', '網頁地圖'], day_first=True), client).jobs[0]
         self.assertIn('家居照顧', job['description'])
         self.assertNotIn('學校社會工作服務', job['description'])
+        self.assertEqual((job['deadline'], job['deadline_type']), ('2026-12-31', 'closing'))  # written 31/12/2026, under its label
         _, prefs = read_config(ROOT)
         self.assertFalse([tag for tag in evaluate(job, prefs)['subjects'] if tag['id'].startswith('less-')])
+
+    def test_day_first_dates_are_rewritten_only_where_they_can_be_dates(self):
+        from monitor.welfare import day_first_dates
+        self.assertEqual(day_first_dates('刊登日期：17/12/2026 截止日期：5/1/2027'), '刊登日期：2026-12-17 截止日期：2027-01-05')
+        self.assertEqual(day_first_dates('編號 12/15/2026 同 2026/12/31 不變'), '編號 12/15/2026 同 2026/12/31 不變')
 
     def test_only_the_vacancy_table_is_read_where_news_is_linked_the_same_way(self):
         # Richmond Fellowship links a table-tennis tournament with the same kind of address as its posts.

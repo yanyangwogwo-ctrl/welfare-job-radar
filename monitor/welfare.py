@@ -129,7 +129,18 @@ def between(text: str, marks) -> str:
     if at != -1:
         text = text[at + len(start):]
     at = text.find(end)
-    return (text[:at] if at != -1 else text).strip()
+    text = (text[:at] if at != -1 else text).strip()
+    # Such pages also print a label and its value on separate lines ('截止日期：' then the date).
+    return re.sub(r'\s*[:：][ \t]*\n[ \t]*(?=\S)', '：', text)
+
+
+def day_first_dates(text: str) -> str:
+    """'31/12/2026' rewritten as 2026-12-31, for a source whose pages were seen
+    to write dates day first. The date reader itself never guesses the order."""
+    def rewrite(match):
+        day, month, year = int(match.group(1)), int(match.group(2)), match.group(3)
+        return f'{year}-{month:02d}-{day:02d}' if 1 <= month <= 12 and 1 <= day <= 31 else match.group(0)
+    return re.sub(r'(?<![\d/.-])(\d{1,2})[/.-](\d{1,2})[/.-](20\d{2})(?![\d/.-])', rewrite, text)
 
 
 def without_params(url: str, names) -> str:
@@ -344,6 +355,8 @@ def collect_link_list(source: dict, client) -> Batch:
                 text = main_text(soup, source.get('detail_body'))
                 if source.get('body_between'):
                     text = between(text, source['body_between'])
+                if source.get('day_first'):
+                    text = day_first_dates(text)
                 node = soup.select_one('h1')
                 # Only the first line of the heading is the title; some sites print a date under it.
                 printed = clean_text(node.get_text('\n', strip=True)).splitlines() if node else []
