@@ -1,0 +1,36 @@
+version: 1
+profile: welfare
+timezone: Asia/Hong_Kong
+missing_after_successes: 3
+suspicious_drop_ratio: 0.6
+stale_after_hours: 36
+# 「合適」嘅定義：要社工資格、學歷級別喺 levels 入面、必須年資唔超過 max_required_years、
+# 而且唔係管理／督導職級。朋友想睇埋文憑級就改做 [degree, diploma]。
+welfare:
+  levels: [degree]
+  max_required_years: 2
+  senior_titles: '中心主任|服務主任|單位主任|院長|經理|督導|隊長|高級|總監|senior|manager|supervisor|team leader|in-charge|director|chief'
+  # 服務範疇標籤，只用嚟篩選，唔影響「合適」判斷。
+  service_areas:
+    - {id: elderly, label: 長者, weight: 50, terms: [長者, 安老, 護老, 照顧者, elderly, ageing, carer]}
+    - {id: youth, label: 青少年, weight: 50, terms: [青少年, 青年, 外展, youth, outreach]}
+    - {id: school, label: 學校社工, weight: 50, terms: [駐校, 學校社工, 學校社會工作, 入校, school social work, stationing]}
+    - {id: children-family, label: 兒童及家庭, weight: 50, terms: [家庭, 兒童, 幼兒, 寄養, family, children]}
+    - {id: rehab, label: 復康, weight: 50, terms: [復康, 康復, 殘疾, 智障, 展能, rehabilitation, disabilit]}
+    - {id: mental-health, label: 精神健康, weight: 50, terms: [精神健康, 精神康復, 情緒, mental health]}
+    - {id: medical, label: 醫務及健康, weight: 50, terms: [醫務, 病人, 癌症, 基層醫療, 地區康健, patient, medical social]}
+    - {id: community, label: 社區, weight: 50, terms: [社區發展, 社區中心, 少數族裔, 新來港, 過渡性房屋, community development, ethnic minorit]}
+notifications:
+  # 未設定 Discord webhook 之前保持關閉。
+  enabled: false
+  channel: discord
+  event_types: [new]
+  baseline: silent
+  min_score: 60
+  require_part_time: false
+  roles: [social-worker]
+  institutions: []
+  exclude: []
+# 網頁「預設條件」入面科目關鍵字嘅預設值：廣告有任何一個學位級字眼就算。
+subjects:
+  - {id: degree, label: 學位級, weight: 90, terms: [社會工作學位, 社工學位, 學位社工, 社會工作學士, degree in social work, social work degree, bachelor of social work, ASWO, 助理社會工作主任]}
