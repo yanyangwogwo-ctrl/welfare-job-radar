@@ -1,4 +1,4 @@
-export const repository = 'yanyangwogwo-ctrl/teaching-job-radar-claude';
+export const repository = 'yanyangwogwo-ctrl/welfare-job-radar';
 export const workflowURL = `https://raw.githubusercontent.com/${repository}/main/.github/workflows/daily.yml`;
 export const editorURL = `https://github.com/${repository}/edit/main/.github/workflows/daily.yml`;
 

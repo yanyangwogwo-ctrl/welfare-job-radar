@@ -52,7 +52,12 @@ export function dateFor(job, basis) {
 }
 
 export function validRecentDays(value) {
-  return ['3', '7', '14', '30', 'all'].includes(String(value)) ? String(value) : '7';
+  return ['3', '7', '14', '30', 'all'].includes(String(value)) ? String(value) : '30';
+}
+
+export const scopes = ['fit', 'social-work', 'all'];
+export function validScope(value) {
+  return scopes.includes(value) ? value : 'all';
 }
 
 export function recentCutoff(today = dayKey(new Date().toISOString()), days = '7') {
@@ -79,11 +84,16 @@ export function defaultCriteria(dataset) {
   return {
     query:'', exclude:'', mode:'AND',
     presetEnabled:true,
-    subjectKeywords:dataset.meta.subjects.flatMap(subject => subject.terms).join(', '),
-    roleKeywords:'社工, 社會工作, social worker, social work, ASWO, 計劃主任, 項目主任, 個案經理, project officer, case manager',
+    // Which posts the preset keeps: 'fit' is the monitor's own verdict (a
+    // social-work post at the wanted level, within the wanted years, not a
+    // senior grade), 'social-work' every social-work post, 'all' everything.
+    // The keyword groups stay empty by default and only narrow further.
+    scope:'fit',
+    subjectKeywords:'',
+    roleKeywords:'',
     presetExcludeKeywords:'',
     partTimeOnly:false, institutions:dataset.sources.map(source => source.id),
-    status:'open', recentDays:'7', dateBasis:'effective', from:'', to:'', sort:'newest'
+    status:'open', recentDays:'30', dateBasis:'effective', from:'', to:'', sort:'newest'
   };
 }
 
@@ -91,6 +101,8 @@ export function restoreCriteria(value, dataset) {
   const defaults = defaultCriteria(dataset);
   const result = {...defaults, ...value};
   result.recentDays = validRecentDays(value.recentDays);
+  // A search saved before scopes existed was a keyword search over every post.
+  result.scope = Object.hasOwn(value, 'scope') ? validScope(value.scope) : 'all';
   // Keep explicit dates in old saved searches usable after the shorter default.
   if (!Object.hasOwn(value, 'recentDays') && (value.from || value.to)) result.recentDays = 'all';
   const oldRoles = 'lecturer, tutor, instructor, teacher, teaching fellow, 講師, 導師, 教師';
@@ -146,6 +158,9 @@ export function filterJobs(jobs, criteria, today = dayKey(new Date().toISOString
     if (!isRecent(job, today, criteria.recentDays)) return false;
     if (!selected.has(job.source_id)) return false;
     if (criteria.presetEnabled) {
+      const scope = validScope(criteria.scope);
+      if (scope === 'fit' && job.matches !== true) return false;
+      if (scope === 'social-work' && job.role !== 'social-worker') return false;
       if (criteria.partTimeOnly && !['part-time', 'hourly', 'mixed'].includes(job.employment_type)) return false;
       if (roles.length && !roles.some(term => includesTerm(job.title, term))) return false;
       if (subjects.length) {

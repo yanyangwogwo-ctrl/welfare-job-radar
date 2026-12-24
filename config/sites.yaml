@@ -17,7 +17,7 @@ sources:
    page_param: _page, max_pages: 6, skip_titles_extra: 社會服務部職位, max_detail_fetches: 20,
    detail_pdf_pattern: '/wp-content/uploads/.+\.pdf$',
    allowed_hosts: [salvationarmy.org.hk, www.salvationarmy.org.hk], notes: 社會服務部嘅職位喺另一個來源（每週 PDF）。}
-- {id: salvation-army-ssd, institution: 救世軍, name: 救世軍社會服務部每週職位 PDF, group: salvation-army-ssd, adapter: bulletin, enabled: true,
+- {id: salvation-army-ssd, institution: 救世軍社會服務部, name: 救世軍社會服務部每週職位 PDF, group: salvation-army-ssd, adapter: bulletin, enabled: true,
    url: 'https://salvationarmy.org.hk/join-us/job-vacancies/', via_link_text: 社會服務部職位, pdf_pattern: '/wp-content/uploads/.+\.pdf$',
    allowed_hosts: [salvationarmy.org.hk, www.salvationarmy.org.hk], notes: 先開「社會服務部職位」，再讀入面嗰份 PDF。}
 - {id: cfsc, institution: 基督教家庭服務中心, name: 基督教家庭服務中心職位, group: cfsc, adapter: link_list, enabled: true,

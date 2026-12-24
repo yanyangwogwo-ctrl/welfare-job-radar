@@ -96,15 +96,17 @@ test('default criteria expose terms and put newer adverts ahead of higher scores
   const data={meta:{subjects:[{terms:['philosophy','machine learning']}]},sources:[{id:'a'},{id:'b'}]};
   const criteria=defaultCriteria(data);
   assert.equal(criteria.sort,'newest');
-  assert.equal(criteria.subjectKeywords,'philosophy, machine learning');
-  assert.ok(criteria.roleKeywords.includes('社工'));
+  // The default view is the monitor's own verdict; the keyword groups start empty and only narrow it.
+  assert.equal(criteria.scope,'fit');
+  assert.equal(criteria.subjectKeywords,'');
+  assert.equal(criteria.roleKeywords,'');
   assert.equal(criteria.presetEnabled,true);
   assert.equal(criteria.presetExcludeKeywords,'');
   assert.equal(Object.hasOwn(criteria,'presetMode'),false);
   assert.equal(criteria.partTimeOnly,false);
   assert.equal(Object.hasOwn(criteria,'relevantOnly'),false);
-  // The fixture adverts are teaching posts, so the ordering check supplies their role words.
-  assert.deepEqual(filterJobs(jobs,{...criteria,roleKeywords:'lecturer, tutor, instructor'},'2026-09-05').map(j=>j.id),['b','a']);
+  // The ordering check looks at every post, not only the ones judged a fit.
+  assert.deepEqual(filterJobs(jobs,{...criteria,scope:'all',roleKeywords:'lecturer, tutor, instructor'},'2026-09-05').map(j=>j.id),['b','a']);
   const restored=restoreCriteria({...defaults,relevantOnly:false},data);
   assert.equal(restored.presetEnabled,false);
 });
@@ -153,13 +155,13 @@ test('old posted dates stay hidden within range, and all dates removes the old h
   assert.equal(filterJobs([oldOngoing],{...defaults,recentDays:'all',status:'open'},'2026-09-05').length,1);
   assert.equal(filterJobs([oldOngoing],{...defaults,recentDays:'all',from:'2026-08-01'},'2026-09-05').length,0);
 });
-test('saved searches adopt seven days, preserve chosen ranges and retain explicit historical dates',()=>{
+test('saved searches adopt the default range, preserve chosen ranges and retain explicit historical dates',()=>{
   const data={meta:{subjects:[]},sources:[{id:'a'},{id:'b'}]};
-  assert.equal(defaultCriteria(data).recentDays,'7');
-  assert.equal(restoreCriteria(defaults,data).recentDays,'7');
+  assert.equal(defaultCriteria(data).recentDays,'30');
+  assert.equal(restoreCriteria(defaults,data).recentDays,'30');
   assert.equal(restoreCriteria({...defaults,recentDays:'all'},data).recentDays,'all');
   assert.equal(restoreCriteria({...defaults,recentDays:'14'},data).recentDays,'14');
-  assert.equal(restoreCriteria({...defaults,recentDays:'invalid'},data).recentDays,'7');
+  assert.equal(restoreCriteria({...defaults,recentDays:'invalid'},data).recentDays,'30');
   assert.equal(restoreCriteria({...defaults,from:'2026-01-01'},data).recentDays,'all');
 });
 test('incomplete jobs can still match title and department without a notification match',()=>{
@@ -174,4 +176,21 @@ test('subject matching excludes irrelevant philosophy and generic skills boilerp
   assert.equal(filterJobs([{...advert,description:'Applicants should have critical thinking skills.'}],criteria,'2026-09-05').length,0);
   assert.equal(filterJobs([{...advert,description:'Teach critical thinking and philosophy of science.'}],criteria,'2026-09-05').length,1);
   assert.equal(filterJobs([advert],{...criteria,presetEnabled:false,query:'philosophy'},'2026-09-05').length,1);
+});
+
+test('the preset scope keeps fits, every social-work post, or everything',()=>{
+  const data={meta:{subjects:[]},sources:[{id:'w'}]};
+  const post=(id,role,matches,title)=>({id,source_id:'w',institution:'W',title,department:'',description:'',role,employment_type:'unknown',subjects:[],score:matches?90:0,matches,status:'open',posted_date:'2026-12-20',first_seen:'2026-12-20T01:00:00Z',deadline:null,deadline_type:'unknown'});
+  const posts=[post('fit','social-worker',true,'社會工作員'),post('senior','social-worker',false,'服務經理(註冊社工)'),post('clerk','other',false,'文員')];
+  const ids=values=>filterJobs(posts,{...defaultCriteria(data),...values},'2026-12-24').map(j=>j.id).sort();
+  assert.deepEqual(ids({}),['fit']);
+  assert.deepEqual(ids({scope:'social-work'}),['fit','senior']);
+  assert.deepEqual(ids({scope:'all'}),['clerk','fit','senior']);
+  assert.deepEqual(ids({presetEnabled:false}),['clerk','fit','senior']);
+  // A post without the word in its title is still a fit: the verdict, not a title keyword, decides.
+  assert.deepEqual(filterJobs([post('plain','social-worker',true,'軌跡發展主任')],defaultCriteria(data),'2026-12-24').length,1);
+  // A search saved before scopes existed keeps looking at every post.
+  assert.equal(restoreCriteria({institutions:['w'],roleKeywords:'社工'},data).scope,'all');
+  assert.equal(restoreCriteria({institutions:['w'],scope:'social-work'},data).scope,'social-work');
+  assert.equal(restoreCriteria({institutions:['w'],scope:'nonsense'},data).scope,'all');
 });

@@ -1,5 +1,5 @@
-import { mountScheduleEditor } from './schedule-ui.mjs?v=20261118-trigger';
-import { parseQuery, filterJobs, dayKey, effectiveStatus, csvCell, defaultCriteria, restoreCriteria, recentCutoff, isRecent } from './search.mjs?v=20261117-recency';
+import { mountScheduleEditor } from './schedule-ui.mjs?v=20261224-repo';
+import { parseQuery, filterJobs, dayKey, effectiveStatus, csvCell, defaultCriteria, restoreCriteria, recentCutoff, isRecent, validScope } from './search.mjs?v=20261224-scope';
 import { loadDataset, loadArchive, needsArchive, lastCrawlAt } from './data-source.mjs?v=20261117-archive';
 import { sourceStatus as classifySource, sourceRank, healthLabels, capabilityLabels, detailCoverageLabel, daysSince } from './source-health.mjs?v=20261118-reliability';
 
@@ -18,6 +18,14 @@ let feedWarning = '', feedMode = 'snapshot', dataURL = './data/jobs.json';
 let archiveLoading = false, archiveError = '';
 
 function initialCriteria() { return defaultCriteria(dataset); }
+// What 'fit' means is set in config/preferences.yaml and published with the data.
+function scopeLabels() {
+  const rule = dataset.meta.fit_rule;
+  const levels = { degree:'學位級', diploma:'文憑或以上', unknown:'學歷未列' };
+  const fit = rule ? `：${rule.levels.map(level => levels[level] || level).join('／')}、要求年資 ${rule.max_required_years} 年或以下、非主管` : '：按程式規則判斷';
+  return { fit:'啱申請' + fit, 'social-work':'所有社工職位：包括其他學歷級別、要年資、主管', all:'所有職位：包括非社工' };
+}
+function scopeOptions() { return Object.entries(scopeLabels()).map(([value, label]) => `<option value="${value}"${validScope(criteria.scope) === value ? ' selected' : ''}>${escapeHTML(label)}</option>`).join(''); }
 function toast(message) { const node = document.querySelector('#toast'); node.textContent = message; node.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { node.hidden = true; }, 3500); }
 function dateTime(value) { if (!value) return '尚未成功檢索'; const date = new Date(value); return Number.isNaN(+date) ? '日期不明' : new Intl.DateTimeFormat('zh-HK', { timeZone:'Asia/Hong_Kong', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).format(date); }
 function sourceStatus(source) { return classifySource(source, dataset.meta.stale_after_hours || 36); }
@@ -55,7 +63,7 @@ function renderShell() {
       </div></details></aside>
       <div class="results-panel" id="results" tabindex="-1">
         <section class="search-panel" aria-label="搜尋條件">
-          <div class="search-heading"><label for="query-input">關鍵字</label><div class="mode-switch" role="group" aria-label="關鍵字匹配方式"><button type="button" data-mode="AND" aria-pressed="true" class="selected">全部 AND</button><button type="button" data-mode="OR" aria-pressed="false">任一 OR</button></div></div><input type="search" id="query-input" placeholder='例如 philosophy, lecturer 或 "AI literacy"' maxlength="500" autocomplete="off" aria-describedby="syntax-help"><p id="syntax-help" class="syntax-help">搜尋職位名、部門、科目及內文。逗號／空格分隔；<code>"AI literacy"</code> 完整詞組；<code>-nursing</code> 排除。</p><label class="exclude-label" for="exclude-input">排除關鍵字<input type="text" id="exclude-input" placeholder="例如 nursing, accounting" maxlength="500"></label>
+          <div class="search-heading"><label for="query-input">關鍵字</label><div class="mode-switch" role="group" aria-label="關鍵字匹配方式"><button type="button" data-mode="AND" aria-pressed="true" class="selected">全部 AND</button><button type="button" data-mode="OR" aria-pressed="false">任一 OR</button></div></div><input type="search" id="query-input" placeholder='例如 駐校, 長者 或 "家庭服務"' maxlength="500" autocomplete="off" aria-describedby="syntax-help"><p id="syntax-help" class="syntax-help">搜尋職位名、部門、標籤及內文。逗號／空格分隔；<code>"家庭服務"</code> 完整詞組；<code>-院舍</code> 排除。</p><label class="exclude-label" for="exclude-input">排除關鍵字<input type="text" id="exclude-input" placeholder="例如 院舍, 夜班" maxlength="500"></label>
           <div class="search-bottom"><button type="button" class="preset-toggle" id="preset-toggle" role="switch" aria-checked="true" aria-label="套用預設條件"><span class="switch-track" aria-hidden="true"></span><span id="preset-toggle-label">預設條件：開啟</span></button><button type="button" class="text-button" id="save-search">＋ 儲存搜尋</button></div><p class="query-feedback" id="query-feedback" role="status"></p><div id="saved-searches" class="saved-searches"></div>
         </section>
         ${feedWarning ? `<div class="notice results-notice" role="alert"><strong>${escapeHTML(feedWarning)}</strong></div>` : ''}
@@ -63,26 +71,29 @@ function renderShell() {
         <div id="archive-notice" class="notice results-notice" role="status" hidden></div><p class="recency-note" id="recency-note"></p>
         <div class="result-toolbar"><p id="result-count" aria-live="polite"></p><label for="sort-by">排序<select id="sort-by"><option value="newest">日期由新到舊</option><option value="oldest">日期由舊到新</option><option value="score">相關度優先</option><option value="deadline">即將截止優先</option><option value="institution">機構名稱</option></select></label></div>
         <div id="job-list" class="job-list"></div>
-        <p class="results-footnote">相關度分數沿用預設科目，唔會限制自訂關鍵字搜尋。請到官方原文核對學歷、經驗及最新申請情況。</p>
+        <p class="results-footnote">「相關度」只喺程式判斷為啱申請嘅職位出現，係規則分數，唔係獲聘機率。請到官方原文核對學歷、經驗及最新申請情況。</p>
       </div>
     </section>
     <section id="sources-view" class="secondary-view" hidden></section>
     <section id="notifications-view" class="secondary-view" hidden></section>
     <section id="presets-view" class="secondary-view" hidden>
-      <div class="section-title"><h2>預設搜尋條件</h2><p>開啟「預設條件」時，會連同搜尋頁嘅關鍵字、機構及日期一齊篩選。修改即時套用；可返回搜尋頁儲存常用搜尋。</p></div>
+      <div class="section-title"><h2>預設搜尋條件</h2><p>開啟「預設條件」時，會按下面嘅顯示範圍，連同搜尋頁嘅關鍵字、機構及日期一齊篩選。修改即時套用；可返回搜尋頁儲存常用搜尋。</p></div>
       <section class="preset-panel search-panel" aria-label="編輯預設條件">
-        <div class="criteria-heading"><h3>關鍵字與排除條件</h3><button type="button" class="text-button" id="reset-preset">還原原始預設</button></div>
-        <p class="criteria-help"><strong>科目符合其中一個 AND 職位名稱符合其中一個。</strong> 兩組都要符合：預設係「廣告有學位級字眼」加「職位名係社工類」。</p>
-        <label class="field-label" for="subject-input">科目關鍵字 · 任一符合 OR</label>
+        <div class="criteria-heading"><h3>顯示範圍、關鍵字與排除條件</h3><button type="button" class="text-button" id="reset-preset">還原原始預設</button></div>
+        <label class="field-label" for="scope-input">顯示範圍</label>
+        <select id="scope-input" aria-describedby="scope-help">${scopeOptions()}</select>
+        <p id="scope-help" class="field-help">「啱申請」係程式按廣告寫明嘅資格判斷：要係社工職位（職位名寫明，或者要求註冊社工／指定社工學歷），再睇學歷級別、要求年資同職級。廣告冇寫清楚學歷嘅職位唔會計入，想睇齊請揀「所有社工職位」。</p>
+        <p class="criteria-help"><strong>以下關鍵字預設留空，只係用嚟再收窄。</strong> 兩組都填咗嘅話，兩組都要符合。</p>
+        <label class="field-label" for="subject-input">內文關鍵字 · 任一符合 OR</label>
         <textarea id="subject-input" rows="5" maxlength="5000" aria-describedby="subject-help">${escapeHTML(criteria.subjectKeywords)}</textarea>
-        <p id="subject-help" class="field-help">逗號或換行分隔，詞組內嘅空格保留。搜尋職位名、部門及科目內文；預設係學位級社工嘅常見寫法。</p>
+        <p id="subject-help" class="field-help">逗號或換行分隔，詞組內嘅空格保留。搜尋職位名、部門及內文；例如：駐校, 家庭服務。</p>
         <label class="field-label" for="role-input">職位名稱關鍵字 · 任一符合 OR</label>
         <input type="text" id="role-input" value="${escapeHTML(criteria.roleKeywords)}" maxlength="1000" aria-describedby="role-help">
         <p id="role-help" class="field-help">逗號分隔，只搜尋職位名稱。清空其中一欄即可取消該組限制。</p>
         <label class="field-label" for="preset-exclude-input">排除關鍵字 · 任一符合即排除</label>
-        <textarea id="preset-exclude-input" rows="2" maxlength="5000" placeholder="例如：nursing, accounting" aria-describedby="preset-exclude-help">${escapeHTML(criteria.presetExcludeKeywords)}</textarea>
-        <p id="preset-exclude-help" class="field-help">逗號或換行分隔，詞組內嘅空格保留，毋須加減號。職位名、部門、科目或內文包含任何一個字詞就會排除；留空即不排除。只在開啟「預設條件」時套用。</p>
-        <details id="preset-migration-note" hidden><summary>已將舊合併搜尋轉回兩組條件，請核對</summary><p class="field-help">常見職位詞已分到職位名稱，其餘保留於科目；缺少嘅一組採原始預設。原本嘅匹配方式可能改變，以下保留合併版本供你核對。</p><p id="legacy-preset-mode" class="field-help"></p><label class="field-label" for="legacy-preset-input">原有合併關鍵字</label><textarea id="legacy-preset-input" rows="4" readonly></textarea></details>
+        <textarea id="preset-exclude-input" rows="2" maxlength="5000" placeholder="例如：院舍, 夜班" aria-describedby="preset-exclude-help">${escapeHTML(criteria.presetExcludeKeywords)}</textarea>
+        <p id="preset-exclude-help" class="field-help">逗號或換行分隔，詞組內嘅空格保留，毋須加減號。職位名、部門、標籤或內文包含任何一個字詞就會排除；留空即不排除。只在開啟「預設條件」時套用。</p>
+        <details id="preset-migration-note" hidden><summary>已將舊合併搜尋轉回兩組條件，請核對</summary><p class="field-help">常見職位詞已分到職位名稱，其餘保留於內文關鍵字；缺少嘅一組採原始預設。原本嘅匹配方式可能改變，以下保留合併版本供你核對。</p><p id="legacy-preset-mode" class="field-help"></p><label class="field-label" for="legacy-preset-input">原有合併關鍵字</label><textarea id="legacy-preset-input" rows="4" readonly></textarea></details>
         <label class="checkbox-label employment-filter"><input type="checkbox" id="part-time-only" ${criteria.partTimeOnly ? 'checked' : ''}>只看兼職／時薪（包括同時招聘全職及兼職）</label>
         <div class="preset-footer"><p class="field-help" id="preset-state"></p><button type="button" class="button" id="back-to-results">返回搜尋結果</button></div>
         <p class="field-help">呢度只修改網頁搜尋，唔會改變 Discord 正式通知條件。</p>
@@ -113,10 +124,10 @@ function bindControls() {
   document.querySelector('#select-all').addEventListener('click', () => { criteria.institutions = dataset.sources.map(s => s.id); syncControls(); renderResults(); });
   document.querySelector('#select-none').addEventListener('click', () => { criteria.institutions = []; syncControls(); renderResults(); });
   document.querySelector('#reset-filters').addEventListener('click', resetFilters);
-  document.querySelector('#reset-preset').addEventListener('click', () => { const defaults = initialCriteria(); for (const key of ['subjectKeywords','roleKeywords','presetExcludeKeywords','partTimeOnly']) criteria[key] = defaults[key]; delete criteria.legacyMergedPreset; syncControls(); renderResults(); });
+  document.querySelector('#reset-preset').addEventListener('click', () => { const defaults = initialCriteria(); for (const key of ['scope','subjectKeywords','roleKeywords','presetExcludeKeywords','partTimeOnly']) criteria[key] = defaults[key]; delete criteria.legacyMergedPreset; syncControls(); renderResults(); });
   document.querySelector('#preset-toggle').addEventListener('click', () => { criteria.presetEnabled = !criteria.presetEnabled; syncControls(); renderResults(); });
   document.querySelector('#back-to-results').addEventListener('click', () => { changeView('jobs'); document.querySelector('#query-input').focus(); });
-  for (const [id, key] of [['subject-input','subjectKeywords'],['role-input','roleKeywords'],['preset-exclude-input','presetExcludeKeywords'],['query-input','query'],['exclude-input','exclude'],['date-from','from'],['date-to','to'],['date-basis','dateBasis'],['recent-days','recentDays'],['job-status','status'],['sort-by','sort']]) {
+  for (const [id, key] of [['scope-input','scope'],['subject-input','subjectKeywords'],['role-input','roleKeywords'],['preset-exclude-input','presetExcludeKeywords'],['query-input','query'],['exclude-input','exclude'],['date-from','from'],['date-to','to'],['date-basis','dateBasis'],['recent-days','recentDays'],['job-status','status'],['sort-by','sort']]) {
     document.querySelector('#' + id).addEventListener(id.includes('input') ? 'input' : 'change', event => { criteria[key] = event.target.value; renderResults(); });
   }
   document.querySelector('#part-time-only').addEventListener('change', event => { criteria.partTimeOnly = event.target.checked; renderResults(); });
@@ -127,10 +138,10 @@ function bindControls() {
 }
 
 function syncControls() {
-  for (const [id, key] of [['subject-input','subjectKeywords'],['role-input','roleKeywords'],['preset-exclude-input','presetExcludeKeywords'],['query-input','query'],['exclude-input','exclude'],['date-from','from'],['date-to','to'],['date-basis','dateBasis'],['recent-days','recentDays'],['job-status','status'],['sort-by','sort']]) document.querySelector('#' + id).value = criteria[key];
+  for (const [id, key] of [['scope-input','scope'],['subject-input','subjectKeywords'],['role-input','roleKeywords'],['preset-exclude-input','presetExcludeKeywords'],['query-input','query'],['exclude-input','exclude'],['date-from','from'],['date-to','to'],['date-basis','dateBasis'],['recent-days','recentDays'],['job-status','status'],['sort-by','sort']]) document.querySelector('#' + id).value = criteria[key];
   document.querySelector('#part-time-only').checked = criteria.partTimeOnly;
   document.querySelector('#preset-toggle').setAttribute('aria-checked', String(criteria.presetEnabled));
-  document.querySelector('#preset-toggle-label').textContent = '預設條件：' + (criteria.presetEnabled ? '開啟' : '關閉');
+  document.querySelector('#preset-toggle-label').textContent = '預設條件：' + (criteria.presetEnabled ? '開啟（' + scopeLabels()[validScope(criteria.scope)].split('：')[0] + '）' : '關閉');
   document.querySelector('#preset-state').textContent = criteria.presetEnabled ? '目前已開啟預設條件。' : '目前已關閉預設條件；返回搜尋頁開啟後才會套用。';
   document.querySelectorAll('[name="institution"]').forEach(input => { input.checked = criteria.institutions.includes(input.value); });
   document.querySelectorAll('[data-mode]').forEach(button => { const active = button.dataset.mode === criteria.mode; button.classList.toggle('selected', active); button.setAttribute('aria-pressed', String(active)); });
@@ -282,10 +293,10 @@ function openSaveDialog() {
 
 function exportCSV() {
   if (!visibleJobs.length || view !== 'jobs' || needsArchive(dataset, criteria)) return;
-  const headers = ['機構','職位','部門','聘用類型','刊登日期','首見日期','截止日期','日期性質','職位編號','科目','相關度','狀態','官方連結','內文'];
+  const headers = ['機構','職位','部門','聘用類型','刊登日期','首見日期','截止日期','日期性質','職位編號','標籤','相關度','狀態','官方連結','內文'];
   const rows = visibleJobs.map(job => [job.institution, job.title, job.department, employmentLabels[job.employment_type], job.posted_date, dayKey(job.first_seen), job.deadline, {closing:'截止',review:'開始審閱', 'until-filled':'持續招聘','screening-or-closing':'審閱／截止未能確認',unknown:'未提供'}[job.deadline_type], job.reference, job.subjects.map(s => s.label).join('、'), job.score, statusLabels[effectiveStatus(job)], job.url, job.description]);
   const blob = new Blob(['\uFEFF' + [headers,...rows].map(row => row.map(csvCell).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'});
-  const url = URL.createObjectURL(blob); const anchor = document.createElement('a'); anchor.href = url; anchor.download = `teaching-jobs-${dayKey(new Date().toISOString())}.csv`; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast(`已匯出 ${visibleJobs.length} 則篩選結果，可用 Excel 開啟。`);
+  const url = URL.createObjectURL(blob); const anchor = document.createElement('a'); anchor.href = url; anchor.download = `welfare-jobs-${dayKey(new Date().toISOString())}.csv`; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast(`已匯出 ${visibleJobs.length} 則篩選結果，可用 Excel 開啟。`);
 }
 exportButton.addEventListener('click', exportCSV);
 exportButton.disabled = true;

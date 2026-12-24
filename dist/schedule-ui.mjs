@@ -1,4 +1,4 @@
-import {loadSchedule, replaceSchedule, editorURL} from './schedule.mjs?v=20260905-time';
+import {loadSchedule, replaceSchedule, editorURL} from './schedule.mjs?v=20261224-repo';
 
 export function mountScheduleEditor(container, onCurrentTime = () => {}) {
   container.innerHTML = `

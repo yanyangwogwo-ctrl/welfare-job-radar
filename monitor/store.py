@@ -273,6 +273,10 @@ def export(state: dict, sources: list[dict], prefs: dict, root: Path, now: str):
         'notifications': state.get('notifications', {}),
         'stale_after_hours': prefs['stale_after_hours'],
         'notification_rule': prefs['notifications'], 'subjects': prefs['subjects'],
+        # What the page's default view ("fit") means, so it can say so in words.
+        'fit_rule': ({'levels': prefs['welfare'].get('levels', ['degree']),
+                      'max_required_years': int(prefs['welfare'].get('max_required_years', 2))}
+                     if prefs.get('welfare') else None),
         'last_run': state['runs'][-1] if state['runs'] else None,
         'schedule_execution': schedule_execution() or (state['runs'][-1].get('schedule_execution') if state['runs'] else None),
         'total_jobs': len(jobs),

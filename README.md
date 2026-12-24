@@ -39,6 +39,16 @@ python -m monitor.run --sources naac  # 只讀一個來源
 部署方法同教席版一樣，見 `SETUP_zh-HK.md`：推上 GitHub、用 Actions 部署 Pages、手動行一次「Daily vacancy monitor」。
 Discord 通知預設關閉，設好 `DISCORD_WEBHOOK_URL` 之後先喺 `preferences.yaml` 開返。
 
+## 邊啲職位計做「啱」
+
+網頁預設只顯示程式判斷為「啱申請」嘅職位（`預設條件` 分頁可以轉做「所有社工職位」或者「所有職位」）：
+
+1. **係社工職位**：職位名寫明社工／社會工作，或者廣告要求申請人係註冊社工，或者只接受社工學歷。
+   「社會科學、心理學、社會工作或相關學科」呢類一列學科嘅要求唔計（例如 Research Assistant）；「註冊社工優先」同「交由註冊社工跟進」都唔計。
+2. **學歷級別**喺 `preferences.yaml` 嘅 `welfare.levels` 之內（預設只計學位級）。
+3. **要求年資**唔超過 `welfare.max_required_years`（預設 2 年；「優先」唔當係要求）。
+4. **唔係主管／督導職級**（`welfare.senior_titles`）。
+
 ## 核對過同未核對嘅地方
 
 寫讀取規則嘅環境連唔到機構網站，只可以喺 GitHub Actions 行完之後睇 `dist/data/jobs.json` 嘅結果，再對住真網頁改。

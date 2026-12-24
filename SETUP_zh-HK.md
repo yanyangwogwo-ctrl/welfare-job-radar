@@ -10,9 +10,9 @@
 
 1. GitHub 右上角頭像 → **Settings** → 左下 **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**。
 2. 填寫：
-   - Token name：`teaching-job-radar-trigger`
+   - Token name：`welfare-job-radar-trigger`
    - Expiration：1 年（喺日曆記低到期日）
-   - Repository access：**Only select repositories** → `yanyangwogwo-ctrl/teaching-job-radar-claude`
+   - Repository access：**Only select repositories** → `yanyangwogwo-ctrl/welfare-job-radar`
    - Permissions → Repository permissions → **Actions：Read and write**（其他唔使開；Metadata 會自動變成 Read-only）
 3. 按 **Generate token**，複製 `github_pat_` 開頭嘅字串。呢個 token 只可以喺呢個 repository 觸發或取消工作流程，唔可以改程式或資料。外洩就喺同一頁刪除。
 
@@ -20,8 +20,8 @@
 
 1. 到 <https://cron-job.org> 註冊（免費），然後 **Create cronjob**。
 2. **Common**：
-   - Title：`Teaching Job Radar daily check`
-   - URL：`https://api.github.com/repos/yanyangwogwo-ctrl/teaching-job-radar-claude/actions/workflows/daily.yml/dispatches`
+   - Title：`Welfare Job Radar daily check`
+   - URL：`https://api.github.com/repos/yanyangwogwo-ctrl/welfare-job-radar/actions/workflows/daily.yml/dispatches`
    - Execution schedule：**Every day at 08:17**；時區揀 **Asia/Hong_Kong**
 3. **Advanced**：
    - Request method：**POST**
