@@ -66,7 +66,7 @@ class Shortlist(unittest.TestCase):
         self.assertIn('上次已報', lines[report.short(old)])
         self.assertNotIn('上次已報', lines[report.short(fresh)])
         # Posts found by hand have no id; they are listed with their links so the writer can tell a repeat.
-        self.assertIn('CTgoodjobs｜某機構｜社工 II｜https://jobs.example.com/1', text)
+        self.assertIn('已報(12-23)｜社工 II｜https://jobs.example.com/1', text)
 
     def test_posts_from_the_day_records_began_are_not_called_new(self):
         text = self.listing(post(1, first_seen='2026-12-29T23:00:00+00:00'))
@@ -110,6 +110,35 @@ class Publishing(unittest.TestCase):
         for wrong in ([{'extra': 5}], [{'extra': 0}, {'extra': 0}]):
             with self.subTest(wrong), self.assertRaises(ValueError):
                 self.build(notable=wrong, extra=[found('甲')])
+
+    def test_each_post_says_when_it_was_listed_and_on_what_that_date_rests(self):
+        self.feed = feed(post(1, title='有刊登日', posted_date='2026-12-22'), post(2, title='冇刊登日', first_seen='2026-12-24T03:00:00+00:00'))
+        built = self.build(notable=[{'id': '0000000001'}, {'id': '0000000002'}],
+                           extra=[{'institution': '某機構', 'title': '求職網職位', 'url': 'https://jobs.example.com/9', 'source': 'JobsDB', 'listed': '2026-12-23'}])
+        items = built['sections'][0]['items']
+        self.assertEqual([(item['listed'], item['listed_basis']) for item in items],
+                         [('2026-12-22', 'posted'), ('2026-12-24', 'seen'), ('2026-12-23', 'posted')])
+        text = report.render(built, 'https://example.org/')
+        self.assertIn('12月22日刊登', text)
+        self.assertIn('12月24日首次見到', text)
+
+    def test_a_post_stays_known_as_reported_after_the_report_that_showed_it_is_replaced(self):
+        # The design fault found on 24 Dec 2026: only the last report was looked at, so a post
+        # shown on day 1 and rightly left out on day 2 would have been reported as new on day 3.
+        day1 = report.build(self.feed, {'notable': [{'id': '0000000001'}]}, [], now=datetime.fromisoformat('2026-12-28T01:00:00+00:00'))
+        self.assertEqual((day1['sections'][0]['items'][0]['reported_on'], day1['reported']), (None, []))
+        day2 = report.build(self.feed, {'notable': []}, [], now=datetime.fromisoformat('2026-12-29T01:00:00+00:00'), previous=day1)
+        self.assertEqual([(row['title'], row['date']) for row in day2['reported']], [('社會工作員 (長者中心)', '2026-12-28')])
+        day3 = report.build(self.feed, {'notable': [{'id': '0000000001'}]}, [], now=datetime.fromisoformat('2026-12-30T01:00:00+00:00'), previous=day2)
+        again = day3['sections'][0]['items'][0]
+        self.assertEqual((again['reported_on'], again['new_today']), ('2026-12-28', False))
+        self.assertIn('【之前報過】', report.render(day3, 'https://example.org/'))
+
+    def test_publishing_twice_on_one_day_does_not_make_todays_posts_old(self):
+        first = report.build(self.feed, {'notable': [{'id': '0000000001'}]}, [], now=NOW)
+        second = report.build(self.feed, {'notable': [{'id': '0000000001'}]}, [], now=NOW, previous=first)
+        self.assertIsNone(second['sections'][0]['items'][0]['reported_on'])
+        self.assertEqual(second['reported'], [])
 
     def test_unknown_closed_and_repeated_posts_are_refused(self):
         for decisions in ({'notable': [{'id': '9999999999'}]}, {'notable': [{'id': '0000000003'}]},

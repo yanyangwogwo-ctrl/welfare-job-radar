@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validReport, loadReport, safeLink, dayLabel, deadlineLabel, reportFreshness } from '../dist/report.mjs';
+import { validReport, loadReport, safeLink, dayLabel, deadlineLabel, reportFreshness, listedLabel, reportedLabel } from '../dist/report.mjs';
 
 const item = values => ({ institution: '保良局', title: '社會工作員', url: 'https://www.poleungkuk.org.hk/career/x', level: '學位級', years: '冇年資要求', tags: ['長者'], note: '', ...values });
 const raw = { schema_version: 1, date: '2026-12-24', headline: '今日有 2 個值得留意嘅社工職位', sections: [
@@ -52,4 +52,21 @@ test('the report comes from the public feed, then the site copy, then nothing', 
   assert.equal((await loadReport(offline)).date, '2026-12-23');
   const elsewhere = async url => url === './feed-config.json' ? reply({ report: 'https://evil.example/report.json' }) : { ok: false };
   assert.equal(await loadReport(elsewhere), null);
+});
+
+test('a post shows when it was listed, and says so when only the first sighting is known', () => {
+  const base = { institution: '機構', title: '社會工作員', url: 'https://example.org/a' };
+  const report = validReport({ schema_version: 1, date: '2026-12-26', sections: [{ id: 'notable', title: '值得留意', items: [
+    { ...base, listed: '2026-12-22', listed_basis: 'posted', reported_on: '2026-12-24' },
+    { ...base, listed: '2026-12-24', listed_basis: 'seen' },
+    { ...base, listed: '22/12', reported_on: 'yesterday' },
+    { ...base, listed: '2026-12-20' }] }] });
+  const [posted, seen, unknown, undated] = report.sections[0].items;
+  assert.equal(listedLabel(undated), '12月20日出現');
+  assert.equal(listedLabel(posted), '12月22日刊登');
+  assert.equal(listedLabel(seen), '12月24日首次見到');
+  assert.equal(listedLabel(unknown), '');
+  assert.equal(reportedLabel(posted), '12月24日報過');
+  assert.equal(reportedLabel(seen), '');
+  assert.equal(reportedLabel(unknown), '');
 });

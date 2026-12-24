@@ -1,7 +1,7 @@
 import { filterJobs, dayKey, defaultCriteria, validScope } from './search.mjs?v=20261224-sheet';
 import { loadDataset, loadArchive, needsArchive, lastCrawlAt } from './data-source.mjs?v=20261224-sheet';
 import { sourceStatus } from './source-health.mjs?v=20261224-sheet';
-import { loadReport, safeLink, dayLabel, deadlineLabel, reportFreshness } from './report.mjs?v=20261224-sheet';
+import { loadReport, safeLink, dayLabel, deadlineLabel, reportFreshness, listedLabel, reportedLabel } from './report.mjs?v=20261224-links';
 
 const app = document.querySelector('#app');
 const views = { report: '今日報告', jobs: '全部職位', sources: '來源' };
@@ -17,12 +17,12 @@ const clock = value => {
 const outside = (url, text) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>` : esc(text);
 
 // One post, as a line on the sheet: closing date in the margin, the advert beside it.
-function post({ title, url, institution, reference, via, facts, note, deadline, isNew, advertId }) {
+function post({ title, url, institution, reference, via, facts, note, deadline, isNew, again, advertId }) {
   const due = deadlineLabel(deadline, today());
   return `<li class="post">
     <p class="due${due.near ? ' near' : ''}${deadline ? '' : ' none'}">${esc(due.text)}</p>
     <div class="advert">
-      <h3>${outside(url, title)}${isNew ? ' <span class="mark">今日新增</span>' : ''}</h3>
+      <h3>${outside(url, title)}${isNew ? ' <span class="mark">今日新增</span>' : ''}${again ? ` <span class="again">${esc(again)}</span>` : ''}</h3>
       <p class="org">${esc(institution)}${reference && !title.includes(reference) ? `<span class="ref">${esc(reference)}</span>` : ''}${via ? `<span class="via">經 ${esc(via)}</span>` : ''}</p>
       ${facts.length ? `<p class="facts">${facts.map(fact => `<span${fact.startsWith('非首選') ? ' class="less"' : ''}>${esc(fact)}</span>`).join('')}</p>` : ''}
       ${note ? `<p class="note">${esc(note)}</p>` : ''}
@@ -36,7 +36,8 @@ function reportView() {
   if (!report) return `<p class="notice">${esc(fresh.text)}</p>`;
   const full = section => section.items.map(item => post({
     title: item.title, url: item.url, institution: item.institution, reference: item.reference, via: item.source,
-    facts: [item.level, item.years, ...item.tags].filter(Boolean), note: item.note, deadline: item.deadline, isNew: item.newToday })).join('');
+    facts: [item.level, item.years, listedLabel(item), ...item.tags].filter(Boolean), note: item.note, deadline: item.deadline,
+    isNew: item.newToday, again: reportedLabel(item) })).join('');
   const brief = section => section.items.map(item => `<li>${outside(item.url, item.title)}<span class="org">${esc(item.institution)}</span>` +
     `<span class="facts">${esc([item.level, item.years, item.deadline ? shortDay(item.deadline) + '截止' : '', item.note].filter(Boolean).join('　'))}</span></li>`).join('');
   const sections = report.sections.filter(section => section.items.length).map(section => `

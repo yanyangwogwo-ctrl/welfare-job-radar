@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "date": "2026-12-24",
- "generated_at": "2026-12-24T22:34+08:00",
+ "generated_at": "2026-12-24T23:03+08:00",
  "data_generated_at": "2026-12-24T13:31:58+00:00",
  "headline": "第一份報告：41 個值得留意，10 個聖誕假期內截止",
  "summary": "排序：先係學位級（助理社會工作主任職級）職位，然後係文憑級，最後係未讀到全文嘅；每一級入面，兩三日內截止嘅排最先。機構網站讀唔到嘅（東華三院、明愛、聖公會等）係喺求職網補查返嚟，會標明來源。院舍、學校社工同偏遠地區嘅職位另外放喺「非首選」。",
@@ -27,10 +27,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-25",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "沙田，康復服務科。有照顧者服務、復康經驗或者三年經驗會優先，但唔係硬性要求。"
+     "note": "沙田，康復服務科。有照顧者服務、復康經驗或者三年經驗會優先，但唔係硬性要求。",
+     "reported_on": null
     },
     {
      "institution": "香港青少年服務處",
@@ -42,10 +44,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-25",
      "listed": "2026-12-11",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "綜合青少年服務：課餘託管、地區同入校服務。同一個編號另有文憑級空缺。"
+     "note": "綜合青少年服務：課餘託管、地區同入校服務。同一個編號另有文憑級空缺。",
+     "reported_on": null
     },
     {
      "institution": "東華三院",
@@ -57,10 +61,12 @@
      "years": "要有畢業後經驗",
      "deadline": "2027-01-04",
      "listed": "2026-12-22",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "灣仔，健康理財教育、熱線諮詢同個案輔導，要輪班；起薪 $37,585。要有畢業後社工經驗，冇寫年數。"
+     "note": "灣仔，健康理財教育、熱線諮詢同個案輔導，要輪班；起薪 $37,585。要有畢業後社工經驗，冇寫年數。",
+     "reported_on": null
     },
     {
      "institution": "聖公會聖基道兒童院",
@@ -72,10 +78,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "觀塘順利邨，c-care 親職啟航先導計劃：以家庭個案支援孕產中或者有 0 至 3 歲幼兒嘅家庭；有計劃管理同個案經驗優先。"
+     "note": "觀塘順利邨，c-care 親職啟航先導計劃：以家庭個案支援孕產中或者有 0 至 3 歲幼兒嘅家庭；有計劃管理同個案經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "保良局",
@@ -87,10 +95,12 @@
      "years": "冇年資要求",
      "deadline": "2027-01-08",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "黃大仙，幼兒服務科，服務有特殊需要嘅幼兒；有相關經驗優先。"
+     "note": "黃大仙，幼兒服務科，服務有特殊需要嘅幼兒；有相關經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "香港明愛",
@@ -102,10 +112,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-31",
      "listed": "2026-12-23",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "上環，一年合約。社區共享空間項目，服務中高齡人士同長者；要輪值同週末返工。有團隊管理經驗或者熟地區工作優先。"
+     "note": "上環，一年合約。社區共享空間項目，服務中高齡人士同長者；要輪值同週末返工。有團隊管理經驗或者熟地區工作優先。",
+     "reported_on": null
     },
     {
      "institution": "香港聖公會福利協會",
@@ -117,10 +129,12 @@
      "years": "",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "posted",
      "new_today": true,
      "closing_soon": false,
      "tags": [],
-     "note": "中西區，「賽馬會樂齡同行計劃」同長者精神健康服務：個案輔導、治療小組。只睇到求職網列表嘅摘要，年資同截止日要開廣告睇。"
+     "note": "中西區，「賽馬會樂齡同行計劃」同長者精神健康服務：個案輔導、治療小組。只睇到求職網列表嘅摘要，年資同截止日要開廣告睇。",
+     "reported_on": null
     },
     {
      "institution": "香港小童群益會",
@@ -132,10 +146,12 @@
      "years": "冇年資要求",
      "deadline": "2027-01-17",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "元朗，合約至 2027 年底，要輪班同週末返工。"
+     "note": "元朗，合約至 2027 年底，要輪班同週末返工。",
+     "reported_on": null
     },
     {
      "institution": "鄰舍輔導會",
@@ -147,10 +163,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "鴨脷洲。個案輔導、危機介入、外展同轉介跟進；有相關經驗優先。"
+     "note": "鴨脷洲。個案輔導、危機介入、外展同轉介跟進；有相關經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "鄰舍輔導會",
@@ -162,10 +180,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "天水圍。個案輔導、危機介入、外展同轉介跟進；有相關經驗優先。"
+     "note": "天水圍。個案輔導、危機介入、外展同轉介跟進；有相關經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "循道衛理楊震社會服務處",
@@ -177,10 +197,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "深水埗，殘疾人士地區支援中心：個案管理、小組同社區教育。"
+     "note": "深水埗，殘疾人士地區支援中心：個案管理、小組同社區教育。",
+     "reported_on": null
     },
     {
      "institution": "香港基督教服務處",
@@ -192,10 +214,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-31",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "深水埗家居照顧及支援服務隊：評估同安排服務、建立社區網絡，兼督導前線同工。廣告寫明無須工作經驗。"
+     "note": "深水埗家居照顧及支援服務隊：評估同安排服務、建立社區網絡，兼督導前線同工。廣告寫明無須工作經驗。",
+     "reported_on": null
     },
     {
      "institution": "香港基督教服務處",
@@ -207,10 +231,12 @@
      "years": "冇年資要求",
      "deadline": "2027-01-06",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "躍動晚年及社區照顧服務：隱蔽長者同護老者輔導、危機介入，兼統籌地區協作網絡。要有行政經驗；三年社工經驗優先。"
+     "note": "躍動晚年及社區照顧服務：隱蔽長者同護老者輔導、危機介入，兼統籌地區協作網絡。要有行政經驗；三年社工經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "利民會",
@@ -222,10 +248,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "黃大仙，「賽馬會樂齡同行計劃」：管理同推行計劃、督導員工、訓練朋輩大使；合約制。三年精神健康或長者服務同項目管理經驗優先。"
+     "note": "黃大仙，「賽馬會樂齡同行計劃」：管理同推行計劃、督導員工、訓練朋輩大使；合約制。三年精神健康或長者服務同項目管理經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "浸信會愛羣社會服務處",
@@ -237,10 +265,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "精神健康推廣大使培訓先導計劃，灣仔、東區及葵青；精神復康經驗優先。"
+     "note": "精神健康推廣大使培訓先導計劃，灣仔、東區及葵青；精神復康經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "浸信會愛羣社會服務處",
@@ -252,10 +282,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "葵青，精神健康個案支援同外展探訪；三年經驗優先。"
+     "note": "葵青，精神健康個案支援同外展探訪；三年經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "浸信會愛羣社會服務處",
@@ -267,10 +299,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "隱蔽長者同護老者地區支援，四個空缺；三年長者服務經驗優先。"
+     "note": "隱蔽長者同護老者地區支援，四個空缺；三年長者服務經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "浸信會愛羣社會服務處",
@@ -282,10 +316,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "長沙灣。要識用 AI 工具，有個人興趣發展經驗。"
+     "note": "長沙灣。要識用 AI 工具，有個人興趣發展經驗。",
+     "reported_on": null
     },
     {
      "institution": "香港耀能協會",
@@ -297,10 +333,12 @@
      "years": "冇年資要求",
      "deadline": "2027-01-01",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "九龍，兒童及家庭支援服務，半職。"
+     "note": "九龍，兒童及家庭支援服務，半職。",
+     "reported_on": null
     },
     {
      "institution": "鄰舍輔導會",
@@ -312,10 +350,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "唔係前線崗位：服務研究、同工培訓同知識管理。"
+     "note": "唔係前線崗位：服務研究、同工培訓同知識管理。",
+     "reported_on": null
     },
     {
      "institution": "救世軍社會服務部",
@@ -327,10 +367,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "大埔，護老者支援計劃：個案管理、小組同訓練；要輪值，起薪 $37,585。"
+     "note": "大埔，護老者支援計劃：個案管理、小組同訓練；要輪值，起薪 $37,585。",
+     "reported_on": null
     },
     {
      "institution": "救世軍社會服務部",
@@ -342,10 +384,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "荔景，智障人士服務：個案管理同臨床個案督導，要輪值。廣告冇寫明係咪宿舍單位，申請前問清楚。"
+     "note": "荔景，智障人士服務：個案管理同臨床個案督導，要輪值。廣告冇寫明係咪宿舍單位，申請前問清楚。",
+     "reported_on": null
     },
     {
      "institution": "香港明愛",
@@ -357,10 +401,12 @@
      "years": "冇年資要求",
      "deadline": "2027-01-08",
      "listed": "2026-12-23",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "石硤尾，一年合約。夜場外展接觸隱蔽同有濫藥習慣嘅女性、個案輔導、治療小組；按需要輪班，起薪 $37,585。"
+     "note": "石硤尾，一年合約。夜場外展接觸隱蔽同有濫藥習慣嘅女性、個案輔導、治療小組；按需要輪班，起薪 $37,585。",
+     "reported_on": null
     },
     {
      "institution": "基督教靈實協會",
@@ -372,10 +418,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "復康服務。官方頁只列職位名，要求要開廣告睇。"
+     "note": "復康服務。官方頁只列職位名，要求要開廣告睇。",
+     "reported_on": null
     },
     {
      "institution": "保良局",
@@ -387,10 +435,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-25",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "灣仔，綜合家庭服務科，短期合約。"
+     "note": "灣仔，綜合家庭服務科，短期合約。",
+     "reported_on": null
     },
     {
      "institution": "保良局",
@@ -402,10 +452,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-25",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "葵青，安老服務科。"
+     "note": "葵青，安老服務科。",
+     "reported_on": null
     },
     {
      "institution": "保良局",
@@ -417,10 +469,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-25",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "觀塘，安老服務科。"
+     "note": "觀塘，安老服務科。",
+     "reported_on": null
     },
     {
      "institution": "香港耀能協會",
@@ -432,10 +486,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-25",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "柴灣、屯門，成人康復服務；有康復經驗優先。"
+     "note": "柴灣、屯門，成人康復服務；有康復經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "香港耀能協會",
@@ -447,10 +503,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-25",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "荃灣，社區支援服務，要輪班。"
+     "note": "荃灣，社區支援服務，要輪班。",
+     "reported_on": null
     },
     {
      "institution": "香港小童群益會",
@@ -462,10 +520,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-26",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "深水埗區青少年外展隊；有兩年青少年或邊青服務經驗優先。"
+     "note": "深水埗區青少年外展隊；有兩年青少年或邊青服務經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "香港小童群益會",
@@ -477,10 +537,12 @@
      "years": "冇年資要求",
      "deadline": "2026-12-26",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "海怡，在校課後託管計劃，合約至 2027 年 8 月 31 日。"
+     "note": "海怡，在校課後託管計劃，合約至 2027 年 8 月 31 日。",
+     "reported_on": null
     },
     {
      "institution": "九龍樂善堂",
@@ -492,10 +554,12 @@
      "years": "要 1 年經驗",
      "deadline": "2026-12-26",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [],
-     "note": "過渡性房屋計劃：活動、個案審批同跟進、聯繫地區機構。要一年或以上社工經驗。"
+     "note": "過渡性房屋計劃：活動、個案審批同跟進、聯繫地區機構。要一年或以上社工經驗。",
+     "reported_on": null
     },
     {
      "institution": "利民會",
@@ -507,10 +571,12 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "柴灣，具時限計劃：協助推行「精神健康推廣大使培訓先導計劃」；合約制。有精神復康同大型計劃經驗優先。"
+     "note": "柴灣，具時限計劃：協助推行「精神健康推廣大使培訓先導計劃」；合約制。有精神復康同大型計劃經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "香港聖公會福利協會",
@@ -522,10 +588,12 @@
      "years": "要 2 年經驗",
      "deadline": null,
      "listed": "2026-12-18",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "沙田，愛藝術青年學院。要最少兩年青少年、學校、輔導、小組或社區工作經驗。只睇到求職網列表嘅摘要。"
+     "note": "沙田，愛藝術青年學院。要最少兩年青少年、學校、輔導、小組或社區工作經驗。只睇到求職網列表嘅摘要。",
+     "reported_on": null
     },
     {
      "institution": "香港明愛",
@@ -537,10 +605,12 @@
      "years": "",
      "deadline": null,
      "listed": "2026-12-18",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "黃大仙，專責讀寫障礙社區藝術發展。只睇到求職網列表嘅摘要。"
+     "note": "黃大仙，專責讀寫障礙社區藝術發展。只睇到求職網列表嘅摘要。",
+     "reported_on": null
     },
     {
      "institution": "香港仔坊會",
@@ -552,10 +622,12 @@
      "years": "",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "posted",
      "new_today": true,
      "closing_soon": false,
      "tags": [],
-     "note": "香港仔。求職網列表寫 0 至 2 年經驗；要求以廣告為準。"
+     "note": "香港仔。求職網列表寫 0 至 2 年經驗；要求以廣告為準。",
+     "reported_on": null
     },
     {
      "institution": "香港明愛",
@@ -567,10 +639,12 @@
      "years": "",
      "deadline": null,
      "listed": "2026-12-23",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "中西區。"
+     "note": "中西區。",
+     "reported_on": null
     },
     {
      "institution": "香港明愛",
@@ -582,10 +656,12 @@
      "years": "",
      "deadline": null,
      "listed": "2026-12-23",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "太子。"
+     "note": "太子。",
+     "reported_on": null
     },
     {
      "institution": "香港明愛",
@@ -597,10 +673,12 @@
      "years": "",
      "deadline": null,
      "listed": "2026-12-23",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "求職網列表寫 1 至 6 年經驗。"
+     "note": "求職網列表寫 1 至 6 年經驗。",
+     "reported_on": null
     },
     {
      "institution": "香港耆康老人福利會",
@@ -612,10 +690,12 @@
      "years": "",
      "deadline": null,
      "listed": "2026-12-18",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "荃灣。"
+     "note": "荃灣。",
+     "reported_on": null
     },
     {
      "institution": "旺角街坊會陳慶社會服務中心",
@@ -627,10 +707,12 @@
      "years": "",
      "deadline": null,
      "listed": "2026-12-18",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [],
-     "note": "大角咀。"
+     "note": "大角咀。",
+     "reported_on": null
     }
    ]
   },
@@ -648,12 +730,14 @@
      "years": "冇年資要求",
      "deadline": "2026-12-26",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [
       "非首選：學校社工"
      ],
-     "note": "中學駐校。"
+     "note": "中學駐校。",
+     "reported_on": null
     },
     {
      "institution": "保良局",
@@ -665,12 +749,14 @@
      "years": "冇年資要求",
      "deadline": "2026-12-25",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": true,
      "tags": [
       "非首選：院舍"
      ],
-     "note": "兒童之家替更家長，大埔、深水埗、將軍澳、筲箕灣。"
+     "note": "兒童之家替更家長，大埔、深水埗、將軍澳、筲箕灣。",
+     "reported_on": null
     },
     {
      "institution": "保良局",
@@ -682,12 +768,14 @@
      "years": "冇年資要求",
      "deadline": "2027-01-08",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：院舍"
      ],
-     "note": "兒童之家替更家長，大埔、深水埗、將軍澳、筲箕灣。"
+     "note": "兒童之家替更家長，大埔、深水埗、將軍澳、筲箕灣。",
+     "reported_on": null
     },
     {
      "institution": "保良局",
@@ -699,12 +787,14 @@
      "years": "冇年資要求",
      "deadline": "2027-01-08",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：院舍"
      ],
-     "note": "綜合家庭服務科；有家庭服務同院舍工作經驗優先。"
+     "note": "綜合家庭服務科；有家庭服務同院舍工作經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "保良局",
@@ -716,12 +806,14 @@
      "years": "冇年資要求",
      "deadline": "2027-01-08",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：院舍"
      ],
-     "note": "綜合家庭服務科；有家庭服務同院舍工作經驗優先。"
+     "note": "綜合家庭服務科；有家庭服務同院舍工作經驗優先。",
+     "reported_on": null
     },
     {
      "institution": "保良局",
@@ -733,12 +825,14 @@
      "years": "要 1 年經驗",
      "deadline": "2027-01-08",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：學校社工"
      ],
-     "note": "油尖旺，小學駐校。"
+     "note": "油尖旺，小學駐校。",
+     "reported_on": null
     },
     {
      "institution": "香港小童群益會",
@@ -750,12 +844,14 @@
      "years": "冇年資要求",
      "deadline": "2027-01-22",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：學校社工"
      ],
-     "note": "中學駐校。"
+     "note": "中學駐校。",
+     "reported_on": null
     },
     {
      "institution": "香港小童群益會",
@@ -767,12 +863,14 @@
      "years": "冇年資要求",
      "deadline": "2027-01-22",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：院舍"
      ],
-     "note": "兒童之家，火炭或天水圍，兩年合約。"
+     "note": "兒童之家，火炭或天水圍，兩年合約。",
+     "reported_on": null
     },
     {
      "institution": "香港中華基督教青年會",
@@ -784,12 +882,14 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：學校社工"
      ],
-     "note": "學校社會工作部，負責中學學校社工工作。"
+     "note": "學校社會工作部，負責中學學校社工工作。",
+     "reported_on": null
     },
     {
      "institution": "香港基督教服務處",
@@ -801,12 +901,14 @@
      "years": "冇年資要求",
      "deadline": "2027-01-20",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：學校社工"
      ],
-     "note": "小學駐校，全方位學生輔導服務。"
+     "note": "小學駐校，全方位學生輔導服務。",
+     "reported_on": null
     },
     {
      "institution": "香港基督教服務處",
@@ -818,12 +920,14 @@
      "years": "冇年資要求",
      "deadline": "2027-01-20",
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：學校社工"
      ],
-     "note": "學前單位駐校，荃灣及葵青。"
+     "note": "學前單位駐校，荃灣及葵青。",
+     "reported_on": null
     },
     {
      "institution": "循道衛理楊震社會服務處",
@@ -835,12 +939,14 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：院舍"
      ],
-     "note": "跟外展醫生到院舍，唔使留宿。"
+     "note": "跟外展醫生到院舍，唔使留宿。",
+     "reported_on": null
     },
     {
      "institution": "循道衛理楊震社會服務處",
@@ -852,12 +958,14 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：院舍"
      ],
-     "note": "宿舍，要輪值，間中留宿候命。"
+     "note": "宿舍，要輪值，間中留宿候命。",
+     "reported_on": null
     },
     {
      "institution": "浸信會愛羣社會服務處",
@@ -869,12 +977,14 @@
      "years": "要 2 年經驗",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：學校社工"
      ],
-     "note": "葵青，小學駐校；要兩年駐校或 SEN 經驗。"
+     "note": "葵青，小學駐校；要兩年駐校或 SEN 經驗。",
+     "reported_on": null
     },
     {
      "institution": "浸信會愛羣社會服務處",
@@ -886,12 +996,14 @@
      "years": "要 2 年經驗",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：學校社工"
      ],
-     "note": "東區，小學駐校；要兩年駐校或 SEN 經驗。"
+     "note": "東區，小學駐校；要兩年駐校或 SEN 經驗。",
+     "reported_on": null
     },
     {
      "institution": "循道衛理中心",
@@ -903,12 +1015,14 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：學校社工"
      ],
-     "note": "小學駐校。"
+     "note": "小學駐校。",
+     "reported_on": null
     },
     {
      "institution": "香港盲人輔導會",
@@ -920,12 +1034,14 @@
      "years": "冇年資要求",
      "deadline": null,
      "listed": "2026-12-24",
+     "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：院舍"
      ],
-     "note": "石硤尾，展能中心暨宿舍。"
+     "note": "石硤尾，展能中心暨宿舍。",
+     "reported_on": null
     },
     {
      "institution": "東華三院",
@@ -937,12 +1053,14 @@
      "years": "要有畢業後經驗",
      "deadline": "2027-01-03",
      "listed": "2026-12-22",
+     "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
      "tags": [
       "非首選：院舍"
      ],
-     "note": "小欖，嚴重智障人士日間活動中心暨宿舍同護理院；帶領藝術發展團隊，要輪班，有穿梭巴士。"
+     "note": "小欖，嚴重智障人士日間活動中心暨宿舍同護理院；帶領藝術發展團隊，要輪班，有穿梭巴士。",
+     "reported_on": null
     }
    ]
   },
@@ -1099,5 +1217,6 @@
   "今晚加咗 7 個來源：基督教服務處、樂善堂、禮賢會、聖基道兒童院、循道衛理中心、利民會、盲人輔導會；呢份報告已經按新資料更新。",
   "另外仲有 42 個啱申請嘅職位（主要係文憑級、未有截止日）冇逐個列出，可以喺網站嘅「全部職位」睇返。",
   "好多職位 12 月 25、26 日截止，想申請就要快。"
- ]
+ ],
+ "reported": []
 }

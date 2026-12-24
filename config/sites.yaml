@@ -70,7 +70,7 @@ sources:
 # 2026-12-24 加入：頭 33 間入面未寫嘅，同按津助額排第 34 位之後嘅機構。
 - {id: loksintong, institution: 九龍樂善堂, name: 九龍樂善堂就職機會, group: loksintong, adapter: link_list, enabled: true,
    url: 'https://www.loksintong.org/job-opportunity', link_pattern: 'loksintong\.org/job-opportunity/job\?id=\d+',
-   ignore_params: [t], title_from: detail, max_detail_fetches: 50,
+   ignore_params: [t], title_from: detail, max_detail_fetches: 50, detail_version: 2,
    allowed_hosts: [www.loksintong.org, loksintong.org], notes: 約 45 個職位，每個一頁，職位名喺職位頁；連結帶住當日時間，讀取時會除去。}
 - {id: rhenish, institution: 中華基督教禮賢會香港區會, name: 禮賢會社會服務部職位, group: rhenish, adapter: link_list, enabled: true,
    url: 'https://www.ssd.rhenish.org/join.php?t1=job', link_pattern: 'join\.php\?t1=job&n=\d+',
@@ -90,5 +90,5 @@ sources:
    allowed_hosts: [www.hksb.org.hk, hksb.org.hk], notes: 只讀「Social Work Grade」分類；英文版，每個職位一頁。}
 - {id: hkcs, institution: 香港基督教服務處, name: 香港基督教服務處職位空缺, group: hkcs, adapter: link_list, enabled: true,
    url: 'https://www.hkcs.org/tc/career', link_pattern: 'hkcs\.org/tc/career/.+',
-   max_detail_fetches: 30, body_between: ['主内容開始', '網頁地圖'], day_first: true, detail_version: 3,
+   max_detail_fetches: 30, body_between: ['主内容開始', '網頁地圖'], day_first: true, detail_version: 4,
    allowed_hosts: [www.hkcs.org, hkcs.org], notes: 約 30 個職位，每個職位一頁；職位頁連選單同頁尾一齊印，只取中間嘅廣告內文。}

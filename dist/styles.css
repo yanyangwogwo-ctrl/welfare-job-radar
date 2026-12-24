@@ -9,6 +9,8 @@
   --wash: #f3f5f9;
   --marker: #ffe66b;
   --red: #c4372d;
+  --link: #1a4fc4;
+  --visited: #6a4a9c;
   --display: "Noto Serif HK", "Songti TC", "PMingLiU", "MingLiU", serif;
   --text: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", "Segoe UI", sans-serif;
   --measure: 46rem;
@@ -62,8 +64,11 @@ p, h1, h2, h3 { margin: 0; }
 .due.none { color: #8a93a3; font-size: .8125rem; }
 .due.near { color: var(--red); font-weight: 700; }
 .advert h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; }
-.advert h3 a { text-decoration-color: #b9c1cf; }
-.advert h3 a:hover { text-decoration-color: currentColor; }
+/* A post's title is the way to its advert: link blue, and a different ink once it has been opened. */
+.advert h3 a, .lines a { color: var(--link); text-decoration-color: #a9bdf0; }
+.advert h3 a:visited, .lines a:visited { color: var(--visited); text-decoration-color: #cbbde3; }
+.advert h3 a:hover, .lines a:hover { text-decoration-color: currentColor; }
+.again { display: inline-block; margin-left: .35rem; padding: 0 .3rem; border: 1px solid var(--rule); color: var(--soft); font-size: .75rem; font-weight: 500; line-height: 1.5; white-space: nowrap; vertical-align: .1em; }
 .mark { display: inline-block; margin-left: .35rem; padding: 0 .3rem; background: var(--marker); font-size: .75rem; font-weight: 700; line-height: 1.5; white-space: nowrap; vertical-align: .1em; }
 .org { margin-top: .15rem; font-size: .9375rem; }
 .org .ref, .org .via { margin-left: .7rem; color: var(--soft); font-size: .8125rem; }

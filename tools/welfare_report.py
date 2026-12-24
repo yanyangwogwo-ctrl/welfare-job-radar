@@ -23,7 +23,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -125,16 +125,36 @@ def last_report(root: Path) -> dict:
         return {}
 
 
+KEEP_REPORTED_DAYS = 45
+
+
+def reported_before(previous: dict, today: str) -> dict:
+    """Every post an earlier report showed, with the day it was first shown.
+
+    Each report carries this list forward, so a post is known as reported long
+    after the report that showed it has been replaced. A report of the same
+    day is an earlier version of today's, not an earlier report."""
+    seen = {}
+    for row in previous.get('reported', []):
+        if isinstance(row, dict) and row.get('date') and row.get('url'):
+            seen[(row['url'], row.get('title'))] = {'date': row['date'], 'by_hand': bool(row.get('by_hand'))}
+    if previous.get('date') and previous['date'] < today:
+        for section in previous.get('sections', []):
+            for item in section.get('items', []):
+                seen.setdefault((item.get('url'), item.get('title')), {'date': previous['date'], 'by_hand': bool(item.get('source'))})
+    cutoff = (date.fromisoformat(today) - timedelta(days=KEEP_REPORTED_DAYS)).isoformat()
+    return {key: row for key, row in seen.items() if row['date'] >= cutoff}
+
+
 def candidates(root: Path, days: int, limit: int, now=None) -> str:
     feed = load(root)
     last = last_report(root)
-    shown = [item for section in last.get('sections', []) for item in section.get('items', [])]
-    reported = {(item.get('url'), item.get('title')) for item in shown}
     now = now or datetime.now(timezone.utc)
     today, since = now.astimezone(HKT).strftime('%Y-%m-%d'), (now.astimezone(HKT) - timedelta(days=days - 1)).strftime('%Y-%m-%d')
+    reported = reported_before(last, today)
     start = baseline(feed)
     out = [f"DATA {feed['meta'].get('generated_at')} | NOW {now.astimezone(HKT):%Y-%m-%d %H:%M} HKT | posts since {since} | records begin {start.astimezone(HKT):%Y-%m-%d %H:%M}" if start else 'NO DATA']
-    out.append(f"LAST REPORT {last.get('date') or 'none'} | {len(shown)} posts")
+    out.append(f"LAST REPORT {last.get('date') or 'none'} | {len(reported)} posts reported in the last {KEEP_REPORTED_DAYS} days")
     for row in source_lines(feed):
         out.append(f"SOURCE {row['id']} {row['name']} {row['status']} | {row['url']} | {row['errors']}")
     open_jobs = [job for job in feed['jobs'] if is_open(job, today) and job.get('role') == 'social-worker']
@@ -147,8 +167,9 @@ def candidates(root: Path, days: int, limit: int, now=None) -> str:
     for name, jobs in groups.items():
         out.append(f'\n== {name}：{len(jobs)} 個')
         for job in sorted(jobs, key=lambda j: ((j['url'], j['title']) in reported, not new_today(j, now, start), j.get('deadline') or '9999', j['institution'])):
-            flags = ' '.join(flag for flag, on in (('今日新增', new_today(job, now, start)), ('快截止', closing_soon(job, now)),
-                                                    ('上次已報', (job['url'], job['title']) in reported)) if on)
+            earlier = reported.get((job['url'], job['title']))
+            flags = ' '.join(flag for flag, on in (('今日新增', new_today(job, now, start) and not earlier), ('快截止', closing_soon(job, now)),
+                                                    (f"上次已報({earlier['date'][5:]})" if earlier else '', earlier)) if on)
             out.append(f"[{short(job)}] {flags} {job['institution']}｜{job['title']}"
                        f"{'｜' + job['reference'] if job.get('reference') else ''}\n    {describe(job)}｜截止 {job.get('deadline') or '未列'}"
                        f"｜出現 {effective_date(job)}\n    {job['url']}\n    {brief(job, limit)}")
@@ -156,10 +177,10 @@ def candidates(root: Path, days: int, limit: int, now=None) -> str:
     out.append(f'\n== C 其他社工職位（最近新出，唔符合條件）：{len(others)} 個')
     for job in sorted(others, key=lambda j: (j['institution'], j['title'])):
         out.append(f"[{short(job)}] {job['institution']}｜{job['title']}｜{describe(job)}｜截止 {job.get('deadline') or '未列'}")
-    by_hand = [item for item in shown if item.get('source')]
-    out.append(f"\n== 上次報告人手補查過嘅職位（再見到就唔使重複報，除非快截止）：{len(by_hand)} 個")
-    for item in by_hand:
-        out.append(f"{item['source']}｜{item.get('institution', '')}｜{item['title']}｜{item['url']}｜截止 {item.get('deadline') or '未列'}")
+    by_hand = [(key, row) for key, row in reported.items() if row['by_hand']]
+    out.append(f"\n== 之前報告人手補查過嘅職位（再見到就唔使重複報，除非快截止）：{len(by_hand)} 個")
+    for (url, title), row in sorted(by_hand, key=lambda pair: pair[1]['date'], reverse=True):
+        out.append(f"已報({row['date'][5:]})｜{title}｜{url}")
     return '\n'.join(out)
 
 
@@ -185,12 +206,14 @@ def radar_item(job: dict, note: str, now: datetime, start) -> dict:
             'reference': job.get('reference') or '', 'source': '',
             'level': LEVELS.get(job.get('level'), ''), 'years': '' if years is None else ('冇年資要求' if years == 0 else f'要 {years} 年經驗'),
             'deadline': job.get('deadline') if job.get('deadline_type') == 'closing' else None,
-            'listed': effective_date(job) or None, 'new_today': new_today(job, now, start), 'closing_soon': closing_soon(job, now),
+            # 'posted' is the advert's own date; 'seen' is the day the radar first found it.
+            'listed': effective_date(job) or None, 'listed_basis': 'posted' if job.get('posted_date') else 'seen',
+            'new_today': new_today(job, now, start), 'closing_soon': closing_soon(job, now),
             # Only the 'not preferred' marks: the note says what the service is, in the advert's own terms.
             'tags': [tag['label'] for tag in tags_of(job) if tag['id'].startswith('less-')], 'note': note}
 
 
-def build(feed: dict, decisions: dict, manual: list[dict], now=None) -> dict:
+def build(feed: dict, decisions: dict, manual: list[dict], now=None, previous: dict | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(HKT).strftime('%Y-%m-%d')
     start = baseline(feed)
@@ -210,7 +233,8 @@ def build(feed: dict, decisions: dict, manual: list[dict], now=None) -> dict:
                 'url': checked_url(entry.get('url')), 'reference': checked_text(entry.get('reference'), 60, '編號'),
                 'source': entry['source'], 'level': checked_text(entry.get('level'), 12, '級別'),
                 'years': checked_text(entry.get('years'), 20, '年資'), 'deadline': deadline or None,
-                'listed': entry.get('listed') or None, 'new_today': bool(entry.get('new_today')),
+                'listed': entry.get('listed') or None, 'listed_basis': 'posted' if entry.get('listed') else '',
+                'new_today': bool(entry.get('new_today')),
                 'closing_soon': bool(deadline and 0 <= (datetime.fromisoformat(deadline).date() - now.astimezone(HKT).date()).days <= 3),
                 'tags': [checked_text(tag, 16, '標籤') for tag in entry.get('tags', [])][:5],
                 'note': checked_text(entry.get('note'), 220, '說明')}
@@ -250,6 +274,13 @@ def build(feed: dict, decisions: dict, manual: list[dict], now=None) -> dict:
     notes = {entry['id']: checked_text(entry.get('note'), 200, '來源說明') for entry in decisions.get('sources', []) if entry.get('id')}
     sources = [{'name': row['name'], 'url': row['url'], 'status': {'manual': '要自己睇', 'unreachable': '今日讀唔到', 'partial': '未讀齊', 'error': '讀取出錯'}.get(row['status'], row['status']),
                 'note': notes.get(row['id'], '')} for row in source_lines(feed)]
+    # A post that an earlier report showed is back for a reason (it closes soon); it is not new.
+    before = reported_before(previous or {}, today)
+    for section in sections:
+        for item in section['items']:
+            earlier = before.get((item['url'], item['title']))
+            item['reported_on'] = earlier['date'] if earlier else None
+            item['new_today'] = item['new_today'] and not earlier
     counts = {key: len(section['items']) for key, section in zip(dict(SECTIONS), sections)}
     flat = [item for section in sections[:2] for item in section['items']]
     counts.update(new_today=sum(item['new_today'] for item in flat), closing_soon=sum(item['closing_soon'] for item in flat))
@@ -260,12 +291,24 @@ def build(feed: dict, decisions: dict, manual: list[dict], now=None) -> dict:
             'summary': checked_text(decisions.get('summary'), 400, '摘要'), 'counts': counts, 'sections': sections,
             'boards_checked': [checked_text(line, 160, '補查說明') for line in decisions.get('boards_checked', [])][:8],
             'sources': sources, 'manual': manual,
-            'remarks': [checked_text(line, 240, '備註') for line in decisions.get('remarks', [])][:6]}
+            'remarks': [checked_text(line, 240, '備註') for line in decisions.get('remarks', [])][:6],
+            'reported': [{'url': url, 'title': title, 'date': row['date'], **({'by_hand': True} if row['by_hand'] else {})}
+                         for (url, title), row in sorted(before.items(), key=lambda pair: (pair[1]['date'], pair[0][0]))]}
+
+
+def listed_text(item: dict) -> str:
+    """'12月22日刊登' from the advert's own date, or '12月24日首次見到' when only the radar's first sighting is known."""
+    try:
+        day = date.fromisoformat(item.get('listed') or '')
+    except ValueError:
+        return ''
+    return f"{day.month}月{day.day}日" + ('刊登' if item.get('listed_basis') == 'posted' else '首次見到')
 
 
 def line_for(item: dict) -> str:
-    facts = [fact for fact in (item['level'], item['years'], f"截止 {item['deadline']}" if item['deadline'] else '', *item['tags']) if fact]
-    marks = ''.join(mark for mark, on in (('【今日新增】', item['new_today']), ('【快截止】', item['closing_soon'])) if on)
+    facts = [fact for fact in (item['level'], item['years'], listed_text(item), f"截止 {item['deadline']}" if item['deadline'] else '', *item['tags']) if fact]
+    marks = ''.join(mark for mark, on in (('【今日新增】', item['new_today']), ('【快截止】', item['closing_soon']),
+                                          ('【之前報過】', item.get('reported_on'))) if on)
     via = f"（{item['source']}）" if item['source'] else ''
     tail = f" — {item['note']}" if item['note'] else ''
     # Several posts of one organisation often share a title; the reference tells them apart.
@@ -314,7 +357,7 @@ def main(argv=None):
     with (root / 'dist/feed-config.json').open(encoding='utf-8') as handle:
         site = json.load(handle).get('site', '')
     try:
-        report = build(feed, decisions, manual)
+        report = build(feed, decisions, manual, previous=last_report(root))
     except ValueError as error:
         raise SystemExit(f'報告未發布：{error}')
     target = root / 'dist/data/report.json'

@@ -181,6 +181,9 @@ def finish(job: dict, text: str):
     if re.search(r'半職|兼職|part[\s-]*time|half[\s-]*time', job['title'], re.I):
         job['employment_type'] = 'part-time'
     apply_deadline(job, tight_dates(text))
+    if not job.get('posted_date'):
+        # Where the advert prints its own posting date ('刊登日期：…'), that is when it was listed.
+        job['posted_date'] = posted_from(tight_dates(text))
 
 
 def collect_wp_jobs(source: dict, client) -> Batch:

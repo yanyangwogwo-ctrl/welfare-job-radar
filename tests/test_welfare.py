@@ -549,7 +549,7 @@ class MoreSources(unittest.TestCase):
     def test_menus_and_footer_printed_with_the_advert_do_not_count_as_the_advert(self):
         # Christian Service: every post was marked 'school social work' because the footer lists that service.
         listing = '<ul><li><a href="https://example.org/post/8">社會工作員</a></li></ul>'
-        detail = ('<html><body><div>首頁 加入我們</div><div>主内容開始</div><div>社會工作員<br>服務單位：家居照顧及支援服務隊<br>截止日期：<br>31/12/2026<br>'
+        detail = ('<html><body><div>首頁 加入我們</div><div>主内容開始</div><div>社會工作員<br>服務單位：家居照顧及支援服務隊<br>刊登日期：<br>17/12/2026<br>截止日期：<br>31/12/2026<br>'
                   '須為註冊社會工作員，持認可社工學士學位。無須工作經驗。</div><div>返回</div>'
                   '<div>網頁地圖<br>兒童住宿照顧服務<br>學校社會工作服務</div></body></html>')
         client = FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/post/8': detail})
@@ -557,6 +557,7 @@ class MoreSources(unittest.TestCase):
         self.assertIn('家居照顧', job['description'])
         self.assertNotIn('學校社會工作服務', job['description'])
         self.assertEqual((job['deadline'], job['deadline_type']), ('2026-12-31', 'closing'))  # written 31/12/2026, under its label
+        self.assertEqual(job['posted_date'], '2026-12-17')  # the advert's own posting date, printed in its text
         _, prefs = read_config(ROOT)
         self.assertFalse([tag for tag in evaluate(job, prefs)['subjects'] if tag['id'].startswith('less-')])
 
