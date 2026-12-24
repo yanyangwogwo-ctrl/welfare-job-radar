@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -512,6 +513,52 @@ class MoreSources(unittest.TestCase):
         self.assertEqual(today[0]['id'], tomorrow[0]['id'])
         self.assertEqual(today[0]['url'], 'https://example.org/jobs/job?id=256')
         self.assertIn('註冊社工', today[0]['description'])
+
+
+    DETAIL = '<html><body><h1>機構</h1><p>註冊社工，持認可社會工作學位。負責個案及小組工作，須輪班工作，歡迎應徵。</p></body></html>'
+
+    def listed(self, listing, **options):
+        links = re.findall(r'href="(https://example\.org/[^"#]+)"', listing)
+        client = FakeClient(pages={'https://example.org/jobs': listing, **{link: self.DETAIL for link in links}})
+        return collect(source(adapter='link_list', link_pattern=r'/post/\d+', **options), client).jobs
+
+    def test_a_date_or_a_language_badge_above_the_title_is_not_the_title(self):
+        # Seen in the probe: every Lok Sin Tong post was titled '2026年11月20日', and two ISS posts 'EN'.
+        jobs = self.listed('<ul><li><a href="https://example.org/post/1"><span>2026年11月20日</span><br><b>社會工作員 (長者中心)</b></a></li>'
+                           '<li><a href="https://example.org/post/2"><i>EN</i><br><b>Contract Social Worker, Tin Shui Wai</b></a></li></ul>')
+        self.assertEqual([job['title'] for job in jobs], ['社會工作員 (長者中心)', 'Contract Social Worker, Tin Shui Wai'])
+        self.assertEqual(jobs[0]['posted_date'], '2026-11-20')
+
+    def test_a_link_that_only_says_more_details_takes_the_title_from_its_row(self):
+        jobs = self.listed('<table><tr><td>助理社會工作主任</td><td><a href="https://example.org/post/3">更多詳情</a></td></tr></table>')
+        self.assertEqual([job['title'] for job in jobs], ['助理社會工作主任'])
+
+    def test_only_the_vacancy_table_is_read_where_news_is_linked_the_same_way(self):
+        # Richmond Fellowship links a table-tennis tournament with the same kind of address as its posts.
+        page = ('<div class="news"><a href="https://example.org/post/9">慈善盃乒乓球公開賽</a></div>'
+                '<table class="vacancies"><tr><td><a href="https://example.org/post/4">註冊社工 柴灣區</a></td></tr></table>')
+        self.assertEqual([job['title'] for job in self.listed(page, list_within='table.vacancies')], ['註冊社工 柴灣區'])
+        self.assertEqual(len(self.listed(page)), 2)
+
+    def test_the_board_leaves_out_organisations_read_from_their_own_pages(self):
+        api = 'https://example.org/wp-json/wp/v2/job-listings'
+
+        def item(n, company):
+            return {'id': n, 'date': '2026-12-22T10:00:00', 'link': f'https://example.org/job/{n}/', 'title': {'rendered': '社會工作員'},
+                    'meta': {'_company_name': company}, 'content': {'rendered': '<p>須為註冊社工，持認可社會工作學位。</p>'}}
+        client = FakeClient(api={f'{api}?per_page=10&page=1': Reply([item(1, '保良局'), item(2, '香港復康會')], 1)})
+        batch = collect(source(adapter='wp_jobs', api=api, skip_institutions='^(?:保良局|利民會)$'), client)
+        self.assertEqual([job['institution'] for job in batch.jobs], ['香港復康會'])
+
+    def test_a_reference_line_is_not_a_title_and_can_show_that_a_post_is_social_work(self):
+        # St Christopher's Home: one post came out titled '職位編號： NSCCP/SWA'.
+        body = ('<main><p>' + '本院誠聘以下職位，歡迎有志服務兒童及家庭嘅人士申請。' * 8 + '</p><p>活動幹事*</p><p>職位編號： NSCCP/SWA</p><p>持認可社會工作文憑，須為註冊社工，負責推行兒童及家長活動。</p>'
+                '<p>家庭支援社工*</p><p>職位編號： CCARE/FSSW</p><p>持認可社會工作學位，須為註冊社工，負責家庭個案工作。</p>'
+                '<p>文員</p><p>職位編號： HO/CLK</p><p>中五程度，負責一般文書工作。</p></main>')
+        batch = collect(source(adapter='page_posts'), FakeClient(pages={'https://example.org/jobs': body}))
+        self.assertEqual([(job['title'], job['reference']) for job in batch.jobs], [('活動幹事*', 'NSCCP/SWA'), ('家庭支援社工*', 'CCARE/FSSW')])
+        self.assertIn('社會工作文憑', batch.jobs[0]['description'])
+        self.assertNotIn('家庭個案', batch.jobs[0]['description'])
 
 
 class WhatCountsAsASocialWorkPost(unittest.TestCase):

@@ -36,8 +36,12 @@ SKIP_TITLES = (r'護士|護理員|護理助理|治療師|治療助理|司機|廚
                r'船主|舍監|心理學家|導師|訓練員|服務員|事務員|助理員|活動助理|程序助理|院舍助理|服務助理|家務|[代替正副]家長|宿舍家長|幼兒工作員|福利工作員|復康工作員|'
                r'朋輩支援|校長|醫師|醫生|牙科|傳道|福音幹事|售貨員|'
                r'nurse|therapist|driver|cook|clerk|account|pharmac|technician|janitor|psychologist|instructor|\bIT\b')
-GENERIC_LABEL = re.compile(r'^(?:(?:read|learn|view) more|more(?: details)?|view(?: details)?|details?|詳情|更多|查看|查看更多|查看詳情|了解更多|按此|'
+GENERIC_LABEL = re.compile(r'^(?:(?:read|learn|view) more|more(?: details)?|view(?: details)?|details?|詳情|更多|更多詳情|詳細內容|詳細資料|查看|查看更多|查看詳情|了解更多|按此|'
                            r'apply(?: now| for job)?\.?|申請|立即申請|下載|download|pdf)?$', re.I)
+# A date or a language badge that a list prints above the title, inside the same link.
+BEFORE_TITLE = re.compile(r'^(?:20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日|20\d{2}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]20\d{2}|EN|ENG|中|中文|NEW|HOT)$', re.I)
+# 'Ref: ABC/SWA' names a grade but is not the post's title.
+REFERENCE_LABEL = re.compile(r'^(?:職位|空缺)?編號\s*[:：]|^ref(?:erence)?\.?\s*(?:no\.?)?\s*[:：]', re.I)
 SOCIAL_WORK_LINE = re.compile(r'社工|社會工作|social\s*worker|\bASWO\b|\bSWA\b', re.I)
 REQUIREMENT_LINE = re.compile(r'[。；]|持|須|必須|負責|具備|具有|經驗|或以上|學歷|required|holder|registered under|responsib|experience', re.I)
 QUALIFIED = re.compile(r'註冊社工|註冊社會工作者|registered social worker|社會工作[^，。；\n]{0,8}(?:學位|文憑)', re.I)
@@ -191,9 +195,11 @@ def collect_wp_jobs(source: dict, client) -> Batch:
                 continue
             seen.add(link)
             meta = item.get('meta') if isinstance(item.get('meta'), dict) else {}
+            institution = clean_text(str(meta.get('_company_name') or '')) or source['institution']
+            if source.get('skip_institutions') and re.search(source['skip_institutions'], institution):
+                continue  # read from that organisation's own page, with the link to its own advert
             text = body_text(soup_of((item.get('content') or {}).get('rendered', '')))
-            job = record(source, title, link, institution=clean_text(str(meta.get('_company_name') or '')) or source['institution'],
-                         posted_date=parse_date(str(item.get('date') or '')[:10]))
+            job = record(source, title, link, institution=institution, posted_date=parse_date(str(item.get('date') or '')[:10]))
             finish(job, text)
             result.jobs.append(job)
         result.pages += 1
@@ -208,13 +214,19 @@ def page_links(soup, url: str, pattern):
         if not pattern.search(href):
             continue
         lines = clean_text(anchor.get_text('\n', strip=True)).splitlines()
+        posted = None
+        while lines and BEFORE_TITLE.match(lines[0].strip()):
+            day = parse_date(tight_dates(lines[0]))
+            if day and day <= datetime.now(ZoneInfo('Asia/Hong_Kong')).date().isoformat():
+                posted = posted or day  # a day already past is when it was listed, not when it closes
+            lines = lines[1:]
         label = lines[0] if lines else ''
         pointer = bool(POINTER_LABEL.search(label))
         if pointer:
             label = ''
         elif GENERIC_LABEL.match(label):
             label = row_label(anchor)
-        yield {'url': href, 'label': label, 'extra': ' '.join(lines[1:]), 'pointer': pointer, 'posted': None}
+        yield {'url': href, 'label': label, 'extra': ' '.join(lines[1:]), 'pointer': pointer, 'posted': posted}
 
 
 def table_rows(soup, url: str, pattern):
@@ -253,6 +265,8 @@ def listed_links(source: dict, client, result: Batch) -> dict:
                 break
             raise
         fresh = stale = 0
+        if source.get('list_within'):
+            soup = soup.select_one(source['list_within']) or BeautifulSoup('', 'html.parser')
         for item in items_on(soup, url, pattern):
             if item['url'] and source.get('ignore_params'):
                 item['url'] = without_params(item['url'], source['ignore_params'])
@@ -451,7 +465,16 @@ def split_posts(text: str) -> list[dict]:
     marked = any(line.startswith(MARK) for line in lines)
 
     def heading(line: str) -> bool:
-        return bool(line) and len(line) <= 70 and bool(SOCIAL_WORK_LINE.search(line)) and not REQUIREMENT_LINE.search(line)
+        return (bool(line) and len(line) <= 70 and bool(SOCIAL_WORK_LINE.search(line)) and not REQUIREMENT_LINE.search(line)
+                and not REFERENCE_LABEL.match(line))
+
+    def named_by_reference(at: int) -> bool:
+        """'活動幹事' with '職位編號：ABC/SWA' on the next line: a social-work post whose title does not say so."""
+        if marked or at + 1 >= len(lines):
+            return False
+        title, under = lines[at].strip(), lines[at + 1].strip()
+        return (bool(REFERENCE_LABEL.match(under)) and bool(SOCIAL_WORK_LINE.search(under)) and 2 <= len(title) <= 70
+                and not SOCIAL_WORK_LINE.search(title) and not REQUIREMENT_LINE.search(title) and not REFERENCE_LABEL.match(title))
 
     def next_post(line: str) -> bool:
         if marked:
@@ -461,19 +484,20 @@ def split_posts(text: str) -> list[dict]:
     while index < len(lines):
         raw = lines[index].strip()
         line = raw.lstrip(MARK).strip()
-        if marked and not raw.startswith(MARK) or not marked and not heading(line):
+        by_reference = named_by_reference(index)
+        if marked and not raw.startswith(MARK) or not marked and not heading(line) and not by_reference:
             index += 1
             continue
         body, cursor = [], index + 1
         while cursor < len(lines) and len(body) < 40:
             following = lines[cursor].strip()
-            if (body or marked) and next_post(following):
+            if (body or marked) and (next_post(following) or named_by_reference(cursor)):
                 break
             body.append(following)
             cursor += 1
         text_body = clean_text('\n'.join(body))
-        if heading(line) or (marked and len(line) <= 90 and QUALIFIED.search(text_body)):
-            posts.append({'title': line, 'reference': reference_in(line), 'body': text_body})
+        if heading(line) or by_reference or (marked and len(line) <= 90 and QUALIFIED.search(text_body)):
+            posts.append({'title': line, 'reference': reference_in(line) or (reference_in(body[0]) if by_reference and body else ''), 'body': text_body})
         index = cursor
     return posts
 

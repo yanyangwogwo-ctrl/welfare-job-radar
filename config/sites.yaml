@@ -5,6 +5,7 @@ sources:
 - {id: hkcss, institution: 社聯職位板, name: 社聯「社福機構職位空缺」, group: hkcss, adapter: wp_jobs, enabled: true,
    url: 'https://www.hkcss.org.hk/communications/latest-news/welfare-job-opportunities/',
    api: 'https://www.hkcss.org.hk/wp-json/wp/v2/job-listings', per_page: 10, max_pages: 40, min_request_interval: 8,
+   skip_institutions: '^(?:保良局|基督教家庭服務中心|香港基督教服務處|利民會)$',
    allowed_hosts: [www.hkcss.org.hk], notes: 每頁 10 個；連續讀太快會被限速，所以每次請求相隔 8 秒。機構名取自廣告本身。}
 - {id: plk, institution: 保良局, name: 保良局職位空缺, group: plk, adapter: link_list, enabled: true,
    url: 'https://www.poleungkuk.org.hk/career', link_pattern: '/career/20\d\d-\d\d-\d\d/', max_detail_fetches: 30,
@@ -67,16 +68,9 @@ sources:
    url: 'https://ymca.org.hk/aboutymca/job/', link_pattern: 'ymca\.org\.hk/20\d\d/\d\d/\d\d/.+',
    allowed_hosts: [ymca.org.hk, www.ymca.org.hk], notes: 每個職位一頁。}
 # 2026-12-24 加入：頭 33 間入面未寫嘅，同按津助額排第 34 位之後嘅機構。
-- {id: sjs, institution: 聖雅各福群會, name: 聖雅各福群會職位空缺, group: sjs, adapter: page_posts, enabled: true,
-   url: 'https://sjs.org.hk/tc/about/recruit.php',
-   allowed_hosts: [sjs.org.hk, www.sjs.org.hk], notes: 約 40 個職位全部喺同一頁，連結只能指去呢頁。}
 - {id: isshk, institution: 香港國際社會服務社, name: 香港國際社會服務社職位, group: isshk, adapter: link_list, enabled: true,
    url: 'https://www.isshk.org/en/career/', link_pattern: 'isshk\.org/en/career/detail/\d+',
    allowed_hosts: [www.isshk.org, isshk.org], notes: 英文版招聘頁，每個職位一頁。}
-- {id: hkspc, institution: 香港保護兒童會, name: 香港保護兒童會工作機會, group: hkspc, adapter: link_list, enabled: true,
-   url: 'https://www.hkspc.org/zh-hant/about_us/career/', link_pattern: 'hkspc\.org/zh-hant/about_us/career/[^/?#]+/',
-   page_param: page, max_pages: 5, ignore_params: [back], max_detail_fetches: 20,
-   allowed_hosts: [www.hkspc.org, hkspc.org], notes: 每頁 10 個職位，每個職位一頁。}
 - {id: loksintong, institution: 九龍樂善堂, name: 九龍樂善堂就職機會, group: loksintong, adapter: link_list, enabled: true,
    url: 'https://www.loksintong.org/job-opportunity', link_pattern: 'loksintong\.org/job-opportunity/job\?id=\d+',
    ignore_params: [t], max_detail_fetches: 20,
@@ -86,7 +80,7 @@ sources:
    page_param: p, max_pages: 4,
    allowed_hosts: [www.ssd.rhenish.org], notes: 每頁約 6 個職位，每個職位一頁。}
 - {id: helpinghand, institution: 伸手助人協會, name: 伸手助人協會職位, group: helpinghand, adapter: link_list, enabled: true,
-   url: 'https://www.helpinghand.org.hk/jobs', link_pattern: 'helpinghand\.org\.hk/jobs/[a-z0-9-]+$',
+   url: 'https://www.helpinghand.org.hk/jobs', link_pattern: 'helpinghand\.org\.hk/jobs/[^?#]+',
    allowed_hosts: [www.helpinghand.org.hk, helpinghand.org.hk], notes: 主要係安老院舍職位，每個職位一頁。}
 - {id: skhsch, institution: 聖公會聖基道兒童院, name: 聖基道兒童院職位空缺, group: skhsch, adapter: page_posts, enabled: true,
    url: 'https://www.skhsch.org.hk/zh-hant/about/job_vacancy/',
@@ -95,14 +89,12 @@ sources:
    url: 'https://www.methodist-centre.com/talent-recruitment',
    allowed_hosts: [www.methodist-centre.com, methodist-centre.com], notes: 約 13 個職位全部喺同一頁，連結只能指去呢頁。}
 - {id: richmond, institution: 利民會, name: 利民會職位空缺, group: richmond, adapter: link_list, enabled: true,
-   url: 'https://www.richmond.org.hk/zh-hk/vacancies', link_pattern: 'richmond\.org\.hk/zh-hk/node/\d+$',
-   allowed_hosts: [www.richmond.org.hk, richmond.org.hk], notes: 約 14 個職位，每個職位一頁。}
+   url: 'https://www.richmond.org.hk/zh-hk/vacancies', link_pattern: 'richmond\.org\.hk/zh-hk/node/\d+$', list_within: table,
+   allowed_hosts: [www.richmond.org.hk, richmond.org.hk], notes: 約 14 個職位，每個職位一頁；只讀職位表格入面嘅連結。}
 - {id: hksb, institution: 香港盲人輔導會, name: 香港盲人輔導會社工職系職位, group: hksb, adapter: link_list, enabled: true,
    url: 'https://www.hksb.org.hk/en/career/SocialWorkGrade/8/', link_pattern: 'hksb\.org\.hk/en/careerDetail/\d+/',
    allowed_hosts: [www.hksb.org.hk, hksb.org.hk], notes: 只讀「Social Work Grade」分類；英文版，每個職位一頁。}
-- {id: cmass, institution: 基督教宣道會社會服務處, name: 宣道會社會服務處招聘, group: cmass, adapter: page_posts, enabled: true,
-   url: 'https://www.cmasshk.org/Recruit',
-   allowed_hosts: [www.cmasshk.org, cmasshk.org], notes: 約 9 個職位列喺同一頁嘅表格，連結只能指去呢頁。}
 - {id: hkcs, institution: 香港基督教服務處, name: 香港基督教服務處職位空缺, group: hkcs, adapter: link_list, enabled: true,
    url: 'https://www.hkcs.org/tc/career', link_pattern: 'hkcs\.org/tc/career/.+',
-   allowed_hosts: [www.hkcs.org, hkcs.org], notes: 試讀中。}
+   max_detail_fetches: 20,
+   allowed_hosts: [www.hkcs.org, hkcs.org], notes: 約 30 個職位，每個職位一頁；詳情分批讀。}
