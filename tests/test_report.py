@@ -109,7 +109,7 @@ class Publishing(unittest.TestCase):
                 self.build(**decisions)
 
     def test_the_public_report_never_mentions_a_person(self):
-        for decisions in ({'summary': '你朋友啱申請呢幾個'}, {'notable': [{'id': '0000000001', 'note': 'Harry 話呢個好'}]}, {'remarks': ['佢得一年經驗']}):
+        for decisions in ({'summary': '你朋友啱申請呢幾個'}, {'notable': [{'id': '0000000001', 'note': '你個情況啱申請'}]}, {'remarks': ['佢得一年經驗']}):
             with self.subTest(decisions), self.assertRaises(ValueError):
                 self.build(**decisions)
 

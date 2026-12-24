@@ -589,6 +589,11 @@ class WhatTheApplicantWants(unittest.TestCase):
 
 
 class WelfareConfig(unittest.TestCase):
+    def test_the_public_page_asks_search_engines_not_to_list_it(self):
+        # The page is for whoever is given its link, not for search results.
+        page = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
+        self.assertRegex(page, r'<meta name="robots" content="[^"]*noindex[^"]*nofollow')
+
     def test_every_source_is_https_on_its_own_host_with_what_its_collector_needs(self):
         sources, prefs = read_config(ROOT)
         self.assertEqual(prefs['profile'], 'welfare')

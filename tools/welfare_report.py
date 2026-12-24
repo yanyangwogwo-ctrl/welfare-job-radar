@@ -34,7 +34,7 @@ BOARDS = ('官方網站', 'JobsDB', 'CTgoodjobs', '明報 JUMP', '社聯職位�
 TELLING = re.compile(r'社工|社會工作|學位|文憑|經驗|工作地點|地點|地區|截止|輪班|通宵|留宿|合約|半職|兼職|薪|'
                      r'social work|degree|diploma|experience|location|contract|shift|salary', re.I)
 # The report goes on a public page: it describes posts, never the reader.
-PERSONAL = re.compile(r'朋友|Harry|洪恩|你個|佢得|佢有')
+PERSONAL = re.compile(r'朋友|你個|佢得|佢有')
 WEEKDAYS = '一二三四五六日'
 
 

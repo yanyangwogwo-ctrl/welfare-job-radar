@@ -5,7 +5,7 @@ missing_after_successes: 3
 suspicious_drop_ratio: 0.6
 stale_after_hours: 36
 # 「合適」嘅定義：要社工資格、學歷級別喺 levels 入面、必須年資唔超過 max_required_years、
-# 而且唔係管理／督導職級。朋友想睇埋文憑級就改做 [degree, diploma]。
+# 而且唔係管理／督導職級。只想計學位級就將 levels 改做 [degree]。
 welfare:
   # 文憑級（「社會工作文憑或以上」）有學位都申請得，所以一樣計做啱申請。
   levels: [degree, diploma]
