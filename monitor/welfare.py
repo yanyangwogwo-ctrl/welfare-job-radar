@@ -345,7 +345,8 @@ def collect_link_list(source: dict, client) -> Batch:
             if len(text) < 40:
                 raise CrawlError('詳情頁沒有可讀職位內文。')
             if job.get('title_pending'):
-                job['title'] = heading or next((line for line in text.splitlines() if not FORM_LABEL.match(line)), job['title'])[:120]
+                job['title'] = heading or next((line for line in text.splitlines()
+                                                if not FORM_LABEL.match(line) and not BEFORE_TITLE.match(line.strip())), job['title'])[:120]
             finish(job, text)
             mark_detail_success(client, job)
         except CrawlError as error:

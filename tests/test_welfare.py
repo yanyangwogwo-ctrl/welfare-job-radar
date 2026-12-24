@@ -539,6 +539,13 @@ class MoreSources(unittest.TestCase):
                            '<tr><td><a href="https://example.org/post/6">EN</a></td><td>Contract Social Worker, Tin Shui Wai</td></tr></table>')
         self.assertEqual([job['title'] for job in jobs], ['Contract Social Worker, Tin Shui Wai', '中心主任 (長者日間護理中心)'])
 
+    def test_a_title_read_from_the_advert_page_skips_a_language_badge_printed_first(self):
+        listing = '<ul><li><a href="https://example.org/post/7"><img alt=""></a></li></ul>'
+        detail = '<html><body><main><p>EN</p><p>Contract Social Worker, Tin Shui Wai</p><p>Registered Social Worker with a degree in social work. Casework and group work.</p></main></body></html>'
+        client = FakeClient(pages={'https://example.org/jobs': listing, 'https://example.org/post/7': detail})
+        jobs = collect(source(adapter='link_list', link_pattern=r'/post/\d+'), client).jobs
+        self.assertEqual([job['title'] for job in jobs], ['Contract Social Worker, Tin Shui Wai'])
+
     def test_only_the_vacancy_table_is_read_where_news_is_linked_the_same_way(self):
         # Richmond Fellowship links a table-tennis tournament with the same kind of address as its posts.
         page = ('<div class="news"><a href="https://example.org/post/9">慈善盃乒乓球公開賽</a></div>'
