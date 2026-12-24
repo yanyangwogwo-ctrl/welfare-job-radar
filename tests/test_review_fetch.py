@@ -104,6 +104,22 @@ class DetailCacheReviewTests(unittest.TestCase):
         client.mark_detail_success(job)
         return job
 
+    def test_a_changed_way_of_reading_adverts_discards_what_was_read_the_old_way(self):
+        # 24 Dec 2026: adverts stored with a site's menus in them stayed that way for a week after the fix.
+        previous = self.verified()
+        same = PublicClient(SOURCE)
+        same.set_previous_jobs([previous], NOW)
+        self.assertTrue(same.reuse_detail(listing()))
+        changed = PublicClient({**SOURCE, 'detail_version': 2})
+        changed.set_previous_jobs([previous], NOW)
+        job = listing()
+        self.assertFalse(changed.reuse_detail(job))
+        job.update(description='Read again, the new way.', match_text='Read again', detail_complete=True, status='open')
+        changed.mark_detail_success(job)
+        again = PublicClient({**SOURCE, 'detail_version': 2})
+        again.set_previous_jobs([job], NOW)
+        self.assertTrue(again.reuse_detail(listing()))
+
     def test_cache_preserves_original_verification_time_and_expanded_detail_title(self):
         previous = self.verified()
         client = PublicClient(SOURCE)

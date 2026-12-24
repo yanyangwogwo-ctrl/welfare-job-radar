@@ -161,11 +161,17 @@ class PublicClient:
         fingerprint = hashlib.sha256(json.dumps({key: job.get(key) for key in fields},
                                       sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         job['listing_fingerprint'] = fingerprint
+        # Raised in sites.yaml when the way a source's adverts are read changes,
+        # so text read the old way is fetched again instead of kept for a week.
+        version = str(self.source.get('detail_version', ''))
+        if version:
+            job['detail_version'] = version
         old = self.previous_jobs.get(job['id'], {})
         reusable = bool(old.get('detail_complete') and old.get('description')
                         and not old.get('detail_refresh_failed') and not old.get('source_closed')
                         and old.get('status') not in ('missing', 'closed')
-                        and old.get('listing_fingerprint') == fingerprint)
+                        and old.get('listing_fingerprint') == fingerprint
+                        and str(old.get('detail_version', '')) == version)
         try:
             verified = datetime.fromisoformat(old.get('detail_verified_at', ''))
             if verified.tzinfo is None:

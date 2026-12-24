@@ -282,7 +282,7 @@ def export(state: dict, sources: list[dict], prefs: dict, root: Path, now: str):
         'total_jobs': len(jobs),
     }
     # Internal hashes/outbox delivery data are not needed by the public UI.
-    private_fields = ('content_hash', 'match_text', 'eligible_new_notification', 'listing_fingerprint')
+    private_fields = ('content_hash', 'match_text', 'eligible_new_notification', 'listing_fingerprint', 'detail_version')
     public_jobs = [{k: v for k, v in job.items() if k not in private_fields} for job in jobs]
     today = datetime.fromisoformat(now).astimezone(ZoneInfo(prefs['timezone'])).date()
     cutoff = today - timedelta(days=PUBLIC_FEED_DAYS - 1)
