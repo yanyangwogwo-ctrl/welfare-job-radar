@@ -50,6 +50,24 @@ class Shortlist(unittest.TestCase):
             self.assertNotIn(hidden, text)
         self.assertIn('SOURCE m 手動機構 manual | https://manual.example/jobs', text)
 
+    def test_posts_already_in_the_last_report_are_marked_so_they_are_not_reported_twice(self):
+        old = post(1, title='社會工作員 (長者中心)', url='https://example.org/a')
+        fresh = post(2, title='社會工作員 (青少年中心)', url='https://example.org/b')
+        last = {'date': '2026-12-23', 'sections': [{'items': [
+            {'title': old['title'], 'url': old['url'], 'institution': old['institution'], 'source': ''},
+            {'title': '社工 II', 'url': 'https://jobs.example.com/1', 'institution': '某機構', 'source': 'CTgoodjobs'}]}]}
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / 'dist/data'
+            target.mkdir(parents=True)
+            (target / 'jobs.json').write_text(json.dumps(feed(old, fresh), ensure_ascii=False), encoding='utf-8')
+            (target / 'report.json').write_text(json.dumps(last, ensure_ascii=False), encoding='utf-8')
+            text = report.candidates(Path(folder), 7, 200, NOW)
+        lines = {line.split(']')[0][1:]: line for line in text.splitlines() if line.startswith('[')}
+        self.assertIn('上次已報', lines[report.short(old)])
+        self.assertNotIn('上次已報', lines[report.short(fresh)])
+        # Posts found by hand have no id; they are listed with their links so the writer can tell a repeat.
+        self.assertIn('CTgoodjobs｜某機構｜社工 II｜https://jobs.example.com/1', text)
+
     def test_posts_from_the_day_records_began_are_not_called_new(self):
         text = self.listing(post(1, first_seen='2026-12-29T23:00:00+00:00'))
         self.assertNotIn('今日新增', text)  # the only post is the baseline itself

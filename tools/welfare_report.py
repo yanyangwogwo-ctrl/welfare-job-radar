@@ -116,12 +116,25 @@ def source_lines(feed: dict) -> list[dict]:
     return rows
 
 
+def last_report(root: Path) -> dict:
+    """The report now on the site: what the reader has already been shown."""
+    try:
+        with (root / 'dist/data/report.json').open(encoding='utf-8') as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return {}
+
+
 def candidates(root: Path, days: int, limit: int, now=None) -> str:
     feed = load(root)
+    last = last_report(root)
+    shown = [item for section in last.get('sections', []) for item in section.get('items', [])]
+    reported = {(item.get('url'), item.get('title')) for item in shown}
     now = now or datetime.now(timezone.utc)
     today, since = now.astimezone(HKT).strftime('%Y-%m-%d'), (now.astimezone(HKT) - timedelta(days=days - 1)).strftime('%Y-%m-%d')
     start = baseline(feed)
     out = [f"DATA {feed['meta'].get('generated_at')} | NOW {now.astimezone(HKT):%Y-%m-%d %H:%M} HKT | posts since {since} | records begin {start.astimezone(HKT):%Y-%m-%d %H:%M}" if start else 'NO DATA']
+    out.append(f"LAST REPORT {last.get('date') or 'none'} | {len(shown)} posts")
     for row in source_lines(feed):
         out.append(f"SOURCE {row['id']} {row['name']} {row['status']} | {row['url']} | {row['errors']}")
     open_jobs = [job for job in feed['jobs'] if is_open(job, today) and job.get('role') == 'social-worker']
@@ -133,8 +146,9 @@ def candidates(root: Path, days: int, limit: int, now=None) -> str:
     }
     for name, jobs in groups.items():
         out.append(f'\n== {name}：{len(jobs)} 個')
-        for job in sorted(jobs, key=lambda j: (not new_today(j, now, start), j.get('deadline') or '9999', j['institution'])):
-            flags = ' '.join(flag for flag, on in (('今日新增', new_today(job, now, start)), ('快截止', closing_soon(job, now))) if on)
+        for job in sorted(jobs, key=lambda j: ((j['url'], j['title']) in reported, not new_today(j, now, start), j.get('deadline') or '9999', j['institution'])):
+            flags = ' '.join(flag for flag, on in (('今日新增', new_today(job, now, start)), ('快截止', closing_soon(job, now)),
+                                                    ('上次已報', (job['url'], job['title']) in reported)) if on)
             out.append(f"[{short(job)}] {flags} {job['institution']}｜{job['title']}"
                        f"{'｜' + job['reference'] if job.get('reference') else ''}\n    {describe(job)}｜截止 {job.get('deadline') or '未列'}"
                        f"｜出現 {effective_date(job)}\n    {job['url']}\n    {brief(job, limit)}")
@@ -142,6 +156,10 @@ def candidates(root: Path, days: int, limit: int, now=None) -> str:
     out.append(f'\n== C 其他社工職位（最近新出，唔符合條件）：{len(others)} 個')
     for job in sorted(others, key=lambda j: (j['institution'], j['title'])):
         out.append(f"[{short(job)}] {job['institution']}｜{job['title']}｜{describe(job)}｜截止 {job.get('deadline') or '未列'}")
+    by_hand = [item for item in shown if item.get('source')]
+    out.append(f"\n== 上次報告人手補查過嘅職位（再見到就唔使重複報，除非快截止）：{len(by_hand)} 個")
+    for item in by_hand:
+        out.append(f"{item['source']}｜{item.get('institution', '')}｜{item['title']}｜{item['url']}｜截止 {item.get('deadline') or '未列'}")
     return '\n'.join(out)
 
 
