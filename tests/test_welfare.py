@@ -496,6 +496,40 @@ class ThirdLiveRunRepairs(unittest.TestCase):
         self.assertEqual(client.requested, ['https://example.org/jobs', wanted_file])
 
 
+class WhatCountsAsASocialWorkPost(unittest.TestCase):
+    """A post is a social-work post when its title says so, when the applicant
+    must be a registered social worker, or when only a social-work
+    qualification will do. Being one acceptable subject among several is not enough."""
+
+    def is_social_work(self, title, body):
+        return judged(title, body)['role'] == 'social-worker'
+
+    def test_social_work_as_one_subject_in_a_list_is_not_a_social_work_post(self):
+        research = judged('Research Assistant (Ref: NH/RA)', 'Bachelor’s degree in Social Science, Psychology, Social Work, Health Science or related discipline')
+        self.assertEqual((research['role'], research['matches'], research['level']), ('other', False, None))
+        self.assertFalse(self.is_social_work('Assistant Manager (Patient Concern Service)', 'University Degree holder in Social Work or related discipline'))
+        self.assertFalse(self.is_social_work('項目主任', '持社會工作、心理學或輔導學位。'))
+        self.assertFalse(self.is_social_work('項目主任', '持社會工作或相關學科學位。'))
+
+    def test_a_preferred_qualification_or_someone_elses_registration_is_not_a_requirement(self):
+        self.assertFalse(self.is_social_work('Manager, Advocacy and Community Outreach',
+                                             'Bachelor’s degree in Social Work, Public Policy, Education or a related discipline\nRegistered Social Worker (RSW) qualification is highly preferred'))
+        self.assertFalse(self.is_social_work('數碼及社群連結主任', '按機構指引處理及記錄資料，高風險情況按程序交由註冊社工跟進'))
+        self.assertFalse(self.is_social_work('活動幹事', '中五程度，持社會工作文憑者優先。'))
+
+    def test_registration_or_a_social_work_qualification_alone_makes_a_social_work_post(self):
+        self.assertTrue(self.is_social_work('兒童發展經理 (兒童之家)(半職)', '持社會工作學士學位 ；具三年經驗'))
+        self.assertTrue(self.is_social_work('兒童及家庭發展服務主任', '社會工作學士，具5年幼兒童服務經驗。'))
+        self.assertTrue(self.is_social_work('計劃經理', '大學學位學歷。註冊社工或輔導員，具至少3年工作經驗。'))
+        self.assertTrue(self.is_social_work('Chief Officer', 'Registered Social Workers with Degree in Social Work, Master Degree is preferable'))
+        self.assertTrue(self.is_social_work('Services Manager 1', 'Degree holder of Social Work or Diploma of Social Work with at least 5 years of experience'))
+        self.assertTrue(self.is_social_work('服務主任', '註冊社工，持認可社會工作文憑，具相關經驗者優先。'))
+
+    def test_a_title_that_names_social_work_always_counts(self):
+        self.assertTrue(self.is_social_work('社會工作員', ''))
+        self.assertTrue(self.is_social_work('Social Worker', 'Bachelor’s degree in Social Work, Counselling or related discipline'))
+
+
 class WelfareConfig(unittest.TestCase):
     def test_every_source_is_https_on_its_own_host_with_what_its_collector_needs(self):
         sources, prefs = read_config(ROOT)

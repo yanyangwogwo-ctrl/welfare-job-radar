@@ -117,8 +117,6 @@ def evaluate(job: dict, prefs: dict) -> dict:
 # Agencies name their grades differently (ASWO, SW I, SW3, 社會工作員), so the
 # level is read from the stated qualification, never from the job title alone.
 SOCIAL_WORK_TITLE = re.compile(r'社工|社會工作|social\s*work|\baswo\b|\bswa\b|\brsw\b', re.I)
-SOCIAL_WORK_REQUIRED = re.compile(r'註冊社工|註冊社會工作者|registered social worker|\brsw\b|社會工作[^，。；\n]{0,8}(?:學位|文憑)|'
-                                  r'(?:degree|diploma)[^.\n;]{0,40}social work', re.I)
 DEGREE = re.compile(r'社會工作(?:學)?(?:學士)?學位|社會工作(?:學)?學士|社工(?:學)?(?:學士)?學位|社工(?:學)?學士|學位社工|(?:degree|bachelor)[^.\n;]{0,40}social work|'
                     r'social work[^.\n;]{0,25}degree|\baswo\b|助理社會工作主任', re.I)
 DIPLOMA = re.compile(r'社會工作[^，。；\n]{0,8}文憑|社工[^，。；\n]{0,4}文憑|文憑社工|副學士|高級文憑|(?:diploma|associate degree)[^.\n;]{0,40}social work|'
@@ -140,12 +138,50 @@ def years_in(fragment: str) -> list[int]:
 
 ALTERNATIVE = re.compile(r'或(?=[^，。；]{0,6}(?:持|擁有|具認可|社會工作|社工))|\bor\b(?=[^.;]{0,30}(?:diploma|degree|social work))', re.I)
 NOT_A_SOCIAL_WORK_DIPLOMA = re.compile(r'中學文憑(?:考試)?|diploma of secondary education|hkdse', re.I)
+# What makes a post a social-work post when its title does not say so: the
+# applicant must be a registered social worker, or must hold a social-work
+# qualification and no other subject would do.
+REGISTERED = re.compile(r'註冊社工|註冊社會工作(?:者|員)|registered social workers?|\brsw\b', re.I)
+SOMEONE_ELSE = re.compile(r'(?:交由|轉介(?:予|給|至)?|協助|配合|督導下|supervision of(?: a| the)?|refer(?:red)? to(?: a| the)?|assist(?:ing)?(?: a| the)?)\s*$', re.I)
+SOCIAL_WORK_QUALIFICATION = re.compile(r'社會工作[^,。;\n]{0,8}(?:學位|文憑|學士)|社工[^,。;\n]{0,4}(?:學位|文憑|學士)|'
+                                       r'(?:degree|diploma|bachelor)[^.\n;]{0,40}social work|social work[^.\n;]{0,25}(?:degree|diploma)', re.I)
+ANY_RELATED_SUBJECT = re.compile(r'(?:related|relevant) (?:discipline|field|subject|area|stud)|相關(?:學科|科目|學系|範疇|專業|學位|學歷)|其他相關', re.I)
+SUBJECT_LIST = re.compile(r'social work\s*(?:,|/|\bor\b)\s*(?!(?:Diploma|Higher|Associate|Degree|Bachelor|Master|Post|Registered|RSW)\b)[A-Z][a-z]+|'
+                          r'[A-Z][a-z]+\s*(?:,|/|\bor\b)\s*social work|'
+                          r'社會工作\s*[、/或及]\s*(?!文憑|學位|學士|副學士|高級文憑|同等)[\u4e00-\u9fff]{2}|[\u4e00-\u9fff]{2}\s*[、/]\s*社會工作')
 
 
 def qualification_text(job: dict) -> str:
     text = unicodedata.normalize('NFKC', job['title'] + '\n' + (job.get('match_text') or job.get('description') or ''))
     text = NOT_A_SOCIAL_WORK_DIPLOMA.sub('', text)
     return re.sub(r'或以上|或同等學歷|或同等|or above|or equivalent', '', text, flags=re.I)
+
+
+def only_preferred(clause: str) -> bool:
+    return bool(PREFERRED.search(clause) and not MANDATORY.search(clause))
+
+
+def clause_at(sentence: str, position: int) -> str:
+    start = max(sentence.rfind(',', 0, position), sentence.rfind('、', 0, position)) + 1
+    ends = [found for found in (sentence.find(',', position), sentence.find('、', position)) if found != -1]
+    return sentence[start:min(ends) if ends else len(sentence)]
+
+
+def requires_social_work(text: str) -> bool:
+    """True when the advertisement asks the applicant for social-work
+    registration, or for a social-work qualification specifically. A degree in
+    'Social Science, Psychology, Social Work or related discipline', a
+    qualification that is only preferred, and a mention of the registered
+    social worker someone else is, do not make a social-work post."""
+    for sentence in re.split(r'[。;\n]|\.\s', text):
+        for hit in REGISTERED.finditer(sentence):
+            if not SOMEONE_ELSE.search(sentence[:hit.start()]) and not only_preferred(clause_at(sentence, hit.start())):
+                return True
+        hit = SOCIAL_WORK_QUALIFICATION.search(sentence)
+        if hit and not ANY_RELATED_SUBJECT.search(sentence) and not SUBJECT_LIST.search(sentence) \
+                and not only_preferred(clause_at(sentence, hit.start())):
+            return True
+    return False
 
 
 def stated_years(fragment: str) -> int:
@@ -178,7 +214,7 @@ def evaluate_welfare(job: dict, prefs: dict) -> dict:
     body = job.get('match_text') or job.get('description') or ''
     text = qualification_text(job)
     rule = prefs.get('welfare', {})
-    is_social_work = bool(SOCIAL_WORK_TITLE.search(job['title']) or SOCIAL_WORK_REQUIRED.search(text))
+    is_social_work = bool(SOCIAL_WORK_TITLE.search(job['title']) or requires_social_work(text))
     degree, diploma = DEGREE.search(text), DIPLOMA.search(text)
     if degree and diploma:
         # 'Diploma with N years, or degree' is a degree-level post; 'diploma or above' is not.
