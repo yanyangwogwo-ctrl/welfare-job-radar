@@ -247,7 +247,9 @@ def evaluate_welfare(job: dict, prefs: dict) -> dict:
             and (years or 0) <= int(rule.get('max_required_years', 2)))
     # Settings the applicant would rather avoid: still a fit, but marked and ranked lower.
     avoided = [item for item in rule.get('less_preferred', []) if is_social_work and (
-        re.search(item['title'], job['title'], re.I) or (item.get('text') and re.search(item['text'], job['title'] + '\n' + body, re.I)))]
+        re.search(item['title'], job['title'], re.I) or (item.get('text') and re.search(item['text'], job['title'] + '\n' + body, re.I))
+        # An organisation whose whole work is one such setting: its adverts seldom spell the setting out.
+        or (item.get('institution') and re.search(item['institution'], job.get('institution') or '')))]
     for item in avoided:
         tags.append({'id': 'less-' + item['id'], 'label': '非首選：' + item['label']})
     excluded = any(contains(text, term) for term in prefs.get('notifications', {}).get('exclude', []))

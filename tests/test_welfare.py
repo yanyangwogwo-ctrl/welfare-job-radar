@@ -681,6 +681,27 @@ class WhatTheApplicantWants(unittest.TestCase):
             with self.subTest(body[-14:]):
                 self.assertEqual(self.judge('社會工作員', body)['required_years'], years)
 
+    def test_rehabilitation_posts_are_marked_not_preferred(self):
+        # 25 Dec 2026: services for people with disabilities, however the advert names them.
+        adverts = [('社會工作員', '康復服務科\n持認可社會工作學位，須為註冊社工。', None),
+                   ('社會工作員 – 到校學前康復服務', '持認可社會工作學士學位，需為註冊社工。', None),
+                   ('社會工作員', '深水埗區殘疾人士地區支援中心\n持認可社會工作學位，須為註冊社工，負責個案管理。', None),
+                   ('社會工作助理 (成人服務)', '持認可社會工作文憑，須為註冊社工。', '香港耀能協會'),
+                   ('Social Worker (DAC)', 'Registered Social Worker with a degree in social work.', '香港盲人輔導會')]
+        for title, body, institution in adverts:
+            with self.subTest(title + (institution or '')):
+                job = {'title': title, 'match_text': body, 'description': body, **({'institution': institution} if institution else {})}
+                _, prefs = read_config(ROOT)
+                self.assertIn('非首選：復康', [tag['label'] for tag in evaluate(job, prefs)['subjects']])
+
+    def test_wanting_rehabilitation_experience_or_serving_mental_wellness_does_not_make_a_rehabilitation_post(self):
+        for body in ('長者地區中心\n持認可社會工作學位，須為註冊社工。具復康服務經驗者優先。',
+                     '精神健康綜合社區中心\n持認可社會工作學位，須為註冊社工，負責精神健康推廣及個案工作。',
+                     # Seen on the first pass over real adverts: an interest in, or experience of, such work is not the post's own setting.
+                     '精神健康推廣大使培訓先導計劃\n持認可社會工作文憑之註冊社工\n有精神復康工作及推行大型計劃經驗者優先。'):
+            with self.subTest(body[:8]):
+                self.assertNotIn('非首選：復康', [tag['label'] for tag in self.judge('社會工作員', body)['subjects']])
+
     def test_overnight_duty_in_the_text_marks_a_residential_post(self):
         result = self.judge('社會工作員', '註冊社工，持認可社會工作文憑。需輪班工作，包括通宵更。')
         self.assertIn('非首選：院舍', [tag['label'] for tag in result['subjects']])
