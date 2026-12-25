@@ -24,7 +24,7 @@ welfare:
        institution: '^(?:協康會|匡智會|扶康會|香港耀能協會|香港盲人輔導會|香港復康會|基督教懷智服務處|香港聾人福利促進會|香港傷殘青年協會|新生精神康復會|利民會|香港心理衞生會)$'}
     - {id: remote, label: 偏遠地區, title: '長洲|坪洲|南丫|大澳|梅窩|離島|Cheung Chau|Peng Chau|Lamma|Tai O|Mui Wo',
        text: '工作地點[^\n]{0,12}(?:長洲|坪洲|南丫島|大澳|梅窩)|(?:長洲|坪洲|南丫島|大澳|梅窩)[^\n]{0,6}(?:工作|中心|單位)'}
-  senior_titles: '中心主任|服務主任|單位主任|副主任|社工職級|院長|經理|督導|隊長|高級|總監|senior|manager|supervisor|team leader|in-charge|director|chief'
+  senior_titles: '中心主任|(?<!助理社會)服務主任|單位主任|副主任|社工職級|院長|經理|督導|隊長|高級|總監|senior|manager|supervisor|team leader|in-charge|director|chief'
   # 服務範疇標籤，只用嚟篩選，唔影響「合適」判斷。
   service_areas:
     - {id: elderly, label: 長者, weight: 50, terms: [長者, 安老, 護老, 照顧者, elderly, ageing, carer]}

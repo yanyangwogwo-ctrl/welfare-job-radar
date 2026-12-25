@@ -40,7 +40,10 @@ def describe(url: str, reply, show: int):
 
     def links(tree):
         found = [(' '.join(a.get_text(' ', strip=True).split())[:44], a['href']) for a in tree.select('a[href]')]
-        return found, list(dict.fromkeys(f'{text} -> {href}' if text else href for text, href in found if wanted.search(href) or wanted.search(text)))
+        named = re.compile(r'職位|招聘|空缺|誠聘|聘請|career|vacanc|recruit|\bjobs?\b', re.I)
+        hits = [(text, href) for text, href in found if wanted.search(href) or wanted.search(text)]
+        hits.sort(key=lambda hit: 0 if named.search(hit[0]) else 1)  # links that say 'vacancies' before links that merely look like it
+        return found, list(dict.fromkeys(f'{text} -> {href}' if text else href for text, href in hits))
     everywhere, in_menus = links(soup)
     # The page without its menus, so what is printed is the content a collector would work on.
     for tag in soup.select('script, style, noscript, header, nav, footer, aside, .menu, .breadcrumb'):
@@ -50,6 +53,8 @@ def describe(url: str, reply, show: int):
     print(f"     title: {(soup.title.get_text(strip=True) if soup.title else '')[:80]} | links {len(everywhere)}, in content {len(anchors)}, job-like {len(jobs)} | data scripts: {dict(list(scripts.items())[:4])}")
     for href in jobs[:14]:
         print('     href', href[:200])
+    if show <= 100:
+        return  # a first look at a home page: only where its vacancies page is
     sizes = {css: len(node.get_text(' ', strip=True)) for css in ('main', 'article', '[role=main]', '#content', '.content', '#main', '.main', '.container', 'body')
              for node in [soup.select_one(css)] if node}
     heads = [f"{tag.name}:{' '.join(tag.get_text(' ', strip=True).split())[:28]}" for tag in soup.select('h1, h2, h3, h4, h5, strong, b')][:26]

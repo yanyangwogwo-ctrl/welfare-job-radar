@@ -348,7 +348,11 @@ def collect_link_list(source: dict, client) -> Batch:
         job = record(source, title or PLACEHOLDER_TITLE, item['url'], posted_date=item['posted'], detail_complete=False)
         job['url'] = item['read'] or item['url']  # same post, but the page that carries the text
         job['title_pending'] = from_detail or not title
-        apply_deadline(job, 'Closing date: ' + item['extra'])
+        if source.get('list_date') == 'posted':
+            # This list prints when each post went up, after its title; that is not a closing date.
+            job['posted_date'] = job.get('posted_date') or parse_date(tight_dates(item['extra']))
+        else:
+            apply_deadline(job, 'Closing date: ' + item['extra'])
         result.jobs.append(job)
     # Social-work titles first, so a per-run request allowance is spent on them.
     result.jobs.sort(key=lambda job: 0 if SOCIAL_WORK_LINE.search(job['title']) else 1)
@@ -604,7 +608,8 @@ def collect_bulletin(source: dict, client) -> Batch:
 
 def page_posts_text(source: dict, page: str) -> str:
     soup = soup_of(page)
-    headings = soup.select('h2, h3, h4, h5')
+    # Most sites print each post under a second- to fifth-level heading; a source can say otherwise.
+    headings = soup.select(source.get('heading_tags') or 'h2, h3, h4, h5')
     if len(headings) >= 3 and not source.get('title_must_match'):
         # The page marks each post up as a heading; use that instead of guessing from the text.
         for node in headings:

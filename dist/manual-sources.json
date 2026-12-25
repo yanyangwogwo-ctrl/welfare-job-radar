@@ -57,7 +57,7 @@
   "name": "香港基督教女青年會",
   "url": "https://www.ywca.org.hk/join-us/career",
   "page": "招聘頁",
-  "why": "網站暫停維修中"
+  "why": "網站有防機械人檢查，程式讀唔到"
  },
  {
   "name": "香港青年協會",
@@ -154,5 +154,53 @@
   "url": "https://cubc.org.hk/",
   "page": "機構首頁",
   "why": "網站搵唔到招聘頁"
+ },
+ {
+  "name": "香港善導會",
+  "url": "https://sidebyside.org.hk/zh-hant/",
+  "page": "機構首頁",
+  "why": "網站拒絕程式讀取"
+ },
+ {
+  "name": "基督教勵行會",
+  "url": "https://www.christian-action.org.hk/",
+  "page": "機構首頁",
+  "why": "網站拒絕程式讀取"
+ },
+ {
+  "name": "香港紅十字會",
+  "url": "https://www.redcross.org.hk/",
+  "page": "機構首頁",
+  "why": "網站要求瀏覽器驗證，程式讀唔到"
+ },
+ {
+  "name": "西貢區社區中心",
+  "url": "https://www.skdcc.org/support_us.php?wid=12",
+  "page": "招聘頁",
+  "why": "網站拒絕程式讀取"
+ },
+ {
+  "name": "新界婦孺福利會",
+  "url": "https://www.ntwjwa.org.hk/careers-jobs",
+  "page": "招聘頁",
+  "why": "職位列表要用瀏覽器先顯示到"
+ },
+ {
+  "name": "中國基督教播道會社會服務",
+  "url": "https://www.ess.org.hk/%e8%81%b7%e4%bd%8d%e7%a9%ba%e7%bc%ba/",
+  "page": "招聘頁",
+  "why": "頁面仲有 2022 年嘅截止日期，似乎冇更新，暫時未加入"
+ },
+ {
+  "name": "元朗大會堂",
+  "url": "https://www.ylth.org/",
+  "page": "機構首頁",
+  "why": "網站嘅自動讀取規則確認唔到，所以冇讀"
+ },
+ {
+  "name": "竹園區神召會",
+  "url": "https://www.pchk.org.hk/",
+  "page": "機構首頁",
+  "why": "網站拒絕程式讀取"
  }
 ]
