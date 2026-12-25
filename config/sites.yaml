@@ -92,51 +92,33 @@ sources:
    url: 'https://www.hkcs.org/tc/career', link_pattern: 'hkcs\.org/tc/career/.+',
    max_detail_fetches: 30, body_between: ['主内容開始', '網頁地圖'], day_first: true, detail_version: 4,
    allowed_hosts: [www.hkcs.org, hkcs.org], notes: 約 30 個職位，每個職位一頁；職位頁連選單同頁尾一齊印，只取中間嘅廣告內文。}
-- {id: x-aka, institution: 香港仔坊會, name: 香港仔坊會（試讀）, group: x-aka, adapter: link_list, enabled: true,
-   url: 'https://www.aka.org.hk/vacancies/', link_pattern: 'ZZZ', 
+- {id: x-aka, institution: 香港仔坊會, name: 香港仔坊會職位空缺, group: x-aka, adapter: page_posts, enabled: true,
+   url: 'https://www.aka.org.hk/vacancies/',
    allowed_hosts: [www.aka.org.hk, aka.org.hk], notes: 試讀。}
-- {id: x-hkpa, institution: 香港遊樂場協會, name: 香港遊樂場協會（試讀）, group: x-hkpa, adapter: link_list, enabled: true,
-   url: 'https://www.hkpa.hk/', link_pattern: 'ZZZ', fetch_intermediate_hosts: [www.hkpa.hk], 
-   allowed_hosts: [www.hkpa.hk, hkpa.hk], notes: 試讀。}
-- {id: x-ttm, institution: 基督教香港崇真會社會服務部, name: 基督教香港崇真會社會服務部（試讀）, group: x-ttm, adapter: link_list, enabled: true,
-   url: 'https://web.ttmssd.org/', link_pattern: 'ZZZ', 
-   allowed_hosts: [web.ttmssd.org], notes: 試讀。}
-- {id: x-stewards, institution: 香港神託會, name: 香港神託會（試讀）, group: x-stewards, adapter: link_list, enabled: true,
-   url: 'https://www.stewards.hk/recruitment', link_pattern: 'ZZZ', 
-   allowed_hosts: [www.stewards.hk, stewards.hk], notes: 試讀。}
-- {id: x-mevcc, institution: 循道愛華村服務中心, name: 循道愛華村服務中心（試讀）, group: x-mevcc, adapter: link_list, enabled: true,
-   url: 'https://mevcc.hk/', link_pattern: 'ZZZ', 
-   allowed_hosts: [mevcc.hk], notes: 試讀。}
-- {id: x-cubc, institution: 基督教協基會, name: 基督教協基會（試讀）, group: x-cubc, adapter: link_list, enabled: true,
-   url: 'https://cubc.org.hk/', link_pattern: 'ZZZ', 
-   allowed_hosts: [cubc.org.hk], notes: 試讀。}
-- {id: x-women, institution: 香港婦女中心協會, name: 香港婦女中心協會（試讀）, group: x-women, adapter: link_list, enabled: true,
-   url: 'https://womencentre.org.hk/zh-hant/about_us/vacancies/', link_pattern: 'ZZZ', 
-   allowed_hosts: [womencentre.org.hk, www.womencentre.org.hk], notes: 試讀。}
-- {id: x-harmony, institution: 和諧之家, name: 和諧之家（試讀）, group: x-harmony, adapter: link_list, enabled: true,
-   url: 'https://www.harmonyhousehk.org/chi/join_us/job-vacancy/', link_pattern: 'ZZZ', 
+- {id: x-harmony, institution: 和諧之家, name: 和諧之家職位空缺, group: x-harmony, adapter: page_posts, enabled: true,
+   url: 'https://www.harmonyhousehk.org/chi/join_us/job-vacancy/',
    allowed_hosts: [www.harmonyhousehk.org, harmonyhousehk.org], notes: 試讀。}
-- {id: x-aca, institution: 防止虐待兒童會, name: 防止虐待兒童會（試讀）, group: x-aca, adapter: link_list, enabled: true,
-   url: 'https://www.aca.org.hk/tc/job', link_pattern: 'ZZZ', 
-   allowed_hosts: [www.aca.org.hk, aca.org.hk], notes: 試讀。}
-- {id: x-nha, institution: 新家園協會, name: 新家園協會（試讀）, group: x-nha, adapter: link_list, enabled: true,
-   url: 'https://nha.org.hk/', link_pattern: 'ZZZ', 
-   allowed_hosts: [nha.org.hk], notes: 試讀。}
-- {id: x-soco, institution: 香港社區組織協會, name: 香港社區組織協會（試讀）, group: x-soco, adapter: link_list, enabled: true,
-   url: 'https://soco.org.hk/friends-of-soco/job-vacancies/', link_pattern: 'ZZZ', 
-   allowed_hosts: [soco.org.hk, www.soco.org.hk], notes: 試讀。}
-- {id: x-ktmss, institution: 循道衛理觀塘社會服務處, name: 循道衛理觀塘社會服務處（試讀）, group: x-ktmss, adapter: link_list, enabled: true,
-   url: 'https://ktmss.org.hk/job-vacancy', link_pattern: 'ZZZ', 
-   allowed_hosts: [ktmss.org.hk, www.ktmss.org.hk], notes: 試讀。}
-- {id: x-mc, institution: 母親的抉擇, name: 母親的抉擇（試讀）, group: x-mc, adapter: link_list, enabled: true,
-   url: 'https://www.motherschoice.org/take-action/join-our-team/', link_pattern: 'ZZZ', fetch_intermediate_hosts: [www.motherschoice.org], 
-   allowed_hosts: [www.motherschoice.org, motherschoice.org], notes: 試讀。}
-- {id: x-ucn, institution: 基督教聯合那打素社康服務, name: 基督教聯合那打素社康服務（試讀）, group: x-ucn, adapter: link_list, enabled: true,
-   url: 'https://www.ucn.org.hk/zh-hant/join-ucn/', link_pattern: 'ZZZ', 
-   allowed_hosts: [www.ucn.org.hk, ucn.org.hk], notes: 試讀。}
-- {id: x-wwc, institution: 香港東區婦女福利會, name: 香港東區婦女福利會（試讀）, group: x-wwc, adapter: link_list, enabled: true,
-   url: 'https://wwcedhk.org.hk/join/', link_pattern: 'ZZZ', 
-   allowed_hosts: [wwcedhk.org.hk], notes: 試讀。}
-- {id: x-isshk, institution: 香港國際社會服務社, name: 香港國際社會服務社（試讀）, group: x-isshk, adapter: link_list, enabled: true,
-   url: 'https://www.isshk.org/zh-hant/career/', link_pattern: '/zh-hant/career/detail/\d+', 
+- {id: x-mc, institution: 母親的抉擇, name: 母親的抉擇職位空缺, group: x-mc, adapter: link_list, enabled: true,
+   url: 'https://www.motherschoice.org/take-action/join-our-team/', link_pattern: 'motherschoice\.org/app/uploads/.+\.pdf$',
+   allowed_hosts: [www.motherschoice.org, motherschoice.org], fetch_intermediate_hosts: [www.motherschoice.org], notes: 試讀。}
+- {id: x-isshk, institution: 香港國際社會服務社, name: 國際社會服務社職位空缺, group: x-isshk, adapter: link_list, enabled: true,
+   url: 'https://www.isshk.org/zh-hant/career/', link_pattern: '/zh-hant/career/detail/\d+', day_first: true,
    allowed_hosts: [www.isshk.org, isshk.org], notes: 試讀。}
+- {id: x-ttm, institution: 基督教香港崇真會社會服務部, name: 基督教香港崇真會社會服務部（試讀）, group: x-ttm, adapter: link_list, enabled: true,
+   url: 'https://web.ttmssd.org/recruitment', link_pattern: 'ZZZ',
+   allowed_hosts: [web.ttmssd.org], notes: 試讀。}
+- {id: x-women, institution: 香港婦女中心協會, name: 香港婦女中心協會（試讀）, group: x-women, adapter: link_list, enabled: true,
+   url: 'https://womencentre.org.hk/zh-hant/about_us/vacancies/', link_pattern: 'ZZZ',
+   allowed_hosts: [womencentre.org.hk, www.womencentre.org.hk], notes: 試讀。}
+- {id: x-aca, institution: 防止虐待兒童會, name: 防止虐待兒童會（試讀）, group: x-aca, adapter: link_list, enabled: true,
+   url: 'https://www.aca.org.hk/tc/job', link_pattern: 'ZZZ',
+   allowed_hosts: [www.aca.org.hk, aca.org.hk], notes: 試讀。}
+- {id: x-soco, institution: 香港社區組織協會, name: 香港社區組織協會（試讀）, group: x-soco, adapter: link_list, enabled: true,
+   url: 'https://soco.org.hk/friends-of-soco/job-vacancies/', link_pattern: 'ZZZ',
+   allowed_hosts: [soco.org.hk, www.soco.org.hk], notes: 試讀。}
+- {id: x-ucn, institution: 基督教聯合那打素社康服務, name: 基督教聯合那打素社康服務（試讀）, group: x-ucn, adapter: link_list, enabled: true,
+   url: 'https://www.ucn.org.hk/zh-hant/join-ucn/', link_pattern: 'ZZZ',
+   allowed_hosts: [www.ucn.org.hk, ucn.org.hk], notes: 試讀。}
+- {id: x-cubc, institution: 基督教協基會, name: 基督教協基會（試讀）, group: x-cubc, adapter: link_list, enabled: true,
+   url: 'https://cubc.org.hk/', link_pattern: 'ZZZ',
+   allowed_hosts: [cubc.org.hk], notes: 試讀。}
