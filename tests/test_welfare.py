@@ -694,11 +694,30 @@ class WhatTheApplicantWants(unittest.TestCase):
                 _, prefs = read_config(ROOT)
                 self.assertIn('非首選：復康', [tag['label'] for tag in evaluate(job, prefs)['subjects']])
 
-    def test_wanting_rehabilitation_experience_or_serving_mental_wellness_does_not_make_a_rehabilitation_post(self):
+    def test_mental_health_services_count_as_rehabilitation(self):
+        # 25 Dec 2026, later the same day: mental-health services are not preferred either.
+        adverts = [('社會工作員', '精神健康綜合社區中心\n持認可社會工作學位，須為註冊社工，負責精神健康推廣及個案工作。', None),
+                   ('社工', '統籌及推行「精神健康推廣大使培訓先導計劃」；培訓和動員精神健康推廣大使\n社工學士學歷或以上；具精神復康工作經驗者優先', None),
+                   ('社工', '為地區受精神及情緒困擾的成人及其家屬提供個案支援及外展探訪\n社工學士學歷或以上。', None),
+                   ('社會工作員 (精神健康服務)', '持認可社會工作學位，須為註冊社工。', None),
+                   ('計劃主任', '持社會工作學位或以上之註冊社工\n負責策劃及推行長者計劃', '利民會'),
+                   ('助理社會工作主任', '註冊社工，持認可社會工作學士學位。', '新生精神康復會'),
+                   ('助理社會工作主任', '註冊社工，持認可社會工作學士學位。', '香港心理衞生會')]
+        for title, body, institution in adverts:
+            with self.subTest(title + body[:6] + (institution or '')):
+                job = {'title': title, 'match_text': body, 'description': body, **({'institution': institution} if institution else {})}
+                _, prefs = read_config(ROOT)
+                self.assertIn('非首選：復康', [tag['label'] for tag in evaluate(job, prefs)['subjects']])
+
+    def test_wanting_such_experience_or_promoting_wellness_among_other_work_does_not_make_a_rehabilitation_post(self):
+        # An interest in, or experience of, such work is not the post's own setting; nor is a centre for
+        # young people, children or older people that also promotes mental wellness.
         for body in ('長者地區中心\n持認可社會工作學位，須為註冊社工。具復康服務經驗者優先。',
-                     '精神健康綜合社區中心\n持認可社會工作學位，須為註冊社工，負責精神健康推廣及個案工作。',
-                     # Seen on the first pass over real adverts: an interest in, or experience of, such work is not the post's own setting.
-                     '精神健康推廣大使培訓先導計劃\n持認可社會工作文憑之註冊社工\n有精神復康工作及推行大型計劃經驗者優先。'):
+                     '家居照顧及支援服務隊\n持認可社工學士學位，須為註冊社工。具精神健康或健康服務經驗優先。',
+                     '長者鄰舍中心\n持認可社會工作學位，須為註冊社工。具精神健康服務相關經驗者優先。',
+                     '青少年綜合服務中心\n持認可社會工作文憑之註冊社工\n推動社區各服務焦點，當中包括推廣精神健康、生涯發展及義工發展',
+                     '幼兒服務科\n註冊社會工作者，持認可社會工作文憑或以上學歷\n協助推行社區情緒健康支援計劃',
+                     '青年外展隊\n持認可社會工作學位，須為註冊社工。具青少年服務、精神健康、運動相關經驗優先。'):
             with self.subTest(body[:8]):
                 self.assertNotIn('非首選：復康', [tag['label'] for tag in self.judge('社會工作員', body)['subjects']])
 

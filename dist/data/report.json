@@ -6,8 +6,8 @@
  "headline": "今日冇新職位；13 個職位今日或聽日截止，另補報之前未逐個列出嘅職位",
  "summary": "雷達今日冇讀到新職位。今日報嘅係三類：今日（12 月 25 日）同聽日截止嘅提醒；12 月 24 日第一份報告未逐個列出嘅職位；喺 JobsDB 補查到、機構網站讀唔到嘅職位（聖公會福利協會等）。次序：學位級先，文憑級其次，未讀到全文嘅排最後；每一級入面，快截止嘅排最先。",
  "counts": {
-  "notable": 50,
-  "less": 22,
+  "notable": 49,
+  "less": 23,
   "other": 1,
   "new_today": 0,
   "closing_soon": 13
@@ -34,24 +34,6 @@
      "tags": [],
      "note": "今日截止。沙田，綜合青少年服務：課餘託管、地區同入校服務，個案輔導、小組同活動；要輪值同外勤。",
      "reported_on": "2026-12-24"
-    },
-    {
-     "id": "8f4feb89b4921aec68ed3747",
-     "institution": "香港心理衞生會",
-     "title": "助理社會工作主任 (ASWO)",
-     "url": "https://www.mhahk.org.hk/zh/recruitment/",
-     "reference": "",
-     "source": "",
-     "level": "學位級",
-     "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "兩個空缺：精神健康綜合社區中心（觀塘）；賽馬會「順孕無憂」支援計劃項目主任。廣告冇寫年資要求。官方頁寫 12 月 31 日或之前申請。",
-     "reported_on": null
     },
     {
      "id": "b7d3eb81be97226907457e26",
@@ -908,7 +890,7 @@
   },
   {
    "id": "less",
-   "title": "非首選（院舍、學校社工、復康、偏遠地區）",
+   "title": "非首選（院舍、學校社工、復康及精神健康、偏遠地區）",
    "items": [
     {
      "id": "368898461251695bb7323a39",
@@ -1120,6 +1102,26 @@
       "非首選：復康"
      ],
      "note": "九龍，到校學前康復服務：發展校本支援同升小銜接嘅家長支援，推行 SEN 學童及親子小組；要週六返工。要最少兩年學前復康或者小學駐校經驗。",
+     "reported_on": null
+    },
+    {
+     "id": "8f4feb89b4921aec68ed3747",
+     "institution": "香港心理衞生會",
+     "title": "助理社會工作主任 (ASWO)",
+     "url": "https://www.mhahk.org.hk/zh/recruitment/",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "兩個空缺：精神健康綜合社區中心（觀塘）；賽馬會「順孕無憂」支援計劃項目主任。廣告冇寫年資要求。官方頁寫 12 月 31 日或之前申請。",
      "reported_on": null
     },
     {
@@ -1611,10 +1613,12 @@
      "listed_basis": "posted",
      "new_today": false,
      "closing_soon": false,
-     "tags": [],
+     "tags": [
+      "非首選：復康"
+     ],
      "note": "中西區，「賽馬會樂齡同行計劃」同長者精神健康服務：個案輔導、治療小組。只睇到求職網列表嘅摘要，年資同截止日要開廣告睇。",
      "reported_on": null,
-     "group": "notable"
+     "group": "less"
     },
     {
      "institution": "香港小童群益會",
@@ -1745,10 +1749,12 @@
      "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
-     "tags": [],
+     "tags": [
+      "非首選：復康"
+     ],
      "note": "黃大仙，「賽馬會樂齡同行計劃」：管理同推行計劃、督導員工、訓練朋輩大使；合約制。三年精神健康或長者服務同項目管理經驗優先。",
      "reported_on": null,
-     "group": "notable",
+     "group": "less",
      "id": "fd8d50caea7bc54f1f1c3a0b"
     },
     {
@@ -1764,10 +1770,12 @@
      "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
-     "tags": [],
+     "tags": [
+      "非首選：復康"
+     ],
      "note": "精神健康推廣大使培訓先導計劃，灣仔、東區及葵青；精神復康經驗優先。",
      "reported_on": null,
-     "group": "notable",
+     "group": "less",
      "id": "12254f7afe9d2b570ff49125"
     },
     {
@@ -1783,10 +1791,12 @@
      "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
-     "tags": [],
+     "tags": [
+      "非首選：復康"
+     ],
      "note": "葵青，精神健康個案支援同外展探訪；三年經驗優先。",
      "reported_on": null,
-     "group": "notable",
+     "group": "less",
      "id": "a30ebc64655ea205ca78dcec"
     },
     {
@@ -1957,10 +1967,12 @@
      "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
-     "tags": [],
+     "tags": [
+      "非首選：復康"
+     ],
      "note": "柴灣，具時限計劃：協助推行「精神健康推廣大使培訓先導計劃」；合約制。有精神復康同大型計劃經驗優先。",
      "reported_on": null,
-     "group": "notable",
+     "group": "less",
      "id": "42e5818a5ba84b280bea0344"
     },
     {

@@ -29,7 +29,7 @@ from urllib.parse import urlsplit
 
 HKT = timezone(timedelta(hours=8))
 LEVELS = {'degree': '學位級', 'diploma': '文憑或以上', 'unknown': '學歷未列明'}
-SECTIONS = [('notable', '值得留意'), ('less', '非首選（院舍、學校社工、復康、偏遠地區）'), ('other', '其他社工職位')]
+SECTIONS = [('notable', '值得留意'), ('less', '非首選（院舍、學校社工、復康及精神健康、偏遠地區）'), ('other', '其他社工職位')]
 BOARDS = ('官方網站', 'JobsDB', 'CTgoodjobs', '明報 JUMP', '社聯職位板')
 TELLING = re.compile(r'社工|社會工作|學位|文憑|經驗|工作地點|地點|地區|截止|輪班|通宵|留宿|合約|半職|兼職|薪|'
                      r'social work|degree|diploma|experience|location|contract|shift|salary', re.I)
