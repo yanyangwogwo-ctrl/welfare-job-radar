@@ -6,8 +6,8 @@
  "headline": "今日冇新職位；13 個職位今日或聽日截止，另補報之前未逐個列出嘅職位",
  "summary": "雷達今日冇讀到新職位。今日報嘅係三類：今日（12 月 25 日）同聽日截止嘅提醒；12 月 24 日第一份報告未逐個列出嘅職位；喺 JobsDB 補查到、機構網站讀唔到嘅職位（聖公會福利協會等）。次序：學位級先，文憑級其次，未讀到全文嘅排最後；每一級入面，快截止嘅排最先。",
  "counts": {
-  "notable": 65,
-  "less": 7,
+  "notable": 50,
+  "less": 22,
   "other": 1,
   "new_today": 0,
   "closing_soon": 13
@@ -17,24 +17,6 @@
    "id": "notable",
    "title": "值得留意",
    "items": [
-    {
-     "id": "662c26f66c26eb50a86319bc",
-     "institution": "保良局",
-     "title": "社會工作員",
-     "url": "https://www.poleungkuk.org.hk/career/2026-12-25/sw5-dsc-st3",
-     "reference": "SW5-DSC-ST",
-     "source": "",
-     "level": "學位級",
-     "years": "冇年資要求",
-     "deadline": "2026-12-25",
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": true,
-     "tags": [],
-     "note": "今日截止。沙田，康復服務科：照顧者同社區連繫工作（隱蔽及高危殘疾人士家庭）、個案輔導、小組；有時限職位，至 2029 年 3 月 31 日。三年經驗只係優先。",
-     "reported_on": "2026-12-24"
-    },
     {
      "id": "956df3f6ac06d0183336230a",
      "institution": "香港青少年服務處",
@@ -105,60 +87,6 @@
      "closing_soon": false,
      "tags": [],
      "note": "油尖旺，安老服務科外展／上門服務：居家長者輔導、福利申請、小組同戶外活動，兼協助員工培訓同督導。社聯職位板嘅廣告，冇列截止日。",
-     "reported_on": null
-    },
-    {
-     "id": "b47b6da15ef2842df181727f",
-     "institution": "循道衛理楊震社會服務處",
-     "title": "個案經理－喜晴計劃-家居照顧服務",
-     "url": "https://yang.org.hk/jobs/%e5%80%8b%e6%a1%88%e7%b6%93%e7%90%86%ef%bc%8d%e5%96%9c%e6%99%b4%e8%a8%88%e5%8a%83-%e5%ae%b6%e5%b1%85%e7%85%a7%e9%a1%a7%e6%9c%8d%e5%8b%99/",
-     "reference": "",
-     "source": "",
-     "level": "學位級",
-     "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "助理社會工作主任職級，喜晴計劃家居照顧服務（九龍城及油尖旺／深水埗／西貢分區）：個案管理、照顧者同家屬支援，兼管理分區社工隊嘅行政、財政、人事同督導家居照顧員。跨專業個案管理或者智障、肢體傷殘服務經驗優先。",
-     "reported_on": null
-    },
-    {
-     "id": "650fbdcd65937e098739be65",
-     "institution": "香港復康會",
-     "title": "Social Worker",
-     "url": "https://www.hkcss.org.hk/job/social-worker-82/",
-     "reference": "SW2_CRNFPP_NOV26",
-     "source": "",
-     "level": "學位級",
-     "years": "要 2 年經驗",
-     "deadline": null,
-     "listed": "2026-12-02",
-     "listed_basis": "posted",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "新界西，兩年項目合約。為長期病患者同照顧者設計同推行理財健康教育（社區教育、工作坊），兼做個案管理同心理社會支援、連繫醫院同金融機構。要最少兩年社會服務經驗。",
-     "reported_on": null
-    },
-    {
-     "id": "d8281c5269011bca330143f5",
-     "institution": "循道衛理楊震社會服務處",
-     "title": "社會工作員 – 到校學前康復服務",
-     "url": "https://yang.org.hk/jobs/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-%e5%88%b0%e6%a0%a1%e5%ad%b8%e5%89%8d%e5%ba%b7%e5%be%a9%e6%9c%8d%e5%8b%99/",
-     "reference": "",
-     "source": "",
-     "level": "學位級",
-     "years": "要 2 年經驗",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "九龍，到校學前康復服務：發展校本支援同升小銜接嘅家長支援，推行 SEN 學童及親子小組；要週六返工。要最少兩年學前復康或者小學駐校經驗。",
      "reported_on": null
     },
     {
@@ -252,24 +180,6 @@
      "reported_on": "2026-12-24"
     },
     {
-     "id": "e91bb60e896067bd7b5ed226",
-     "institution": "香港耀能協會",
-     "title": "社會工作助理 (SWA) (社區支援服務)",
-     "url": "https://www.sahk1963.org.hk/b5_job_detail.php?id=MzI1NA==",
-     "reference": "",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": "2026-12-25",
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": true,
-     "tags": [],
-     "note": "今日截止。荃灣，社區支援服務，要輪班；康復經驗優先。",
-     "reported_on": "2026-12-24"
-    },
-    {
      "id": "e554b0f8b3d069551830f311",
      "institution": "保良局",
      "title": "社會工作員",
@@ -286,42 +196,6 @@
      "tags": [],
      "note": "今日截止。觀塘，安老服務科。",
      "reported_on": "2026-12-24"
-    },
-    {
-     "id": "3a109f532a9aa7ff2fdf1e8b",
-     "institution": "香港耀能協會",
-     "title": "社會工作助理 (SWA) (成人服務)",
-     "url": "https://www.sahk1963.org.hk/b5_job_detail.php?id=MzI2MQ==",
-     "reference": "",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": "2026-12-25",
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": true,
-     "tags": [],
-     "note": "今日截止。柴灣、屯門，成人康復服務；康復經驗優先。",
-     "reported_on": "2026-12-24"
-    },
-    {
-     "id": "f2840c7db06bafef3fab1cb4",
-     "institution": "協康會",
-     "title": "個案經理（兩年合約）",
-     "url": "https://www.heephong.org/vacancy/detail/253672",
-     "reference": "",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "葵青區或其他指派區域，兩年合約。為 SEN 兒童及青年嘅照顧者做評估、個案管理同家庭支援，處理高危及危機個案，兼督導個案支援人員。家庭個案或照顧者支援經驗優先。",
-     "reported_on": null
     },
     {
      "id": "65c1b13fd28f52db716fcaa0",
@@ -450,24 +324,6 @@
      "reported_on": null
     },
     {
-     "id": "84c8a5b08e5fd92618c2517b",
-     "institution": "香港小童群益會",
-     "title": "社會工作員(文憑社工) -「樂牽」到校學前綜合服務",
-     "url": "https://www.bgca.org.hk/articles/join-our-team",
-     "reference": "06_PSR-BGCA-SWK-261211",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": "2027-01-09",
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "「樂牽」到校學前綜合服務：要到唔同地區嘅學校，協調個案訓練、家長同老師培訓；學前康復經驗優先。",
-     "reported_on": null
-    },
-    {
      "id": "52607e92542d9d9caacd6c4e",
      "institution": "香港小童群益會",
      "title": "社會工作員(文憑社工) - 青少年綜合服務中心(馬鞍山東)",
@@ -576,24 +432,6 @@
      "reported_on": null
     },
     {
-     "id": "4177768985d4acf5b11da467",
-     "institution": "協康會",
-     "title": "社會工作員〈到校學前康復服務〉〈火炭〉〈兼職〉",
-     "url": "https://www.heephong.org/vacancy/detail/253528",
-     "reference": "",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "火炭，兼職：為到校學前康復服務嘅學童同家庭提供支援；幼兒及家長工作經驗優先。",
-     "reported_on": null
-    },
-    {
      "id": "0fa060cc509198fb03c9ce24",
      "institution": "循道衛理中心",
      "title": "兼職註冊社工（學校支援服務）",
@@ -648,24 +486,6 @@
      "reported_on": null
     },
     {
-     "id": "1b923af7e110ec5e586d3f9d",
-     "institution": "保良局",
-     "title": "社會工作員",
-     "url": "https://www.poleungkuk.org.hk/career/2027-01-08/R-PHH-SW6",
-     "reference": "R-PHH-SW6",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": "2027-01-08",
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "葵青，康復服務科：個案輔導、員工督導同訓練、家屬支援、協調專業治療；廣告冇寫明係咩單位。",
-     "reported_on": null
-    },
-    {
      "id": "987c192b72ddbaa45d353224",
      "institution": "保良局",
      "title": "社會工作員",
@@ -699,24 +519,6 @@
      "closing_soon": false,
      "tags": [],
      "note": "油尖旺，安老服務科：居家長者個案支援、輔導、福利申請、小組同戶外活動。",
-     "reported_on": null
-    },
-    {
-     "id": "a7fa56cff6b0da23f081b314",
-     "institution": "保良局",
-     "title": "社會工作員",
-     "url": "https://www.poleungkuk.org.hk/career/2027-01-08/R-WLGJ-SWA6",
-     "reference": "R-WLGJ-SWA6",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": "2027-01-08",
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "西貢區，康復服務科：個案輔導、家長工作、服務推廣；康復經驗優先。",
      "reported_on": null
     },
     {
@@ -843,78 +645,6 @@
      "closing_soon": false,
      "tags": [],
      "note": "賽馬會 Reach to Bridge 社區長者支援項目：直接服務、義工培訓、活動同興趣班。要最少一年工作經驗；長者服務經驗優先。",
-     "reported_on": null
-    },
-    {
-     "id": "6583e6e09f2a30da3eafd3ad",
-     "institution": "循道衛理楊震社會服務處",
-     "title": "個案主任 (九龍城及油尖旺/深水埗/西貢區) – 綜合社區康復中心",
-     "url": "https://yang.org.hk/jobs/%e5%80%8b%e6%a1%88%e4%b8%bb%e4%bb%bb-%e4%b9%9d%e9%be%8d%e5%9f%8e%e5%8f%8a%e6%b2%b9%e5%b0%96%e6%97%ba-%e6%b7%b1%e6%b0%b4%e5%9f%97-%e8%a5%bf%e8%b2%a2%e5%8d%80-%e7%b6%9c%e5%90%88%e7%a4%be%e5%8d%80-2/",
-     "reference": "",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "綜合社區康復中心（九龍城及油尖旺／深水埗／西貢區）：個案管理同輔導、照顧者支援、家屬同社區活動，兼員工督導。",
-     "reported_on": null
-    },
-    {
-     "id": "55e7d3d25830f53f4964a655",
-     "institution": "循道衛理楊震社會服務處",
-     "title": "社會工作員 — 晉業中心",
-     "url": "https://yang.org.hk/jobs/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-%e6%99%89%e6%a5%ad%e4%b8%ad%e5%bf%83/",
-     "reference": "",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "九龍，晉業中心（社會工作助理職位）：職業訓練、輔助就業、個案輔導、家屬支援，要督導前線同工。",
-     "reported_on": null
-    },
-    {
-     "id": "456e725c853bd094313a268e",
-     "institution": "利民會",
-     "title": "註冊社工 柴灣區 (職位編號: SWA-IV)",
-     "url": "https://www.richmond.org.hk/zh-hk/node/1015",
-     "reference": "SWA-IV",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "柴灣，綜合職業復康中心：精神康復服務嘅個案、小組同活動；合約制。",
-     "reported_on": null
-    },
-    {
-     "id": "86e2adf18d22aa3bc402a4e3",
-     "institution": "香港心理衞生會",
-     "title": "社會工作員/個案工作員 (SWA/Case Worker)",
-     "url": "https://www.mhahk.org.hk/zh/recruitment/",
-     "reference": "",
-     "source": "",
-     "level": "文憑或以上",
-     "years": "冇年資要求",
-     "deadline": null,
-     "listed": "2026-12-24",
-     "listed_basis": "seen",
-     "new_today": false,
-     "closing_soon": false,
-     "tags": [],
-     "note": "空缺單位：荃灣展能中心、長沙灣嚴重殘疾人士護理院舍、觀塘綜合職業康復服務中心、Chill Lab 超正常研究室、少年心轉站。官方頁寫 12 月 31 日或之前申請。",
      "reported_on": null
     },
     {
@@ -1178,7 +908,7 @@
   },
   {
    "id": "less",
-   "title": "非首選（院舍、學校社工、偏遠地區）",
+   "title": "非首選（院舍、學校社工、復康、偏遠地區）",
    "items": [
     {
      "id": "368898461251695bb7323a39",
@@ -1288,7 +1018,8 @@
      "new_today": false,
      "closing_soon": false,
      "tags": [
-      "非首選：院舍"
+      "非首選：院舍",
+      "非首選：復康"
      ],
      "note": "屯門，嚴重智障人士宿舍嘅個案管理同支援。",
      "reported_on": null
@@ -1309,6 +1040,306 @@
      "closing_soon": false,
      "tags": [],
      "note": "官方頁冇顯示廣告內文；JobsDB 列表寫係將軍澳安老院舍：長者個案、臨終關懷同小組活動。學歷同年資要開廣告睇。",
+     "reported_on": null
+    },
+    {
+     "id": "662c26f66c26eb50a86319bc",
+     "institution": "保良局",
+     "title": "社會工作員",
+     "url": "https://www.poleungkuk.org.hk/career/2026-12-25/sw5-dsc-st3",
+     "reference": "SW5-DSC-ST",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "今日截止。沙田，康復服務科：照顧者同社區連繫工作（隱蔽及高危殘疾人士家庭）、個案輔導、小組；有時限職位，至 2029 年 3 月 31 日。三年經驗只係優先。",
+     "reported_on": "2026-12-24"
+    },
+    {
+     "id": "b47b6da15ef2842df181727f",
+     "institution": "循道衛理楊震社會服務處",
+     "title": "個案經理－喜晴計劃-家居照顧服務",
+     "url": "https://yang.org.hk/jobs/%e5%80%8b%e6%a1%88%e7%b6%93%e7%90%86%ef%bc%8d%e5%96%9c%e6%99%b4%e8%a8%88%e5%8a%83-%e5%ae%b6%e5%b1%85%e7%85%a7%e9%a1%a7%e6%9c%8d%e5%8b%99/",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "助理社會工作主任職級，喜晴計劃家居照顧服務（九龍城及油尖旺／深水埗／西貢分區）：個案管理、照顧者同家屬支援，兼管理分區社工隊嘅行政、財政、人事同督導家居照顧員。跨專業個案管理或者智障、肢體傷殘服務經驗優先。",
+     "reported_on": null
+    },
+    {
+     "id": "650fbdcd65937e098739be65",
+     "institution": "香港復康會",
+     "title": "Social Worker",
+     "url": "https://www.hkcss.org.hk/job/social-worker-82/",
+     "reference": "SW2_CRNFPP_NOV26",
+     "source": "",
+     "level": "學位級",
+     "years": "要 2 年經驗",
+     "deadline": null,
+     "listed": "2026-12-02",
+     "listed_basis": "posted",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "新界西，兩年項目合約。為長期病患者同照顧者設計同推行理財健康教育（社區教育、工作坊），兼做個案管理同心理社會支援、連繫醫院同金融機構。要最少兩年社會服務經驗。",
+     "reported_on": null
+    },
+    {
+     "id": "d8281c5269011bca330143f5",
+     "institution": "循道衛理楊震社會服務處",
+     "title": "社會工作員 – 到校學前康復服務",
+     "url": "https://yang.org.hk/jobs/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-%e5%88%b0%e6%a0%a1%e5%ad%b8%e5%89%8d%e5%ba%b7%e5%be%a9%e6%9c%8d%e5%8b%99/",
+     "reference": "",
+     "source": "",
+     "level": "學位級",
+     "years": "要 2 年經驗",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "九龍，到校學前康復服務：發展校本支援同升小銜接嘅家長支援，推行 SEN 學童及親子小組；要週六返工。要最少兩年學前復康或者小學駐校經驗。",
+     "reported_on": null
+    },
+    {
+     "id": "e91bb60e896067bd7b5ed226",
+     "institution": "香港耀能協會",
+     "title": "社會工作助理 (SWA) (社區支援服務)",
+     "url": "https://www.sahk1963.org.hk/b5_job_detail.php?id=MzI1NA==",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "今日截止。荃灣，社區支援服務，要輪班；康復經驗優先。",
+     "reported_on": "2026-12-24"
+    },
+    {
+     "id": "3a109f532a9aa7ff2fdf1e8b",
+     "institution": "香港耀能協會",
+     "title": "社會工作助理 (SWA) (成人服務)",
+     "url": "https://www.sahk1963.org.hk/b5_job_detail.php?id=MzI2MQ==",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2026-12-25",
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": true,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "今日截止。柴灣、屯門，成人康復服務；康復經驗優先。",
+     "reported_on": "2026-12-24"
+    },
+    {
+     "id": "f2840c7db06bafef3fab1cb4",
+     "institution": "協康會",
+     "title": "個案經理（兩年合約）",
+     "url": "https://www.heephong.org/vacancy/detail/253672",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "葵青區或其他指派區域，兩年合約。為 SEN 兒童及青年嘅照顧者做評估、個案管理同家庭支援，處理高危及危機個案，兼督導個案支援人員。家庭個案或照顧者支援經驗優先。",
+     "reported_on": null
+    },
+    {
+     "id": "84c8a5b08e5fd92618c2517b",
+     "institution": "香港小童群益會",
+     "title": "社會工作員(文憑社工) -「樂牽」到校學前綜合服務",
+     "url": "https://www.bgca.org.hk/articles/join-our-team",
+     "reference": "06_PSR-BGCA-SWK-261211",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2027-01-09",
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "「樂牽」到校學前綜合服務：要到唔同地區嘅學校，協調個案訓練、家長同老師培訓；學前康復經驗優先。",
+     "reported_on": null
+    },
+    {
+     "id": "4177768985d4acf5b11da467",
+     "institution": "協康會",
+     "title": "社會工作員〈到校學前康復服務〉〈火炭〉〈兼職〉",
+     "url": "https://www.heephong.org/vacancy/detail/253528",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "火炭，兼職：為到校學前康復服務嘅學童同家庭提供支援；幼兒及家長工作經驗優先。",
+     "reported_on": null
+    },
+    {
+     "id": "1b923af7e110ec5e586d3f9d",
+     "institution": "保良局",
+     "title": "社會工作員",
+     "url": "https://www.poleungkuk.org.hk/career/2027-01-08/R-PHH-SW6",
+     "reference": "R-PHH-SW6",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2027-01-08",
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "葵青，康復服務科：個案輔導、員工督導同訓練、家屬支援、協調專業治療；廣告冇寫明係咩單位。",
+     "reported_on": null
+    },
+    {
+     "id": "a7fa56cff6b0da23f081b314",
+     "institution": "保良局",
+     "title": "社會工作員",
+     "url": "https://www.poleungkuk.org.hk/career/2027-01-08/R-WLGJ-SWA6",
+     "reference": "R-WLGJ-SWA6",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": "2027-01-08",
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "西貢區，康復服務科：個案輔導、家長工作、服務推廣；康復經驗優先。",
+     "reported_on": null
+    },
+    {
+     "id": "6583e6e09f2a30da3eafd3ad",
+     "institution": "循道衛理楊震社會服務處",
+     "title": "個案主任 (九龍城及油尖旺/深水埗/西貢區) – 綜合社區康復中心",
+     "url": "https://yang.org.hk/jobs/%e5%80%8b%e6%a1%88%e4%b8%bb%e4%bb%bb-%e4%b9%9d%e9%be%8d%e5%9f%8e%e5%8f%8a%e6%b2%b9%e5%b0%96%e6%97%ba-%e6%b7%b1%e6%b0%b4%e5%9f%97-%e8%a5%bf%e8%b2%a2%e5%8d%80-%e7%b6%9c%e5%90%88%e7%a4%be%e5%8d%80-2/",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "綜合社區康復中心（九龍城及油尖旺／深水埗／西貢區）：個案管理同輔導、照顧者支援、家屬同社區活動，兼員工督導。",
+     "reported_on": null
+    },
+    {
+     "id": "55e7d3d25830f53f4964a655",
+     "institution": "循道衛理楊震社會服務處",
+     "title": "社會工作員 — 晉業中心",
+     "url": "https://yang.org.hk/jobs/%e7%a4%be%e6%9c%83%e5%b7%a5%e4%bd%9c%e5%93%a1-%e6%99%89%e6%a5%ad%e4%b8%ad%e5%bf%83/",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "九龍，晉業中心（社會工作助理職位）：職業訓練、輔助就業、個案輔導、家屬支援，要督導前線同工。",
+     "reported_on": null
+    },
+    {
+     "id": "456e725c853bd094313a268e",
+     "institution": "利民會",
+     "title": "註冊社工 柴灣區 (職位編號: SWA-IV)",
+     "url": "https://www.richmond.org.hk/zh-hk/node/1015",
+     "reference": "SWA-IV",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "柴灣，綜合職業復康中心：精神康復服務嘅個案、小組同活動；合約制。",
+     "reported_on": null
+    },
+    {
+     "id": "86e2adf18d22aa3bc402a4e3",
+     "institution": "香港心理衞生會",
+     "title": "社會工作員/個案工作員 (SWA/Case Worker)",
+     "url": "https://www.mhahk.org.hk/zh/recruitment/",
+     "reference": "",
+     "source": "",
+     "level": "文憑或以上",
+     "years": "冇年資要求",
+     "deadline": null,
+     "listed": "2026-12-24",
+     "listed_basis": "seen",
+     "new_today": false,
+     "closing_soon": false,
+     "tags": [
+      "非首選：復康"
+     ],
+     "note": "空缺單位：荃灣展能中心、長沙灣嚴重殘疾人士護理院舍、觀塘綜合職業康復服務中心、Chill Lab 超正常研究室、少年心轉站。官方頁寫 12 月 31 日或之前申請。",
      "reported_on": null
     }
    ]
@@ -1541,10 +1572,12 @@
      "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
-     "tags": [],
+     "tags": [
+      "非首選：復康"
+     ],
      "note": "黃大仙，幼兒服務科，服務有特殊需要嘅幼兒；有相關經驗優先。",
      "reported_on": null,
-     "group": "notable",
+     "group": "less",
      "id": "97b29333b325d3878d1152f3"
     },
     {
@@ -1653,10 +1686,12 @@
      "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
-     "tags": [],
+     "tags": [
+      "非首選：復康"
+     ],
      "note": "深水埗，殘疾人士地區支援中心：個案管理、小組同社區教育。",
      "reported_on": null,
-     "group": "notable",
+     "group": "less",
      "id": "239e70e3c6bf4455f7dcd64a"
     },
     {
@@ -1805,10 +1840,12 @@
      "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
-     "tags": [],
+     "tags": [
+      "非首選：復康"
+     ],
      "note": "九龍，兒童及家庭支援服務，半職。",
      "reported_on": null,
-     "group": "notable",
+     "group": "less",
      "id": "f2b77bb52b0e8360b21c81dd"
     },
     {
@@ -1862,10 +1899,12 @@
      "listed_basis": "seen",
      "new_today": false,
      "closing_soon": false,
-     "tags": [],
+     "tags": [
+      "非首選：復康"
+     ],
      "note": "荔景，智障人士服務：個案管理同臨床個案督導，要輪值。廣告冇寫明係咪宿舍單位，申請前問清楚。",
      "reported_on": null,
-     "group": "notable",
+     "group": "less",
      "id": "bb5f97bf9831f8ffcbb2c7aa"
     },
     {
@@ -2271,7 +2310,8 @@
      "new_today": false,
      "closing_soon": false,
      "tags": [
-      "非首選：院舍"
+      "非首選：院舍",
+      "非首選：復康"
      ],
      "note": "跟外展醫生到院舍，唔使留宿。",
      "reported_on": null,
@@ -2292,7 +2332,8 @@
      "new_today": false,
      "closing_soon": false,
      "tags": [
-      "非首選：院舍"
+      "非首選：院舍",
+      "非首選：復康"
      ],
      "note": "宿舍，要輪值，間中留宿候命。",
      "reported_on": null,
@@ -2376,7 +2417,8 @@
      "new_today": false,
      "closing_soon": false,
      "tags": [
-      "非首選：院舍"
+      "非首選：院舍",
+      "非首選：復康"
      ],
      "note": "石硤尾，展能中心暨宿舍。",
      "reported_on": null,
@@ -2397,7 +2439,8 @@
      "new_today": false,
      "closing_soon": false,
      "tags": [
-      "非首選：院舍"
+      "非首選：院舍",
+      "非首選：復康"
      ],
      "note": "小欖，嚴重智障人士日間活動中心暨宿舍同護理院；帶領藝術發展團隊，要輪班，有穿梭巴士。",
      "reported_on": null,
