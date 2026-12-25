@@ -298,6 +298,9 @@ def listed_links(source: dict, client, result: Batch) -> dict:
         for item in items_on(soup, url, pattern):
             if item['url'] and source.get('ignore_params'):
                 item['url'] = without_params(item['url'], source['ignore_params'])
+            if source.get('label_whole') and item['extra']:
+                # The title is printed in pieces ('項目主任' / 'I' / '(合約)'); all of the link's text is the title.
+                item.update(label=re.sub(r'\s+([)）])|([(（])\s+', r'\1\2', f"{item['label']} {item['extra']}".strip()), extra='')
             if oldest and item['posted'] and item['posted'] < oldest:
                 stale += 1
                 continue
@@ -474,10 +477,13 @@ def numbered_sections(text: str) -> list[dict]:
     return posts
 
 
-def split_posts(text: str) -> list[dict]:
+def split_posts(text: str, must: str | None = None) -> list[dict]:
     """One dict per advertised post: a dated catalogue or numbered posts with a
     reference where the document has them, otherwise the text under each
-    social-work title."""
+    social-work title. `must` is for a page that prints unit names and section
+    labels like titles: there only a line matching it (say, one carrying the
+    post's reference) starts a post."""
+    titled = re.compile(must) if must else None
     listed = catalogue_posts(text)
     if listed:
         return listed
@@ -498,12 +504,14 @@ def split_posts(text: str) -> list[dict]:
     marked = any(line.startswith(MARK) for line in lines)
 
     def heading(line: str) -> bool:
+        if titled:
+            return bool(line) and len(line) <= 120 and bool(titled.search(line)) and bool(SOCIAL_WORK_LINE.search(line))
         return (bool(line) and len(line) <= 70 and bool(SOCIAL_WORK_LINE.search(line)) and not REQUIREMENT_LINE.search(line)
                 and not REFERENCE_LABEL.match(line))
 
     def named_by_reference(at: int) -> bool:
         """'活動幹事' with '職位編號：ABC/SWA' on the next line: a social-work post whose title does not say so."""
-        if marked or at + 1 >= len(lines):
+        if marked or titled or at + 1 >= len(lines):
             return False
         title, under = lines[at].strip(), lines[at + 1].strip()
         return (bool(REFERENCE_LABEL.match(under)) and bool(SOCIAL_WORK_LINE.search(under)) and 2 <= len(title) <= 70
@@ -512,6 +520,8 @@ def split_posts(text: str) -> list[dict]:
     def next_post(line: str) -> bool:
         if marked:
             return line.startswith(MARK)
+        if titled:
+            return bool(line) and len(line) <= 120 and bool(titled.search(line))
         return (heading(line) or bool(re.match(r'[(（]?\d{1,3}[)）.、]\s*\S', line))
                 or bool(JOB_TITLE_LINE.match(line) and JOB_TITLE_WORD.search(line)))
     while index < len(lines):
@@ -539,7 +549,7 @@ def posts_batch(source: dict, text: str, document_url: str) -> Batch:
     if len(text) < 200:
         raise CrawlError('文件內文過短，未能確認職位內容。')
     result, ids = Batch(pages=1), set()
-    for post in split_posts(text):
+    for post in split_posts(text, source.get('title_must_match')):
         if not wanted(post['title'], source):
             continue
         if post['reference']:
@@ -595,7 +605,7 @@ def collect_bulletin(source: dict, client) -> Batch:
 def page_posts_text(source: dict, page: str) -> str:
     soup = soup_of(page)
     headings = soup.select('h2, h3, h4, h5')
-    if len(headings) >= 3:
+    if len(headings) >= 3 and not source.get('title_must_match'):
         # The page marks each post up as a heading; use that instead of guessing from the text.
         for node in headings:
             if not SECTION_LABEL.match(clean_text(node.get_text(' ', strip=True))):
@@ -616,7 +626,7 @@ def collect_page_posts(source: dict, client) -> Batch:
                 session.cookies.clear()  # the first reply may have fixed the language in a cookie
             other = page_posts_text(source, client.response(source['url'], headers={'Accept-Language': language}).text)
             twins = {}
-            for post in split_posts(other):
+            for post in split_posts(other, source.get('title_must_match')):
                 twins.setdefault(post['reference'] or post['title'], post)
             for job in stubs:
                 twin = twins.get(job['reference'] or job['title'])

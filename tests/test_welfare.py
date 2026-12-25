@@ -594,6 +594,41 @@ class MoreSources(unittest.TestCase):
         self.assertNotIn('家庭個案', batch.jobs[0]['description'])
 
 
+class FourthBatchOfSources(unittest.TestCase):
+    """25 Dec 2026: pages that print unit names like titles, titles in pieces, and dates to apply by."""
+
+    def test_only_lines_carrying_a_reference_start_a_post_where_the_source_says_so(self):
+        from monitor.welfare import split_posts
+        text = ('職位空缺\n經理 (Manager) 【職位編號：SDECC-M-12/2026-CT】\n南區長者地區中心\n職責：\n負責督導長者地區中心服務\n要求：\n必須為註冊社工\n'
+                '社會工作員 I (Social Worker I) 【職位編號：SDECC-SWI-12/2026-CT】\n南區長者地區中心\n職責：\n負責個案及小組工作\n要求及待遇：\n持認可社會工作學位，須為註冊社工\n'
+                '兼職文員 (Part Time Clerk)【職位編號：CHPC-PTCLK-12/2026-CT】\n珍維社區健康促進中心\n'
+                '學前單位社工服務\n三級社會工作員(編號 ：SP/SWKIII )\n持認可社會工作學位之註冊社工\n對社會工作抱有熱誠和使命感\n')
+        posts = split_posts(text, '編號')
+        self.assertEqual([post['title'] for post in posts], ['社會工作員 I (Social Worker I) 【職位編號：SDECC-SWI-12/2026-CT】', '三級社會工作員(編號 ：SP/SWKIII )'])
+        self.assertIn('持認可社會工作學位，須為註冊社工', posts[0]['body'])
+        self.assertNotIn('兼職文員', posts[0]['body'])
+        # Without it, the unit name that mentions social work would have been taken as a post.
+        self.assertIn('學前單位社工服務', [post['title'] for post in split_posts(text)])
+
+    def test_a_title_printed_in_pieces_inside_its_link_is_put_together(self):
+        page = '<a href="https://example.org/files/ADV_1.pdf"><span>項目主任</span><br><span>I</span><br><span>(</span><span>合約</span><span>)</span></a>'
+        from monitor.adapters import Batch
+        from monitor.welfare import listed_links
+        batch = Batch()
+        found = listed_links(source(link_pattern=r'/files/.+\.pdf$', label_whole=True), FakeClient(pages={'https://example.org/jobs': page}), batch)
+        self.assertEqual([item['label'] for item in found.values()], ['項目主任 I (合約)'])
+
+    def test_a_date_to_apply_by_is_a_closing_date_but_a_date_to_be_qualified_by_is_not(self):
+        from monitor.model import deadline_from
+        from monitor.welfare import tight_dates
+        broken = '有意者請函履歷，\n並註明申請編號\n，於\n2027\n年1\n月1\n日或之前\n郵寄新界天水圍'
+        self.assertEqual(deadline_from(tight_dates(broken))[:2], ('2027-01-01', 'closing'))
+        self.assertEqual(deadline_from('Please send your application on or before 15 January 2027 to HR.')[:2], ('2027-01-15', 'closing'))
+        self.assertEqual(deadline_from('申請人須於2026年9月1日或之前取得註冊社工資格，並遞交申請表')[1], 'unknown')
+        # A printed closing date still comes first.
+        self.assertEqual(deadline_from('截止日期：2027年1月8日\n請於2027年2月1日或之前寄履歷')[0], '2027-01-08')
+
+
 class WhatCountsAsASocialWorkPost(unittest.TestCase):
     """A post is a social-work post when its title says so, when the applicant
     must be a registered social worker, or when only a social-work

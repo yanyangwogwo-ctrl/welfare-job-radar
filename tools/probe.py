@@ -50,8 +50,15 @@ def describe(url: str, reply, show: int):
     print(f"     title: {(soup.title.get_text(strip=True) if soup.title else '')[:80]} | links {len(everywhere)}, in content {len(anchors)}, job-like {len(jobs)} | data scripts: {dict(list(scripts.items())[:4])}")
     for href in jobs[:14]:
         print('     href', href[:200])
+    sizes = {css: len(node.get_text(' ', strip=True)) for css in ('main', 'article', '[role=main]', '#content', '.content', '#main', '.main', '.container', 'body')
+             for node in [soup.select_one(css)] if node}
+    heads = [f"{tag.name}:{' '.join(tag.get_text(' ', strip=True).split())[:28]}" for tag in soup.select('h1, h2, h3, h4, h5, strong, b')][:26]
+    print(f'     blocks: {sizes} | headings: {heads}')
     text = re.sub(r'\s*\n\s*', ' / ', soup.get_text('\n', strip=True))
     print('     text: ' + text[:show])
+    at = re.search(r'社工|社會工作|social\s*worker', text[show:], re.I)
+    if at:
+        print('     first social-work mention further down: …' + text[show:][max(0, at.start() - 260):at.start() + 520])
 
 
 def probe(source: dict, prefs: dict, folder: Path, show: int = 0) -> dict:
