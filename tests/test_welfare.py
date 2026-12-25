@@ -618,6 +618,19 @@ class FourthBatchOfSources(unittest.TestCase):
         found = listed_links(source(link_pattern=r'/files/.+\.pdf$', label_whole=True), FakeClient(pages={'https://example.org/jobs': page}), batch)
         self.assertEqual([item['label'] for item in found.values()], ['項目主任 I (合約)'])
 
+    def test_a_date_after_the_title_in_a_list_can_be_the_posting_date(self):
+        # The Single Parents Association prints the day a post went up, and a view count, inside each link.
+        page = '<ul><li><a href="https://example.org/post/7"><span>服務幹事（家庭服務）社工</span><br><span>2026-12-16</span><br><span>239 人瀏覽</span></a></li></ul>'
+        detail = '<main><h1>服務幹事（家庭服務）社工</h1><p>持認可社會工作學位，須為註冊社工，負責家庭服務個案及小組工作，需要輪班。</p></main>'
+
+        def read(**options):
+            client = FakeClient(pages={'https://example.org/jobs': page, 'https://example.org/post/7': detail})
+            return collect(source(adapter='link_list', link_pattern=r'/post/\d+', **options), client).jobs[0]
+        job = read(list_date='posted')
+        self.assertEqual((job['posted_date'], job.get('deadline')), ('2026-12-16', None))
+        # Without the setting, a date after the title is taken as the closing date, as other lists print it.
+        self.assertEqual(read().get('deadline'), '2026-12-16')
+
     def test_a_date_to_apply_by_is_a_closing_date_but_a_date_to_be_qualified_by_is_not(self):
         from monitor.model import deadline_from
         from monitor.welfare import tight_dates
