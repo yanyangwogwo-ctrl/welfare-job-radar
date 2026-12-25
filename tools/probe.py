@@ -50,6 +50,8 @@ def describe(url: str, reply, show: int):
     print(f"     title: {(soup.title.get_text(strip=True) if soup.title else '')[:80]} | links {len(everywhere)}, in content {len(anchors)}, job-like {len(jobs)} | data scripts: {dict(list(scripts.items())[:4])}")
     for href in jobs[:14]:
         print('     href', href[:200])
+    if show <= 100:
+        return  # a first look at a home page: only where its vacancies page is
     sizes = {css: len(node.get_text(' ', strip=True)) for css in ('main', 'article', '[role=main]', '#content', '.content', '#main', '.main', '.container', 'body')
              for node in [soup.select_one(css)] if node}
     heads = [f"{tag.name}:{' '.join(tag.get_text(' ', strip=True).split())[:28]}" for tag in soup.select('h1, h2, h3, h4, h5, strong, b')][:26]
