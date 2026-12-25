@@ -81,6 +81,8 @@ def wanted(title: str, source: dict) -> bool:
 
 def tight_dates(text: str) -> str:
     """'2026 年 12 月 25 日' written with spaces, closed up so the date is read."""
+    # Some pages break one date over several lines ('2027' / '年1' / '月1' / '日'); only a whole date is joined up.
+    text = re.sub(r'(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日', r'\1年\2月\3日', text)
     return re.sub(r'(?<=\d)[ \t]+(?=[年月日])|(?<=[年月])[ \t]+(?=\d)', '', text)
 
 
