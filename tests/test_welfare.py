@@ -633,7 +633,7 @@ class FourthBatchOfSources(unittest.TestCase):
 
     def test_posts_printed_under_top_level_headings_are_split_where_the_source_says_so(self):
         # The Women Development Association prints every post under an <h1>.
-        page = ('<main><h1>招聘</h1><h1>行政文員</h1><p>負責一般文書工作，須具三年經驗，並熟悉電腦操作及中英文輸入法，能獨立處理日常辦公室事務。</p>'
+        page = ('<main><h1>招聘</h1><h1>行政文員</h1><p>負責一般文書工作，須具三年經驗，並熟悉電腦操作及中英文輸入法，能獨立處理日常辦公室事務；協助中心接待、物資管理、會議安排同資料整理，並支援各項活動嘅報名同收費工作。</p>'
                 '<h1>註冊社工</h1><p>主要職責</p><p>為兒童、青少年及其家庭提供個案管理、家訪、轉介及跟進服務</p><p>入職要求</p><p>持認可社會工作學位之註冊社工</p>'
                 '<h1>助理社會服務主任 (軌跡發展主任)</h1><p>入職要求</p><p>持認可社會工作文憑或以上學歷之註冊社工；具家庭支援服務經驗者優先考慮，須輪班工作。</p></main>')
         def read(**options):
