@@ -631,6 +631,24 @@ class FourthBatchOfSources(unittest.TestCase):
         # Without the setting, a date after the title is taken as the closing date, as other lists print it.
         self.assertEqual(read().get('deadline'), '2026-12-16')
 
+    def test_posts_printed_under_top_level_headings_are_split_where_the_source_says_so(self):
+        # The Women Development Association prints every post under an <h1>.
+        page = ('<main><h1>招聘</h1><h1>行政文員</h1><p>負責一般文書工作，須具三年經驗，並熟悉電腦操作及中英文輸入法，能獨立處理日常辦公室事務。</p>'
+                '<h1>註冊社工</h1><p>主要職責</p><p>為兒童、青少年及其家庭提供個案管理、家訪、轉介及跟進服務</p><p>入職要求</p><p>持認可社會工作學位之註冊社工</p>'
+                '<h1>助理社會服務主任 (軌跡發展主任)</h1><p>入職要求</p><p>持認可社會工作文憑或以上學歷之註冊社工；具家庭支援服務經驗者優先考慮，須輪班工作。</p></main>')
+        def read(**options):
+            return collect(source(adapter='page_posts', **options), FakeClient(pages={'https://example.org/jobs': page})).jobs
+        jobs = read(heading_tags='h1')
+        self.assertEqual([job['title'] for job in jobs], ['註冊社工', '助理社會服務主任 (軌跡發展主任)'])
+        self.assertIn('持認可社會工作學位之註冊社工', jobs[0]['description'])
+        self.assertNotIn('助理社會服務主任', jobs[0]['description'])
+
+    def test_an_assistant_social_service_officer_is_not_a_supervisory_post(self):
+        _, prefs = read_config(ROOT)
+        body = '持認可社會工作文憑或以上學歷之註冊社工；具家庭支援服務經驗者優先考慮。'
+        self.assertTrue(evaluate({'title': '助理社會服務主任 (軌跡發展主任)', 'match_text': body, 'description': body}, prefs)['matches'])
+        self.assertFalse(evaluate({'title': '服務主任（註冊社工）', 'match_text': body, 'description': body}, prefs)['matches'])
+
     def test_a_date_to_apply_by_is_a_closing_date_but_a_date_to_be_qualified_by_is_not(self):
         from monitor.model import deadline_from
         from monitor.welfare import tight_dates

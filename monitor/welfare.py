@@ -608,7 +608,8 @@ def collect_bulletin(source: dict, client) -> Batch:
 
 def page_posts_text(source: dict, page: str) -> str:
     soup = soup_of(page)
-    headings = soup.select('h2, h3, h4, h5')
+    # Most sites print each post under a second- to fifth-level heading; a source can say otherwise.
+    headings = soup.select(source.get('heading_tags') or 'h2, h3, h4, h5')
     if len(headings) >= 3 and not source.get('title_must_match'):
         # The page marks each post up as a heading; use that instead of guessing from the text.
         for node in headings:

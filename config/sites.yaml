@@ -115,27 +115,24 @@ sources:
 - {id: aca, institution: 防止虐待兒童會, name: 防止虐待兒童會職位空缺, group: aca, adapter: page_posts, enabled: true,
    url: 'https://www.aca.org.hk/tc/job',
    allowed_hosts: [www.aca.org.hk, aca.org.hk], notes: 2026-12-25 加入時頁面寫明暫未有職位空缺，有職位時嘅版面未見過。}
-- {id: x-yo, institution: 協青社, name: 協青社（試讀）, group: x-yo, adapter: link_list, enabled: true,
-   url: 'https://www.yo.org.hk/zh/join-us.html', link_pattern: 'ZZZ', 
-   allowed_hosts: [www.yo.org.hk, yo.org.hk], notes: 試讀。}
-- {id: x-hkwda, institution: 香港婦聯, name: 香港婦聯（試讀）, group: x-hkwda, adapter: link_list, enabled: true,
-   url: 'https://hkwda.org.hk/%e6%8b%9b%e8%81%98/', link_pattern: 'ZZZ', 
-   allowed_hosts: [hkwda.org.hk, www.hkwda.org.hk], notes: 試讀。}
-- {id: x-ssy, institution: 嗇色園, name: 嗇色園（試讀）, group: x-ssy, adapter: link_list, enabled: true,
-   url: 'https://www.siksikyuen.org.hk/aboutssy/jobvacancies', link_pattern: 'ZZZ', fetch_intermediate_hosts: [www.siksikyuen.org.hk],
-   allowed_hosts: [www.siksikyuen.org.hk, siksikyuen.org.hk], notes: 試讀。}
-- {id: x-abwe, institution: 香港萬國宣道浸信會社會服務, name: 萬國宣道浸信會社會服務職位空缺, group: x-abwe, adapter: page_posts, enabled: true,
+- {id: abwe, institution: 香港萬國宣道浸信會社會服務, name: 萬國宣道浸信會社會服務職位空缺, group: abwe, adapter: page_posts, enabled: true,
    url: 'https://abwe.org.hk/vacancies.php', detail_body: body,
-   allowed_hosts: [abwe.org.hk, www.abwe.org.hk], notes: 試讀。}
-- {id: x-fmchk, institution: 香港循理會社會服務, name: 循理會社會服務職位空缺, group: x-fmchk, adapter: page_posts, enabled: true,
+   allowed_hosts: [abwe.org.hk, www.abwe.org.hk], notes: 全部職位喺同一頁，連結只能指去呢頁；職位名分幾截印。}
+- {id: fmchk, institution: 香港循理會社會服務, name: 循理會社會服務職位空缺, group: fmchk, adapter: page_posts, enabled: true,
    url: 'https://www.ssd.fmchk.org/job-vacancies',
-   allowed_hosts: [www.ssd.fmchk.org, ssd.fmchk.org], notes: 試讀。}
-- {id: x-rainlily, institution: 關注婦女性暴力協會, name: 風雨蘭職位空缺, group: x-rainlily, adapter: page_posts, enabled: true,
-   url: 'https://rainlily.org.hk/vacancies',
-   allowed_hosts: [rainlily.org.hk, www.rainlily.org.hk], notes: 試讀。}
-- {id: x-hkspa, institution: 香港單親協會, name: 香港單親協會職位空缺, group: x-hkspa, adapter: link_list, enabled: true,
+   allowed_hosts: [www.ssd.fmchk.org, ssd.fmchk.org], notes: 約 15 個職位全部喺同一頁，每個職位一個小標題，連結只能指去呢頁。}
+- {id: hkwda, institution: 香港婦聯, name: 香港婦聯招聘, group: hkwda, adapter: page_posts, enabled: true,
+   url: 'https://hkwda.org.hk/%e6%8b%9b%e8%81%98/', heading_tags: h1,
+   allowed_hosts: [hkwda.org.hk, www.hkwda.org.hk], notes: 約 7 個職位全部喺同一頁，每個職位用最大嗰級標題，連結只能指去呢頁。}
+- {id: hkspa, institution: 香港單親協會, name: 香港單親協會職位空缺, group: hkspa, adapter: link_list, enabled: true,
    url: 'https://www.hkspa.org.hk/a-list/20285-cht', link_pattern: 'hkspa\.org\.hk/a/\d+-cht$', list_date: posted,
-   allowed_hosts: [www.hkspa.org.hk, hkspa.org.hk], notes: 試讀。}
-- {id: x-hkcccc, institution: 中華基督教會香港區會, name: 中華基督教會香港區會招聘, group: x-hkcccc, adapter: link_list, enabled: true,
+   allowed_hosts: [www.hkspa.org.hk, hkspa.org.hk], notes: 約 5 個職位，每個職位一頁；清單喺職位名後面印刊登日期同瀏覽人數。}
+- {id: hkcccc, institution: 中華基督教會香港區會, name: 中華基督教會香港區會招聘, group: hkcccc, adapter: link_list, enabled: true,
    url: 'https://www.hkcccc.org/job-tender/', link_pattern: 'hkcccc\.org/20\d\d/\d+/?$', skip_titles_extra: '牧師|宣教師|堂主任|誠聘同工|幹事|會計|招標|標書|承辦', max_detail_fetches: 10,
-   allowed_hosts: [www.hkcccc.org, hkcccc.org], notes: 試讀。}
+   allowed_hosts: [www.hkcccc.org, hkcccc.org], notes: 堂會同服務單位嘅招聘同招標混埋一齊，每個一頁；牧職同招標唔讀。}
+- {id: yo, institution: 協青社, name: 協青社職位空缺, group: yo, adapter: link_list, enabled: true,
+   url: 'https://www.yo.org.hk/zh/join-us.html', link_pattern: 'yo\.org\.hk/Form/.+\.pdf$', label_whole: true,
+   allowed_hosts: [www.yo.org.hk, yo.org.hk], notes: 幾個職位，每個職位一份 PDF；2026-12-25 加入時冇社工職位。}
+- {id: rainlily, institution: 關注婦女性暴力協會, name: 風雨蘭職位空缺, group: rainlily, adapter: page_posts, enabled: true,
+   url: 'https://rainlily.org.hk/vacancies',
+   allowed_hosts: [rainlily.org.hk, www.rainlily.org.hk], notes: 全部職位喺同一頁；2026-12-25 加入時冇社工職位，社工職位嘅版面未見過。}
