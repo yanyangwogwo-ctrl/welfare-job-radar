@@ -28,21 +28,37 @@ def describe(url: str, reply, show: int):
     """Print what a fetched page is made of, for sites whose saved copy cannot be downloaded."""
     body = reply.content[:KEEP_BYTES].decode(getattr(reply, 'encoding', None) or 'utf-8', 'replace')
     print(f'   > {reply.status_code} {len(reply.content)} bytes {url[:140]}')
-    if reply.content[:5] == b'%PDF-' or reply.content[:1] in (b'[', b'{'):
+    if reply.content[:5] == b'%PDF-':
+        return
+    if reply.content[:1] in (b'[', b'{'):
         print('     ' + body[:show].replace('\n', ' '))
         return
     soup = BeautifulSoup(body, 'html.parser')
-    hrefs = [a['href'] for a in soup.select('a[href]')]
-    jobs = list(dict.fromkeys(h for h in hrefs if re.search(r'job|vacanc|career|recruit|detail', h, re.I)))
     scripts = {name: len(tag.string or tag.get_text() or '') for tag in soup.find_all('script')
                for name in [tag.get('id') or tag.get('type') or ''] if name and (tag.string or tag.get_text())}
-    print(f"     title: {(soup.title.get_text(strip=True) if soup.title else '')[:100]} | links {len(hrefs)}, job-like {len(jobs)} | scripts with data: {dict(list(scripts.items())[:8])}")
-    for href in jobs[:8]:
-        print('     href', href[:150])
-    for tag in soup(['script', 'style', 'noscript']):
+    wanted = re.compile(r'job|vacanc|career|recruit|detail|join|employ|\.pdf|職位|招聘|空缺|加入|人才|誠聘|聘請', re.I)
+
+    def links(tree):
+        found = [(' '.join(a.get_text(' ', strip=True).split())[:44], a['href']) for a in tree.select('a[href]')]
+        return found, list(dict.fromkeys(f'{text} -> {href}' if text else href for text, href in found if wanted.search(href) or wanted.search(text)))
+    everywhere, in_menus = links(soup)
+    # The page without its menus, so what is printed is the content a collector would work on.
+    for tag in soup.select('script, style, noscript, header, nav, footer, aside, .menu, .breadcrumb'):
         tag.decompose()
+    anchors, jobs = links(soup)
+    jobs = jobs or in_menus  # a home page keeps its link to the vacancies page in a menu
+    print(f"     title: {(soup.title.get_text(strip=True) if soup.title else '')[:80]} | links {len(everywhere)}, in content {len(anchors)}, job-like {len(jobs)} | data scripts: {dict(list(scripts.items())[:4])}")
+    for href in jobs[:14]:
+        print('     href', href[:200])
+    sizes = {css: len(node.get_text(' ', strip=True)) for css in ('main', 'article', '[role=main]', '#content', '.content', '#main', '.main', '.container', 'body')
+             for node in [soup.select_one(css)] if node}
+    heads = [f"{tag.name}:{' '.join(tag.get_text(' ', strip=True).split())[:28]}" for tag in soup.select('h1, h2, h3, h4, h5, strong, b')][:26]
+    print(f'     blocks: {sizes} | headings: {heads}')
     text = re.sub(r'\s*\n\s*', ' / ', soup.get_text('\n', strip=True))
     print('     text: ' + text[:show])
+    at = re.search(r'社工|社會工作|social\s*worker', text[show:], re.I)
+    if at:
+        print('     first social-work mention further down: …' + text[show:][max(0, at.start() - 260):at.start() + 520])
 
 
 def probe(source: dict, prefs: dict, folder: Path, show: int = 0) -> dict:

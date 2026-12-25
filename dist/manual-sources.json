@@ -102,15 +102,57 @@
   "why": "網站嘅自動讀取規則確認唔到，所以冇讀"
  },
  {
-  "name": "香港國際社會服務社",
-  "url": "https://www.isshk.org/en/career/",
-  "page": "招聘頁",
-  "why": "職位頁版面未讀通，暫時未加入"
- },
- {
   "name": "伸手助人協會",
   "url": "https://www.helpinghand.org.hk/jobs",
   "page": "招聘頁",
   "why": "職位列表要用瀏覽器先顯示到"
+ },
+ {
+  "name": "香港婦女中心協會",
+  "url": "https://womencentre.org.hk/zh-hant/about_us/vacancies/",
+  "page": "招聘頁",
+  "why": "而家冇空缺，版面未能確認"
+ },
+ {
+  "name": "循道衛理觀塘社會服務處",
+  "url": "https://ktmss.org.hk/job-vacancy",
+  "page": "招聘頁",
+  "why": "程式讀到嘅招聘頁冇內容，版面未能確認"
+ },
+ {
+  "name": "基督教聯合那打素社康服務",
+  "url": "https://www.ucn.org.hk/zh-hant/join-ucn/",
+  "page": "招聘頁",
+  "why": "以醫護職位為主，版面未讀通，暫時未加入"
+ },
+ {
+  "name": "香港東區婦女福利會",
+  "url": "https://www.wwcedhk.org.hk/join/",
+  "page": "招聘頁",
+  "why": "網站嘅自動讀取規則確認唔到，所以冇讀"
+ },
+ {
+  "name": "香港神託會",
+  "url": "https://www.stewards.hk/",
+  "page": "機構首頁",
+  "why": "招聘頁對程式回錯誤，讀唔到"
+ },
+ {
+  "name": "香港遊樂場協會",
+  "url": "https://www.hkpa.hk/",
+  "page": "機構首頁",
+  "why": "網頁內容要用瀏覽器先顯示到"
+ },
+ {
+  "name": "香港公教婚姻輔導會",
+  "url": "https://www.cmac.org.hk/",
+  "page": "機構首頁",
+  "why": "網站拒絕程式讀取"
+ },
+ {
+  "name": "基督教協基會社會服務",
+  "url": "https://cubc.org.hk/",
+  "page": "機構首頁",
+  "why": "網站搵唔到招聘頁"
  }
 ]

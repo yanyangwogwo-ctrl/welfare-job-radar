@@ -50,6 +50,17 @@ def deadline_from(text: str) -> tuple[str | None, str, str]:
             parsed = parse_date(fragment)
             if parsed:
                 return parsed, 'closing', fragment
+    # 'send your application on or before 1 January 2027' / '於2027年1月1日或之前郵寄…': a date to apply by,
+    # where the lines around it are about applying.
+    by = re.compile(r'(20\d{2}年\d{1,2}月\d{1,2}日)\s*(?:或(?:之|以)?前|前)|on or before\s+(\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9},?\s+20\d{2}|[A-Za-z]{3,9}\s+\d{1,2},?\s+20\d{2})', re.I)
+    for i, line in enumerate(lines):
+        found = by.search(line)
+        # A date someone must be born, qualified or in post by is not a date to apply by.
+        if found and not re.search(r'出生|畢業|取得|獲得|考獲|入職|到任|上任|完成|年滿|born|graduat|obtain', line[max(0, found.start() - 14):found.end() + 14], re.I):
+            fragment = ' '.join(lines[max(0, i - 2):i + 2])[:450]
+            parsed = parse_date(found.group(1) or found.group(2))
+            if parsed and re.search(r'申請|應徵|遞交|郵寄|寄交|寄至|電郵|履歷|appl(?:y|ication)|send|submit|resume', fragment, re.I):
+                return parsed, 'closing', fragment
     for line in lines:
         if re.search(r'initial screening|review of applications|首輪|開始審閱', line, re.I):
             return parse_date(line), 'review', line[:450]
