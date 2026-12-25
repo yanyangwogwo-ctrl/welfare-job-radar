@@ -32,17 +32,18 @@ def describe(url: str, reply, show: int):
         print('     ' + body[:show].replace('\n', ' '))
         return
     soup = BeautifulSoup(body, 'html.parser')
-    anchors = [(' '.join(a.get_text(' ', strip=True).split())[:40], a['href']) for a in soup.select('a[href]')]
-    hrefs = [href for _, href in anchors]
-    wanted = re.compile(r'job|vacanc|career|recruit|detail|join|employ|職位|招聘|空缺|加入|人才|誠聘|聘請', re.I)
-    jobs = list(dict.fromkeys(f'{text} -> {href}' if text else href for text, href in anchors if wanted.search(href) or wanted.search(text)))
     scripts = {name: len(tag.string or tag.get_text() or '') for tag in soup.find_all('script')
                for name in [tag.get('id') or tag.get('type') or ''] if name and (tag.string or tag.get_text())}
-    print(f"     title: {(soup.title.get_text(strip=True) if soup.title else '')[:100]} | links {len(hrefs)}, job-like {len(jobs)} | scripts with data: {dict(list(scripts.items())[:8])}")
-    for href in jobs[:12]:
-        print('     href', href[:190])
-    for tag in soup(['script', 'style', 'noscript']):
+    total = len(soup.select('a[href]'))
+    # The page without its menus, so what is printed is the content a collector would work on.
+    for tag in soup.select('script, style, noscript, header, nav, footer, aside, .menu, .breadcrumb'):
         tag.decompose()
+    anchors = [(' '.join(a.get_text(' ', strip=True).split())[:44], a['href']) for a in soup.select('a[href]')]
+    wanted = re.compile(r'job|vacanc|career|recruit|detail|join|employ|\.pdf|職位|招聘|空缺|加入|人才|誠聘|聘請', re.I)
+    jobs = list(dict.fromkeys(f'{text} -> {href}' if text else href for text, href in anchors if wanted.search(href) or wanted.search(text)))
+    print(f"     title: {(soup.title.get_text(strip=True) if soup.title else '')[:80]} | links {total}, in content {len(anchors)}, job-like {len(jobs)} | data scripts: {dict(list(scripts.items())[:4])}")
+    for href in jobs[:14]:
+        print('     href', href[:200])
     text = re.sub(r'\s*\n\s*', ' / ', soup.get_text('\n', strip=True))
     print('     text: ' + text[:show])
 
