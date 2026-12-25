@@ -94,4 +94,4 @@ sources:
    allowed_hosts: [www.hkcs.org, hkcs.org], notes: 約 30 個職位，每個職位一頁；職位頁連選單同頁尾一齊印，只取中間嘅廣告內文。}
 - {id: jobsdb, institution: JobsDB, name: JobsDB「social worker」職位, group: jobsdb, adapter: link_list, enabled: true,
    url: 'https://hk.jobsdb.com/jobs?keywords=social+worker&daterange=7&sortmode=ListedDate', link_pattern: 'jobsdb\.com/job/\d+', min_request_interval: 5,
-   allowed_hosts: [hk.jobsdb.com], notes: 試讀：求職網搜尋結果列表（robots.txt 准讀 ?keywords 列表，唔准讀 /job/ 廣告頁）。}
+   allowed_hosts: [hk.jobsdb.com], notes: 試讀：求職網搜尋結果列表；robots.txt 准讀 keywords 搜尋列表，唔准讀廣告頁。}
