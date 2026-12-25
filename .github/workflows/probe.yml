@@ -14,6 +14,9 @@ on:
       pages:
         description: List pages to read per source (0 = as configured)
         default: '0'
+      show:
+        description: Characters of each page to print in the log (0 = none)
+        default: '0'
 permissions:
   contents: read
 jobs:
@@ -33,7 +36,8 @@ jobs:
           SOURCES: ${{ inputs.sources }}
           DETAILS: ${{ inputs.details }}
           PAGES: ${{ inputs.pages }}
-        run: python -m tools.probe --out probe --details "$DETAILS" --pages "$PAGES" $SOURCES
+          SHOW: ${{ inputs.show }}
+        run: python -m tools.probe --out probe --details "$DETAILS" --pages "$PAGES" --show "$SHOW" $SOURCES
       - uses: actions/upload-artifact@v7
         if: always()
         with:

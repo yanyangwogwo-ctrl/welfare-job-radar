@@ -17,6 +17,15 @@
 冇列入嘅大機構：東華三院（只登 CTgoodjobs 同明報 JUMP）；明愛、耆康會、家福會、路德會、仁愛堂（Cloudflare 擋機械人）；
 聖公會福利協會、青協、懷智（robots.txt 禁止自動讀取）。呢批要靠求職網電郵提示，暫時未做。
 
+求職網由程式直接讀，2026-12-25 試過，唔得，唔使再試：
+
+- CTgoodjobs：robots.txt 准一般程式讀（要求相隔 2 秒），但實際回 HTTP 403 要求瀏覽器驗證。
+- JobsDB：robots.txt 唔准讀 `/job/` 廣告頁，亦唔准讀唔係以 `?keywords` 或 `?advertiserid` 開頭嘅查詢網址；
+  准讀嘅搜尋列表（`/jobs?keywords=…`）同樣回 HTTP 403 要求瀏覽器驗證。
+- 人才辦網站（hkengage.gov.hk）有轉載求職網廣告，但搜「社工」只有十幾個，幾乎全部係主任或經理級，冇用。
+
+所以求職網只可以喺每日報告人手補查：JobsDB 列表用 WebFetch（時得時唔得，要一頁一頁開），CTgoodjobs 要用瀏覽器。
+
 ## 「合適」點樣計（`config/preferences.yaml`）
 
 - 要社工資格（職位名或者內文寫明註冊社工、社會工作學位／文憑）。

@@ -11,7 +11,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
+
+from bs4 import BeautifulSoup
 
 from monitor.adapters import collect
 from monitor.http import CrawlError, PublicClient
@@ -21,7 +24,28 @@ from monitor.run import read_config
 KEEP_BYTES = 600_000
 
 
-def probe(source: dict, prefs: dict, folder: Path) -> dict:
+def describe(url: str, reply, show: int):
+    """Print what a fetched page is made of, for sites whose saved copy cannot be downloaded."""
+    body = reply.content[:KEEP_BYTES].decode(getattr(reply, 'encoding', None) or 'utf-8', 'replace')
+    print(f'   > {reply.status_code} {len(reply.content)} bytes {url[:140]}')
+    if reply.content[:5] == b'%PDF-' or reply.content[:1] in (b'[', b'{'):
+        print('     ' + body[:show].replace('\n', ' '))
+        return
+    soup = BeautifulSoup(body, 'html.parser')
+    hrefs = [a['href'] for a in soup.select('a[href]')]
+    jobs = list(dict.fromkeys(h for h in hrefs if re.search(r'job|vacanc|career|recruit|detail', h, re.I)))
+    scripts = {name: len(tag.string or tag.get_text() or '') for tag in soup.find_all('script')
+               for name in [tag.get('id') or tag.get('type') or ''] if name and (tag.string or tag.get_text())}
+    print(f"     title: {(soup.title.get_text(strip=True) if soup.title else '')[:100]} | links {len(hrefs)}, job-like {len(jobs)} | scripts with data: {dict(list(scripts.items())[:8])}")
+    for href in jobs[:8]:
+        print('     href', href[:150])
+    for tag in soup(['script', 'style', 'noscript']):
+        tag.decompose()
+    text = re.sub(r'\s*\n\s*', ' / ', soup.get_text('\n', strip=True))
+    print('     text: ' + text[:show])
+
+
+def probe(source: dict, prefs: dict, folder: Path, show: int = 0) -> dict:
     folder.mkdir(parents=True, exist_ok=True)
     client = PublicClient(source)
     client.set_previous_jobs((), None)
@@ -34,6 +58,8 @@ def probe(source: dict, prefs: dict, folder: Path) -> dict:
         name = f'{len(fetched):03d}-{hashlib.sha1(url.encode()).hexdigest()[:8]}.{kind}'
         (folder / name).write_bytes(reply.content[:KEEP_BYTES])
         fetched.append({'file': name, 'url': url, 'bytes': len(reply.content), 'status': reply.status_code})
+        if show:
+            describe(url, reply, show)
         return reply
     client.response = response
     summary = {'id': source['id'], 'fetched': fetched}
@@ -59,6 +85,7 @@ def main():
     parser.add_argument('--out', default='probe')
     parser.add_argument('--details', type=int, default=4, help='adverts to open per source')
     parser.add_argument('--pages', type=int, default=0, help='list pages to read per source (0 = as configured)')
+    parser.add_argument('--show', type=int, default=0, help='print this many characters of each page read (0 = none)')
     parser.add_argument('sources', nargs='+')
     args = parser.parse_args()
     sources, prefs = read_config(Path(args.root))
@@ -71,7 +98,7 @@ def main():
         source = {**known[name], 'max_detail_fetches': max(0, args.details)}
         if args.pages:
             source['max_pages'] = args.pages
-        summary = probe(source, prefs, out / name)
+        summary = probe(source, prefs, out / name, args.show)
         (out / f'{name}.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')
         print(name, 'error: ' + summary['error'] if 'error' in summary else f"{len(summary['jobs'])} jobs, {len(summary['fetched'])} requests")
         # What the collector made of the pages, one line a post, so a mis-read shows in the run's own log.
