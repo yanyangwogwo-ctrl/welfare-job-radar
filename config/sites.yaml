@@ -92,9 +92,6 @@ sources:
    url: 'https://www.hkcs.org/tc/career', link_pattern: 'hkcs\.org/tc/career/.+',
    max_detail_fetches: 30, body_between: ['主内容開始', '網頁地圖'], day_first: true, detail_version: 4,
    allowed_hosts: [www.hkcs.org, hkcs.org], notes: 約 30 個職位，每個職位一頁；職位頁連選單同頁尾一齊印，只取中間嘅廣告內文。}
-- {id: ctgoodjobs, institution: CTgoodjobs, name: CTgoodjobs「社工」職位, group: ctgoodjobs, adapter: link_list, enabled: true,
-   url: 'https://jobs.ctgoodjobs.hk/jobs/%e7%a4%be%e5%b7%a5-jobs?post_date=3', link_pattern: 'ctgoodjobs\.hk/job/\d+', min_request_interval: 3,
-   allowed_hosts: [jobs.ctgoodjobs.hk], notes: 試讀：求職網「社工」搜尋結果。}
 - {id: jobsdb, institution: JobsDB, name: JobsDB「social worker」職位, group: jobsdb, adapter: link_list, enabled: true,
-   url: 'https://hk.jobsdb.com/social-worker-jobs?daterange=7&sortmode=ListedDate', link_pattern: 'jobsdb\.com/job/\d+', min_request_interval: 3,
-   allowed_hosts: [hk.jobsdb.com], notes: 試讀：求職網「social worker」搜尋結果。}
+   url: 'https://hk.jobsdb.com/jobs?keywords=social+worker&daterange=7&sortmode=ListedDate', link_pattern: 'jobsdb\.com/job/\d+', min_request_interval: 5,
+   allowed_hosts: [hk.jobsdb.com], notes: 試讀：求職網搜尋結果列表（robots.txt 准讀 ?keywords 列表，唔准讀 /job/ 廣告頁）。}
