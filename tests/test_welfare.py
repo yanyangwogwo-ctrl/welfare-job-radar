@@ -440,6 +440,34 @@ class SecondLiveRunRepairs(unittest.TestCase):
         batch = collect(manual, client)
         self.assertEqual((client.requested, batch.capability, batch.listing_complete), ([], 'manual', False))
 
+    def test_a_list_that_shrank_because_closing_dates_passed_is_not_a_suspicious_drop(self):
+        # 27 Dec 2026: forty of one organisation's forty-five posts closed on 26 Dec and left its list overnight.
+        # The guard read that as a broken page, and would have gone on doing so every day.
+        from monitor.model import record
+        from monitor.adapters import Batch
+        from monitor.store import fresh_store, reconcile
+        _, prefs = read_config(ROOT)
+        place = source(notes='x', name='x', enabled=True)
+
+        def batch(numbers, closing):
+            jobs = []
+            for n in numbers:
+                job = record(place, f'社會工作員 {n}', f'https://example.org/jobs/{n}', description='持認可社會工作學位')
+                if n >= 5:
+                    job.update(deadline=closing, deadline_type='closing')
+                jobs.append(job)
+            return Batch(jobs=jobs)
+        for closing, alarm in (('2026-12-26', False), ('2027-01-31', True)):
+            with self.subTest(closing):
+                state = fresh_store()
+                reconcile(state, place, batch(range(45), closing), '2026-12-26T01:00:00+00:00', prefs)
+                reconcile(state, place, batch(range(5), closing), '2026-12-26T17:00:00+00:00', prefs)  # already 27 Dec in Hong Kong
+                health = state['sources']['x']
+                self.assertEqual('職位數量大幅減少，暫不判定舊職位消失。' in health['errors'], alarm)
+                self.assertEqual(health['last_listing_count'], 45 if alarm else 5)
+                gone = [job['status'] for job in state['jobs'].values() if job.get('deadline')]
+                self.assertEqual(set(gone), {'open'} if alarm else {'closed'})
+
     def test_a_deliberate_change_of_scope_starts_a_new_baseline(self):
         from monitor.model import record
         from monitor.adapters import Batch

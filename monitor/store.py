@@ -80,9 +80,18 @@ def reconcile(state: dict, source: dict, batch: Batch, now: str, prefs: dict) ->
         if capability not in ('manual', 'pending'):
             guarded_listing = not external
             batch.errors.append('未能確認零職位結果。')
+    today = datetime.fromisoformat(now).astimezone(ZoneInfo(prefs['timezone'])).date().isoformat()
+    # Posts that were on the list last time, are off it now and whose stated closing date has passed
+    # explain a shorter list by themselves: an organisation that closes forty posts on one day and
+    # takes them down has not broken its page.
+    since = previous.get('last_listing_success', '')
+    expired = sum(1 for key, job in state['jobs'].items()
+                  if job['source_id'] == source['id'] and key not in unique and job.get('deadline_type') == 'closing'
+                  and job.get('deadline') and job['deadline'] < today and job.get('last_seen', '') >= since)
+    expected = max(last_count - expired, 0)
     # A shrinking list only matters when it claims to be complete; an
     # unfinished list already blocks retirement and explains its own size.
-    if listing_complete and last_count >= 5 and len(unique) < last_count * (1 - prefs['suspicious_drop_ratio']) and not batch.explicit_empty:
+    if listing_complete and last_count >= 5 and len(unique) < expected * (1 - prefs['suspicious_drop_ratio']) and not batch.explicit_empty:
         batch.complete = False
         listing_complete = False
         guarded_listing = True
@@ -92,7 +101,6 @@ def reconcile(state: dict, source: dict, batch: Batch, now: str, prefs: dict) ->
     if not listing_complete:
         batch.complete = False
     batch.listing_complete = bool(listing_complete)
-    today = datetime.fromisoformat(now).astimezone(ZoneInfo(prefs['timezone'])).date().isoformat()
     existing_source_jobs = any(job['source_id'] == source['id'] for job in state['jobs'].values())
     baseline = not (previous.get('baseline_started') or previous.get('baseline_completed') or existing_source_jobs)
     new_count = 0
