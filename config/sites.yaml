@@ -136,24 +136,9 @@ sources:
 - {id: rainlily, institution: 關注婦女性暴力協會, name: 風雨蘭職位空缺, group: rainlily, adapter: page_posts, enabled: true,
    url: 'https://rainlily.org.hk/vacancies',
    allowed_hosts: [rainlily.org.hk, www.rainlily.org.hk], notes: 全部職位喺同一頁；2026-12-25 加入時冇社工職位，社工職位嘅版面未見過。}
-- {id: y93, institution: 基督復臨安息日會港澳區會, name: 基督復臨安息日會港澳區會（試讀）, group: y93, adapter: link_list, enabled: true,
-   url: 'https://hkmcadventist.org/', link_pattern: 'ZZZ',
-   allowed_hosts: [hkmcadventist.org], notes: 試讀。}
-- {id: y101, institution: 國際四方福音會香港敎區, name: 國際四方福音會香港敎區（試讀）, group: y101, adapter: link_list, enabled: true,
-   url: 'https://foursquare.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [foursquare.org.hk], notes: 試讀。}
-- {id: y129, institution: 香港西區浸信會, name: 香港西區浸信會（試讀）, group: y129, adapter: link_list, enabled: true,
-   url: 'https://hkwpbc.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [hkwpbc.org.hk], notes: 試讀。}
-- {id: y143, institution: 中華基督教會合一堂社會服務部, name: 中華基督教會合一堂社會服務部（試讀）, group: y143, adapter: link_list, enabled: true,
-   url: 'https://hycss.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [hycss.org.hk], notes: 試讀。}
-- {id: y177, institution: 民社服務中心, name: 民社服務中心（試讀）, group: y177, adapter: link_list, enabled: true,
-   url: 'https://pschk.org/', link_pattern: 'ZZZ',
-   allowed_hosts: [pschk.org], notes: 試讀。}
-- {id: y137, institution: 國際婦女會, name: 國際婦女會（試讀）, group: y137, adapter: link_list, enabled: true,
-   url: 'https://www.iwl.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.iwl.org.hk, iwl.org.hk], notes: 試讀。}
+- {id: z-adv, institution: 基督復臨安息日會港澳區會, name: 基督復臨安息日會港澳區會（試讀）, group: z-adv, adapter: link_list, enabled: true,
+   url: 'https://hkmcadventist.org/job-openings/', link_pattern: 'ZZZ',
+   allowed_hosts: [hkmcadventist.org, www.hkmcadventist.org], notes: 試讀。}
 - {id: hkcmis, institution: 香港基督教培道聯愛會, name: 培道聯愛會職位空缺, group: hkcmis, adapter: page_posts, enabled: true,
    url: 'https://www.hkcmis.org/?page_id=826',
    allowed_hosts: [www.hkcmis.org, hkcmis.org], notes: 職位全部喺「加入我們」同一頁，每個職位一個小標題，連結只能指去呢頁。}
