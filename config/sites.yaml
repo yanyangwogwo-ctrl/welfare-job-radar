@@ -136,159 +136,18 @@ sources:
 - {id: rainlily, institution: 關注婦女性暴力協會, name: 風雨蘭職位空缺, group: rainlily, adapter: page_posts, enabled: true,
    url: 'https://rainlily.org.hk/vacancies',
    allowed_hosts: [rainlily.org.hk, www.rainlily.org.hk], notes: 全部職位喺同一頁；2026-12-25 加入時冇社工職位，社工職位嘅版面未見過。}
-- {id: y61, institution: 香港童軍總會, name: 香港童軍總會（試讀）, group: y61, adapter: link_list, enabled: true,
-   url: 'https://www.scout.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.scout.org.hk, scout.org.hk], notes: 試讀。}
-- {id: y73, institution: 香港防癆心臟及胸病協會, name: 香港防癆心臟及胸病協會（試讀）, group: y73, adapter: link_list, enabled: true,
-   url: 'https://www.antitb.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.antitb.org.hk, antitb.org.hk], notes: 試讀。}
-- {id: y93, institution: 基督復臨安息日會港澳區會, name: 基督復臨安息日會港澳區會（試讀）, group: y93, adapter: link_list, enabled: true,
-   url: 'https://www.hkmcadventist.org/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.hkmcadventist.org, hkmcadventist.org], notes: 試讀。}
-- {id: y98, institution: 香港互勵會, name: 香港互勵會（試讀）, group: y98, adapter: link_list, enabled: true,
-   url: 'https://www.hkmea.com', link_pattern: 'ZZZ',
-   allowed_hosts: [www.hkmea.com, hkmea.com], notes: 試讀。}
-- {id: y101, institution: 國際四方福音會香港敎區, name: 國際四方福音會香港敎區（試讀）, group: y101, adapter: link_list, enabled: true,
-   url: 'https://www.foursquare.org.hk', link_pattern: 'ZZZ',
-   allowed_hosts: [www.foursquare.org.hk, foursquare.org.hk], notes: 試讀。}
-- {id: y104, institution: 懷愛會, name: 懷愛會（試讀）, group: y104, adapter: link_list, enabled: true,
-   url: 'https://www.projectcare.org.hk', link_pattern: 'ZZZ',
-   allowed_hosts: [www.projectcare.org.hk, projectcare.org.hk], notes: 試讀。}
-- {id: y105, institution: 中華錫安傳道會, name: 中華錫安傳道會（試讀）, group: y105, adapter: link_list, enabled: true,
-   url: 'https://www.hkzion.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.hkzion.org.hk, hkzion.org.hk], notes: 試讀。}
-- {id: y106, institution: 美差會潮浸服務聯會, name: 美差會潮浸服務聯會（試讀）, group: y106, adapter: link_list, enabled: true,
-   url: 'https://www.abmsbc.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.abmsbc.org.hk, abmsbc.org.hk], notes: 試讀。}
-- {id: y109, institution: 香港基督教培道聯愛會, name: 香港基督教培道聯愛會（試讀）, group: y109, adapter: link_list, enabled: true,
-   url: 'https://www.hkcmis.org', link_pattern: 'ZZZ',
+- {id: z-hkcmis, institution: 香港基督教培道聯愛會, name: 香港基督教培道聯愛會（試讀）, group: z-hkcmis, adapter: link_list, enabled: true,
+   url: 'https://www.hkcmis.org/?page_id=826', link_pattern: 'ZZZ',
    allowed_hosts: [www.hkcmis.org, hkcmis.org], notes: 試讀。}
-- {id: y110, institution: 香港基督教新生會堂, name: 香港基督教新生會堂（試讀）, group: y110, adapter: link_list, enabled: true,
-   url: 'https://www.nlcchk.org/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.nlcchk.org, nlcchk.org], notes: 試讀。}
-- {id: y112, institution: 港九街坊婦女會, name: 港九街坊婦女會（試讀）, group: y112, adapter: link_list, enabled: true,
-   url: 'https://www.tshckg.edu.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.tshckg.edu.hk, tshckg.edu.hk], notes: 試讀。}
-- {id: y118, institution: 基督教聖約教會, name: 基督教聖約教會（試讀）, group: y118, adapter: link_list, enabled: true,
-   url: 'https://www.mcc.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.mcc.org.hk, mcc.org.hk], notes: 試讀。}
-- {id: y119, institution: 藍田街坊福利會, name: 藍田街坊福利會（試讀）, group: y119, adapter: link_list, enabled: true,
-   url: 'https://kaifong-lamtin.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [kaifong-lamtin.org.hk, www.kaifong-lamtin.org.hk], notes: 試讀。}
-- {id: y120, institution: 美中浸信會, name: 美中浸信會（試讀）, group: y120, adapter: link_list, enabled: true,
-   url: 'https://www.bmm.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.bmm.org.hk, bmm.org.hk], notes: 試讀。}
-- {id: y121, institution: 香港勵志會, name: 香港勵志會（試讀）, group: y121, adapter: link_list, enabled: true,
-   url: 'https://www.bertjamesyoung.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.bertjamesyoung.org.hk, bertjamesyoung.org.hk], notes: 試讀。}
-- {id: y125, institution: 香港亞洲歸主協會, name: 香港亞洲歸主協會（試讀）, group: y125, adapter: link_list, enabled: true,
-   url: 'https://aohk.org/zh/', link_pattern: 'ZZZ',
-   allowed_hosts: [aohk.org, www.aohk.org], notes: 試讀。}
-- {id: y126, institution: 義務工作發展局, name: 義務工作發展局（試讀）, group: y126, adapter: link_list, enabled: true,
-   url: 'https://www.avs.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.avs.org.hk, avs.org.hk], notes: 試讀。}
-- {id: y128, institution: 尖沙咀街坊福利會, name: 尖沙咀街坊福利會（試讀）, group: y128, adapter: link_list, enabled: true,
-   url: 'https://tstkfa.wixsite.com/home', link_pattern: 'ZZZ',
-   allowed_hosts: [tstkfa.wixsite.com, www.tstkfa.wixsite.com], notes: 試讀。}
-- {id: y129, institution: 香港西區浸信會, name: 香港西區浸信會（試讀）, group: y129, adapter: link_list, enabled: true,
-   url: 'https://www.hkwpbc.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.hkwpbc.org.hk, hkwpbc.org.hk], notes: 試讀。}
-- {id: y130, institution: 佐敦谷街坊福利會, name: 佐敦谷街坊福利會（試讀）, group: y130, adapter: link_list, enabled: true,
-   url: 'https://www.jvkfwa.org.hk', link_pattern: 'ZZZ',
-   allowed_hosts: [www.jvkfwa.org.hk, jvkfwa.org.hk], notes: 試讀。}
-- {id: y133, institution: 中華傳道會恩光長者鄰舍中心, name: 中華傳道會恩光長者鄰舍中心（試讀）, group: y133, adapter: link_list, enabled: true,
-   url: 'https://www.cnecglnec.org', link_pattern: 'ZZZ',
-   allowed_hosts: [www.cnecglnec.org, cnecglnec.org], notes: 試讀。}
-- {id: y134, institution: 香港基督少年軍, name: 香港基督少年軍（試讀）, group: y134, adapter: link_list, enabled: true,
-   url: 'https://www.bbhk.org.hk/', link_pattern: 'ZZZ',
+- {id: z-bbhk, institution: 香港基督少年軍, name: 香港基督少年軍（試讀）, group: z-bbhk, adapter: link_list, enabled: true,
+   url: 'https://www.bbhk.org.hk/recruitment/page-recruitment.php', link_pattern: 'ZZZ',
    allowed_hosts: [www.bbhk.org.hk, bbhk.org.hk], notes: 試讀。}
-- {id: y136, institution: 香港婦女基金會, name: 香港婦女基金會（試讀）, group: y136, adapter: link_list, enabled: true,
-   url: 'https://www.hkwf.org.hk', link_pattern: 'ZZZ',
-   allowed_hosts: [www.hkwf.org.hk, hkwf.org.hk], notes: 試讀。}
-- {id: y137, institution: 國際婦女會, name: 國際婦女會（試讀）, group: y137, adapter: link_list, enabled: true,
-   url: 'https://iwlswa.org.hk', link_pattern: 'ZZZ',
-   allowed_hosts: [iwlswa.org.hk, www.iwlswa.org.hk], notes: 試讀。}
-- {id: y138, institution: 光愛中心, name: 光愛中心（試讀）, group: y138, adapter: link_list, enabled: true,
-   url: 'https://www.llhome.org/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.llhome.org, llhome.org], notes: 試讀。}
-- {id: y139, institution: 香港南區婦女會, name: 香港南區婦女會（試讀）, group: y139, adapter: link_list, enabled: true,
-   url: 'https://southern-women.org.hk', link_pattern: 'ZZZ',
-   allowed_hosts: [southern-women.org.hk, www.southern-women.org.hk], notes: 試讀。}
-- {id: y140, institution: 佛光山佛香講堂, name: 佛光山佛香講堂（試讀）, group: y140, adapter: link_list, enabled: true,
-   url: 'https://fgshk.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [fgshk.org.hk, www.fgshk.org.hk], notes: 試讀。}
-- {id: y141, institution: 中華便以利會, name: 中華便以利會（試讀）, group: y141, adapter: link_list, enabled: true,
-   url: 'https://peniel.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [peniel.org.hk, www.peniel.org.hk], notes: 試讀。}
-- {id: y142, institution: 九龍婦女聯會, name: 九龍婦女聯會（試讀）, group: y142, adapter: link_list, enabled: true,
-   url: 'https://kwof.org.hk', link_pattern: 'ZZZ',
-   allowed_hosts: [kwof.org.hk, www.kwof.org.hk], notes: 試讀。}
-- {id: y143, institution: 中華基督教會合一堂社會服務部, name: 中華基督教會合一堂社會服務部（試讀）, group: y143, adapter: link_list, enabled: true,
-   url: 'https://www.hycss.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.hycss.org.hk, hycss.org.hk], notes: 試讀。}
-- {id: y146, institution: 天水圍婦聯, name: 天水圍婦聯（試讀）, group: y146, adapter: link_list, enabled: true,
-   url: 'https://www.tswwa.org/home', link_pattern: 'ZZZ',
-   allowed_hosts: [www.tswwa.org, tswwa.org], notes: 試讀。}
-- {id: y148, institution: 婦女服務聯會, name: 婦女服務聯會（試讀）, group: y148, adapter: link_list, enabled: true,
-   url: 'https://www.wsa.org.hk', link_pattern: 'ZZZ',
-   allowed_hosts: [www.wsa.org.hk, wsa.org.hk], notes: 試讀。}
-- {id: y149, institution: 觀塘民聯會, name: 觀塘民聯會（試讀）, group: y149, adapter: link_list, enabled: true,
-   url: 'https://ktra.klnfas.hk/tc/', link_pattern: 'ZZZ',
-   allowed_hosts: [ktra.klnfas.hk, www.ktra.klnfas.hk], notes: 試讀。}
-- {id: y150, institution: 屯門婦聯, name: 屯門婦聯（試讀）, group: y150, adapter: link_list, enabled: true,
-   url: 'https://www.tm-women.org.hk', link_pattern: 'ZZZ',
+- {id: z-tmw, institution: 屯門婦聯, name: 屯門婦聯（試讀）, group: z-tmw, adapter: link_list, enabled: true,
+   url: 'https://www.tm-women.org.hk/social_service_info.php?cate=4', link_pattern: 'ZZZ',
    allowed_hosts: [www.tm-women.org.hk, tm-women.org.hk], notes: 試讀。}
-- {id: y156, institution: 世界佛教友誼會港澳分區總會, name: 世界佛教友誼會港澳分區總會（試讀）, group: y156, adapter: link_list, enabled: true,
-   url: 'https://www.wfbhmrc.org.hk/?page_id=416&lang=en', link_pattern: 'ZZZ',
-   allowed_hosts: [www.wfbhmrc.org.hk, wfbhmrc.org.hk], notes: 試讀。}
-- {id: y159, institution: 離島婦聯, name: 離島婦聯（試讀）, group: y159, adapter: link_list, enabled: true,
-   url: 'https://www.oiwa.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.oiwa.org.hk, oiwa.org.hk], notes: 試讀。}
-- {id: y160, institution: 安徒生會, name: 安徒生會（試讀）, group: y160, adapter: link_list, enabled: true,
-   url: 'https://www.hac.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.hac.org.hk, hac.org.hk], notes: 試讀。}
-- {id: y161, institution: 長洲鄉事委員會青年綜合服務中心, name: 長洲鄉事委員會青年綜合服務中心（試讀）, group: y161, adapter: link_list, enabled: true,
-   url: 'https://www.cciyc.com/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.cciyc.com, cciyc.com], notes: 試讀。}
-- {id: y162, institution: 大坑坊眾福利會, name: 大坑坊眾福利會（試讀）, group: y162, adapter: link_list, enabled: true,
-   url: 'https://www.taihangrwa.hk/Home.html', link_pattern: 'ZZZ',
-   allowed_hosts: [www.taihangrwa.hk, taihangrwa.hk], notes: 試讀。}
-- {id: y163, institution: 聖母潔心會, name: 聖母潔心會（試讀）, group: y163, adapter: link_list, enabled: true,
-   url: 'https://www.sihm.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.sihm.org.hk, sihm.org.hk], notes: 試讀。}
-- {id: y164, institution: 香港聖公會聖西門社會服務處, name: 香港聖公會聖西門社會服務處（試讀）, group: y164, adapter: link_list, enabled: true,
-   url: 'https://www.stsimons.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.stsimons.org.hk, stsimons.org.hk], notes: 試讀。}
-- {id: y165, institution: 新九龍婦女會, name: 新九龍婦女會（試讀）, group: y165, adapter: link_list, enabled: true,
-   url: 'https://www.newklnwa.edu.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.newklnwa.edu.hk, newklnwa.edu.hk], notes: 試讀。}
-- {id: y168, institution: 街坊工友服務處教育中心, name: 街坊工友服務處教育中心（試讀）, group: y168, adapter: link_list, enabled: true,
-   url: 'https://www.nwsc.edu.hk', link_pattern: 'ZZZ',
+- {id: z-nwsc, institution: 街坊工友服務處, name: 街坊工友服務處（試讀）, group: z-nwsc, adapter: link_list, enabled: true,
+   url: 'https://www.nwsc.edu.hk/?page_id=320', link_pattern: 'ZZZ',
    allowed_hosts: [www.nwsc.edu.hk, nwsc.edu.hk], notes: 試讀。}
-- {id: y169, institution: 藍如溪盛成皿教育基金, name: 藍如溪盛成皿教育基金（試讀）, group: y169, adapter: link_list, enabled: true,
-   url: 'https://www.alvsefgpk.edu.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.alvsefgpk.edu.hk, alvsefgpk.edu.hk], notes: 試讀。}
-- {id: y170, institution: 工業傷亡權益會, name: 工業傷亡權益會（試讀）, group: y170, adapter: link_list, enabled: true,
-   url: 'https://www.ariav.org.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.ariav.org.hk, ariav.org.hk], notes: 試讀。}
-- {id: y171, institution: 香港聖公會聖馬提亞堂社會服務中心, name: 香港聖公會聖馬提亞堂社會服務中心（試讀）, group: y171, adapter: link_list, enabled: true,
-   url: 'https://www.smcns.edu.hk', link_pattern: 'ZZZ',
-   allowed_hosts: [www.smcns.edu.hk, smcns.edu.hk], notes: 試讀。}
-- {id: y172, institution: 香港五邑工商總會, name: 香港五邑工商總會（試讀）, group: y172, adapter: link_list, enabled: true,
-   url: 'https://www.ccsn.edu.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.ccsn.edu.hk, ccsn.edu.hk], notes: 試讀。}
-- {id: y174, institution: 聖雲先會香港中央分會, name: 聖雲先會香港中央分會（試讀）, group: y174, adapter: link_list, enabled: true,
-   url: 'https://www.ssvp.org.hk/tc/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.ssvp.org.hk, ssvp.org.hk], notes: 試讀。}
-- {id: y175, institution: 長沙灣街坊福利會林譚燕華幼兒中心 麗翠苑, name: 長沙灣街坊福利會林譚燕華幼兒中心 麗翠苑（試讀）, group: y175, adapter: link_list, enabled: true,
-   url: 'https://www.lamtyw.edu.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.lamtyw.edu.hk, lamtyw.edu.hk], notes: 試讀。}
-- {id: y177, institution: 民社服務中心, name: 民社服務中心（試讀）, group: y177, adapter: link_list, enabled: true,
-   url: 'https://www.pschk.org', link_pattern: 'ZZZ',
-   allowed_hosts: [www.pschk.org, pschk.org], notes: 試讀。}
-- {id: y178, institution: 靈光教會, name: 靈光教會（試讀）, group: y178, adapter: link_list, enabled: true,
-   url: 'https://www.ecsdn.edu.hk/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.ecsdn.edu.hk, ecsdn.edu.hk], notes: 試讀。}
-- {id: y179, institution: 香港浸信會聯會, name: 香港浸信會聯會（試讀）, group: y179, adapter: link_list, enabled: true,
-   url: 'https://www.hkbaptist.org.hk/', link_pattern: 'ZZZ',
+- {id: z-hkbaptist, institution: 香港浸信會聯會, name: 香港浸信會聯會（試讀）, group: z-hkbaptist, adapter: link_list, enabled: true,
+   url: 'https://www.hkbaptist.org.hk/%e6%9c%80%e6%96%b0%e6%b6%88%e6%81%af/%e6%8b%9b%e8%81%98/', link_pattern: 'ZZZ',
    allowed_hosts: [www.hkbaptist.org.hk, hkbaptist.org.hk], notes: 試讀。}
