@@ -139,18 +139,12 @@ sources:
 - {id: hkcmis, institution: 香港基督教培道聯愛會, name: 培道聯愛會職位空缺, group: hkcmis, adapter: page_posts, enabled: true,
    url: 'https://www.hkcmis.org/?page_id=826',
    allowed_hosts: [www.hkcmis.org, hkcmis.org], notes: 職位全部喺「加入我們」同一頁，每個職位一個小標題，連結只能指去呢頁。}
-- {id: g-hav, institution: 醫院管理局, name: 醫院管理局（試讀）, group: g-hav, adapter: link_list, enabled: true,
-   url: 'https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=222264&Lang=CHIB5&Dimension=100&Parent_ID=201607', link_pattern: 'ZZZ',
+- {id: g-ha2010, institution: 醫院管理局, name: 醫院管理局（試讀）, group: g-ha2010, adapter: link_list, enabled: true,
+   url: 'https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=2010&Lang=CHIB5&Dimension=100', link_pattern: 'ZZZ',
    allowed_hosts: [www.ha.org.hk, ha.org.hk], notes: 試讀。}
-- {id: g-jve, institution: 公務員事務局, name: 公務員事務局（試讀）, group: g-jve, adapter: link_list, enabled: true,
-   url: 'https://csboa.csb.gov.hk/Redirect_JVE_tc.html', link_pattern: 'ZZZ',
-   allowed_hosts: [csboa.csb.gov.hk, csboa2.csb.gov.hk], notes: 試讀。}
-- {id: g-swd1, institution: 社會福利署, name: 社會福利署（試讀）, group: g-swd1, adapter: link_list, enabled: true,
-   url: 'https://www.swd.gov.hk/tc/aboutus/recruitment/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.swd.gov.hk], notes: 試讀。}
-- {id: g-swd2, institution: 社會福利署, name: 社會福利署（試讀）, group: g-swd2, adapter: link_list, enabled: true,
-   url: 'https://www.swd.gov.hk/tc/recruitment/', link_pattern: 'ZZZ',
-   allowed_hosts: [www.swd.gov.hk], notes: 試讀。}
-- {id: g-swd3, institution: 社會福利署, name: 社會福利署（試讀）, group: g-swd3, adapter: link_list, enabled: true,
-   url: 'https://www.swd.gov.hk/tc/aboutus/', link_pattern: 'ZZZ',
+- {id: g-jve2, institution: 公務員事務局, name: 公務員事務局（試讀）, group: g-jve2, adapter: link_list, enabled: true,
+   url: 'https://csboa2.csb.gov.hk/csboa/jve/JVE_001.action?lang=zh', link_pattern: 'ZZZ',
+   allowed_hosts: [csboa2.csb.gov.hk], notes: 試讀。}
+- {id: g-swdnew, institution: 社會福利署, name: 社會福利署（試讀）, group: g-swdnew, adapter: link_list, enabled: true,
+   url: 'https://www.swd.gov.hk/tc/whatsnew/', link_pattern: 'ZZZ',
    allowed_hosts: [www.swd.gov.hk], notes: 試讀。}
