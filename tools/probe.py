@@ -30,10 +30,37 @@ def describe(url: str, reply, show: int):
     print(f'   > {reply.status_code} {len(reply.content)} bytes {url[:140]}')
     if reply.content[:5] == b'%PDF-':
         return
-    if reply.content[:1] in (b'[', b'{'):
-        print('     ' + body[:show].replace('\n', ' '))
+    if reply.content.lstrip(b'\xef\xbb\xbf \r\n')[:1] in (b'[', b'{'):
+        # Data rather than a page: say how it is laid out and which records mention social work.
+        try:
+            data = json.loads(reply.content.decode('utf-8-sig'))
+        except ValueError as error:
+            print(f'     not valid JSON ({error}): ' + body[:show].replace('\n', ' '))
+            return
+
+        def records(node, path='$'):
+            if isinstance(node, list) and node and all(isinstance(item, dict) for item in node):
+                if any(not isinstance(value, (list, dict)) or (isinstance(value, list) and value and not isinstance(value[0], dict)) for value in node[0].values()) and len(node[0]) >= 5:
+                    yield path, node
+                for item in node[:3]:
+                    yield from records(item, path + '[]')
+            elif isinstance(node, dict):
+                for key, value in node.items():
+                    yield from records(value, f'{path}.{key}')
+        for path, rows in list(records(data))[:3]:
+            print(f'     {path}: {len(rows)} records; fields: ' + ', '.join(f"{key}={str(value)[:26]!r}" for key, value in rows[0].items()))
+            hits = [row for row in rows if re.search(r'社會工作|社工|social work', json.dumps(row, ensure_ascii=False), re.I)]
+            print(f'     records mentioning social work: {len(hits)}')
+            for row in hits[:12]:
+                print('       ' + ' | '.join(str(value)[:34] for value in list(row.values()) if isinstance(value, str) and 2 < len(value) < 60)[:230])
         return
+    embedded = sorted(set(re.findall(r'''["'(]([^"'()\s]*(?:hrd_jv|vacanc|recruit|career|jobsearch|jobs?[_/.-]|\.json|ajax|/api/)[^"'()\s]*)["')]''', body, re.I)))
+    if embedded:
+        print('     addresses inside the page: ' + ' , '.join(item[:110] for item in embedded[:14]))
     soup = BeautifulSoup(body, 'html.parser')
+    frames = [tag.get('src') for tag in soup.select('iframe[src], frame[src]')]
+    if frames:
+        print('     frames: ' + ' , '.join(str(item)[:120] for item in frames[:6]))
     scripts = {name: len(tag.string or tag.get_text() or '') for tag in soup.find_all('script')
                for name in [tag.get('id') or tag.get('type') or ''] if name and (tag.string or tag.get_text())}
     wanted = re.compile(r'job|vacanc|career|recruit|detail|join|employ|\.pdf|職位|招聘|空缺|加入|人才|誠聘|聘請', re.I)
