@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import html
 import io
+import json
 import re
 from datetime import datetime, timedelta
 from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
@@ -186,6 +187,46 @@ def finish(job: dict, text: str):
     if not job.get('posted_date'):
         # Where the advert prints its own posting date ('刊登日期：…'), that is when it was listed.
         job['posted_date'] = posted_from(tight_dates(text))
+
+
+def collect_gov_vacancies(source: dict, client) -> Batch:
+    """The Government's own open data on the vacancies it is advertising (Civil Service Bureau, published
+    on data.gov.hk and refreshed hourly): every department's posts in one file. Only posts for social
+    workers are kept: a post whose name says social work, or a post of a department named in
+    `departments` whose entry requirements ask for a social-work qualification. The advertisement
+    itself sits in an enquiry system that needs a browser, so every post links to that system's door."""
+    response = client.response(source['api'])
+    try:
+        data = json.loads(response.content.decode('utf-8-sig'))
+    except (ValueError, UnicodeDecodeError):
+        raise CrawlError('政府職位空缺資料唔係 JSON，需要檢查。') from None
+    groups = data.get('common') if isinstance(data, dict) else None
+    rows = [row for group in groups or [] if isinstance(group, dict) for row in group.get('vacancies') or [] if isinstance(row, dict)]
+    if not rows or not all(row.get('jobname') and row.get('deptnamejve') for row in rows):
+        raise CrawlError('政府職位空缺資料格式已改變，或者入面冇任何職位；未當作零職位處理。')
+    departments = re.compile(source.get('departments') or r'(?!)')
+    result = Batch(pages=1)
+    for row in rows:
+        def value(key):
+            found = str(row.get(key) or '').replace('\r', '').replace('\t', ' ').strip()
+            return '' if found == 'None' else found
+        title, department = value('jobname'), value('deptnamejve')
+        if not (SOCIAL_WORK_LINE.search(title) or (departments.search(department) and QUALIFIED.search(value('entreq')))):
+            continue
+        parts = (('職責', 'duties'), ('入職條件', 'entreq'), ('薪酬', 'entrypay'), ('聘用條款', 'appterm'), ('申請手續', 'appmethod'))
+        text = '\n'.join(f'{label}：\n{value(key)}' for label, key in parts if value(key))
+        closing = value('enddate')[:10]
+        if closing and not closing.startswith('2099'):  # 2099 is the file's way of saying there is no closing date
+            text += f'\n截止申請日期：{closing}'
+        job = record(source, title, source['url'], reference=value('jobid'), institution=department,
+                     department=value('division'), posted_date=parse_date(value('pubdate')[:10]))
+        finish(job, text)
+        result.jobs.append(job)
+    result.listing_complete = True
+    result.explicit_empty = not result.jobs
+    if not result.jobs:
+        result.notes.append(f'政府職位空缺資料已讀取（{len(rows)} 個職位），當中未見社工職位。')
+    return result
 
 
 def collect_wp_jobs(source: dict, client) -> Batch:
