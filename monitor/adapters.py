@@ -196,9 +196,9 @@ def collect(source: dict, client) -> Batch:
     if adapter in ('vtc', 'hkapa', 'thei', 'hkmu', 'eduhk'):
         from .statutory import collect_statutory
         return collect_statutory(source, client)
-    if adapter in ('wp_jobs', 'link_list', 'bulletin', 'page_posts', 'table_bulletins'):
+    if adapter in ('wp_jobs', 'link_list', 'bulletin', 'page_posts', 'table_bulletins', 'gov_vacancies'):
         from . import welfare
-        return {'wp_jobs': welfare.collect_wp_jobs, 'link_list': welfare.collect_link_list,
+        return {'wp_jobs': welfare.collect_wp_jobs, 'link_list': welfare.collect_link_list, 'gov_vacancies': welfare.collect_gov_vacancies,
                 'bulletin': welfare.collect_bulletin, 'page_posts': welfare.collect_page_posts,
                 'table_bulletins': welfare.collect_table_bulletins}[adapter](source, client)
     if adapter == 'yccece':

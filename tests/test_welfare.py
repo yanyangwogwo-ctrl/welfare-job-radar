@@ -688,6 +688,46 @@ class FourthBatchOfSources(unittest.TestCase):
         self.assertEqual(deadline_from('截止日期：2027年1月8日\n請於2027年2月1日或之前寄履歷')[0], '2027-01-08')
 
 
+class GovernmentVacancies(unittest.TestCase):
+    """28 Dec 2026: the Social Welfare Department's posts come from the Government's open data on its vacancies."""
+    API = 'https://example.org/gov-job-vacancies-tc.json'
+
+    def row(self, number, department, name, requirements, closing='2099-12-31 23:59:00'):
+        return {'jobid': str(number), 'deptnamejve': department, 'jobname': name, 'division': '', 'duties': '在綜合家庭服務中心、醫務社會服務單位等提供社會福利服務。',
+                'entreq': requirements, 'entrypay': '總薪級表第16點(每月港幣35,775元)', 'appterm': 'None', 'appmethod': '申請人必須透過G.F. 340網上申請系統作網上申請。',
+                'enddate': closing, 'pubdate': '2026-12-22', 'iscs': 'Y'}
+
+    def read(self, rows, **options):
+        import json
+        reply = mock.Mock(content=('\ufeff' + json.dumps({'common': [{'vacancies': rows}]}, ensure_ascii=False)).encode('utf-8'))
+        place = source(adapter='gov_vacancies', api=self.API, url='https://example.org/enquiry', departments='^社會福利署$', **options)
+        return collect(place, FakeClient(api={self.API: reply}))
+
+    def test_social_work_posts_are_kept_and_carry_their_department(self):
+        degree = '申請人必須(a)已註冊為註冊社會工作者；以及(b)持有本港大學社會科學學位，並以社會工作為主修科目，或具備同等學歷。'
+        batch = self.read([self.row(1, '社會福利署', '助理社會工作主任', degree, closing='2027-01-15 23:59:00'),
+                           self.row(2, '衞生署', '高級臨床醫生(矯齒科)', '已根據《牙醫註冊條例》註冊'),
+                           self.row(3, '社會福利署', '福利工作員', '持認可社會工作文憑，並為註冊社工。'),
+                           self.row(4, '教育局', '助理督學(學位)', '持有香港頒授的心理學或社會工作學士學位，並具四年經驗。'),
+                           self.row(5, '社會福利署', '二級工人', '具小學六年級程度。')])
+        self.assertEqual([(job['institution'], job['title'], job['reference']) for job in batch.jobs],
+                         [('社會福利署', '助理社會工作主任', '1'), ('社會福利署', '福利工作員', '3')])
+        first = batch.jobs[0]
+        self.assertEqual((first['deadline'], first['posted_date'], first['url']), ('2027-01-15', '2026-12-22', 'https://example.org/enquiry'))
+        self.assertEqual(batch.jobs[1]['deadline'], None)  # 2099 means no closing date
+        self.assertTrue(batch.complete and batch.listing_complete and not batch.explicit_empty)
+        _, prefs = read_config(ROOT)
+        self.assertTrue(evaluate(first, prefs)['matches'])
+
+    def test_a_file_with_no_social_work_post_is_a_true_zero_but_an_empty_or_changed_file_is_not(self):
+        batch = self.read([self.row(2, '衞生署', '高級臨床醫生(矯齒科)', '已根據《牙醫註冊條例》註冊')])
+        self.assertEqual((batch.jobs, batch.explicit_empty, batch.listing_complete), ([], True, True))
+        self.assertIn('未見社工職位', batch.notes[0])
+        for broken in ([], [{'title': 'renamed field'}]):
+            with self.subTest(str(broken)), self.assertRaises(CrawlError):
+                self.read(broken)
+
+
 class WhatCountsAsASocialWorkPost(unittest.TestCase):
     """A post is a social-work post when its title says so, when the applicant
     must be a registered social worker, or when only a social-work
@@ -830,7 +870,8 @@ class WelfareConfig(unittest.TestCase):
         sources, prefs = read_config(ROOT)
         self.assertEqual(prefs['profile'], 'welfare')
         needs = {'wp_jobs': ['api'], 'link_list': ['link_pattern'], 'bulletin': ['pdf_pattern'], 'page_posts': [],
-                 'table_bulletins': ['link_pattern'], 'availability_check': ['manual_reason']}
+                 'table_bulletins': ['link_pattern'], 'availability_check': ['manual_reason'],
+                 'gov_vacancies': ['api', 'departments']}
         for item in sources:
             with self.subTest(item['id']):
                 self.assertIn(item['adapter'], needs)

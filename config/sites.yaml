@@ -1,4 +1,4 @@
-# 社福版來源：社聯職位板 API，加 39 間可以直接讀嘅機構（2026-12-24 至 12-27 核對招聘頁）。
+# 社福版來源：社聯職位板 API、政府職位空缺公開資料，加 39 間可以直接讀嘅機構（2026-12-24 至 12-28 核對）。
 # 擋機械人或者只登求職網嘅機構冇列入，詳見 README。
 version: 1
 sources:
@@ -139,3 +139,7 @@ sources:
 - {id: hkcmis, institution: 香港基督教培道聯愛會, name: 培道聯愛會職位空缺, group: hkcmis, adapter: page_posts, enabled: true,
    url: 'https://www.hkcmis.org/?page_id=826',
    allowed_hosts: [www.hkcmis.org, hkcmis.org], notes: 職位全部喺「加入我們」同一頁，每個職位一個小標題，連結只能指去呢頁。}
+- {id: govjobs, institution: 政府部門, name: 政府職位空缺（社工職位）, group: govjobs, adapter: gov_vacancies, enabled: true,
+   url: 'https://csboa.csb.gov.hk/Redirect_JVE_tc.html', api: 'https://www.csb.gov.hk/datagovhk/gov-vacancies/gov-job-vacancies-tc.json', departments: '^社會福利署$',
+   allowed_hosts: [www.csb.gov.hk, csboa.csb.gov.hk],
+   notes: 公務員事務局喺 data.gov.hk 公開嘅政府職位空缺資料，所有部門一個檔，每小時更新；只留社工職位（包括社會福利署）。廣告本身喺政府職位空缺查詢系統，要用瀏覽器開，所以連結只能指去系統入口，入到去再揀部門。}
